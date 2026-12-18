@@ -1,0 +1,2549 @@
+{
+  "title": "Standard Group — QRTP-2026 Measurement Sheet (Exact Left-to-Right & Right-to-Left Bilingual MCQs)",
+  "preparedBy": "Central Quality",
+  "totalQuestions": 94,
+  "languages": [
+    "en",
+    "bn"
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1/8\" = ?",
+        "bn": "1/8\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Three Suta",
+          "B": "Two Suta",
+          "C": "Four and a Half Suta",
+          "D": "One Suta"
+        },
+        "bn": {
+          "A": "তিন সুতা",
+          "B": "দুই সুতা",
+          "C": "সাড়ে চার সুতা",
+          "D": "এক সুতা"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 2,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "One Suta = ?",
+        "bn": "এক সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1\"",
+          "B": "13/16\"",
+          "C": "1/8\"",
+          "D": "15/16\""
+        },
+        "bn": {
+          "A": "1\"",
+          "B": "13/16\"",
+          "C": "1/8\"",
+          "D": "15/16\""
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 3,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1/4\" = ?",
+        "bn": "1/4\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Half Suta",
+          "B": "Two and a Half Suta",
+          "C": "One Suta",
+          "D": "Two Suta"
+        },
+        "bn": {
+          "A": "হাফ সুতা",
+          "B": "আড়াই সুতা",
+          "C": "এক সুতা",
+          "D": "দুই সুতা"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 4,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Two Suta = ?",
+        "bn": "দুই সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1/4\"",
+          "B": "11/16\"",
+          "C": "3/8\"",
+          "D": "1\""
+        },
+        "bn": {
+          "A": "1/4\"",
+          "B": "11/16\"",
+          "C": "3/8\"",
+          "D": "1\""
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 5,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "3/8\" = ?",
+        "bn": "3/8\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Six Suta",
+          "B": "Three Suta",
+          "C": "Seven and a Half Suta",
+          "D": "Two and a Half Suta"
+        },
+        "bn": {
+          "A": "ছয় সুতা",
+          "B": "তিন সুতা",
+          "C": "সাড়ে সাত সুতা",
+          "D": "আড়াই সুতা"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 6,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Three Suta = ?",
+        "bn": "তিন সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "3/8\"",
+          "B": "9/16\"",
+          "C": "11/16\"",
+          "D": "1/16\""
+        },
+        "bn": {
+          "A": "3/8\"",
+          "B": "9/16\"",
+          "C": "11/16\"",
+          "D": "1/16\""
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 7,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1/2\" = ?",
+        "bn": "1/2\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Five and a Half Suta",
+          "B": "Two Suta",
+          "C": "Four Suta",
+          "D": "Seven and a Half Suta"
+        },
+        "bn": {
+          "A": "সাড়ে পাঁচ সুতা",
+          "B": "দুই সুতা",
+          "C": "চার সুতা",
+          "D": "সাড়ে সাত সুতা"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 8,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Four Suta = ?",
+        "bn": "চার সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "3/8\"",
+          "B": "7/16\"",
+          "C": "3/4\"",
+          "D": "1/2\""
+        },
+        "bn": {
+          "A": "3/8\"",
+          "B": "7/16\"",
+          "C": "3/4\"",
+          "D": "1/2\""
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 9,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "5/8\" = ?",
+        "bn": "5/8\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Five Suta",
+          "B": "Three Suta",
+          "C": "One and a Half Suta",
+          "D": "Four Suta"
+        },
+        "bn": {
+          "A": "পাঁচ সুতা",
+          "B": "তিন সুতা",
+          "C": "দের সুতা",
+          "D": "চার সুতা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 10,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Five Suta = ?",
+        "bn": "পাঁচ সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "7/8\"",
+          "B": "7/16\"",
+          "C": "9/16\"",
+          "D": "5/8\""
+        },
+        "bn": {
+          "A": "7/8\"",
+          "B": "7/16\"",
+          "C": "9/16\"",
+          "D": "5/8\""
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 11,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "3/4\" = ?",
+        "bn": "3/4\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Quarter Suta (Powa Suta)",
+          "B": "Two Suta",
+          "C": "Seven Suta",
+          "D": "Six Suta"
+        },
+        "bn": {
+          "A": "পোয়া সুতা",
+          "B": "দুই সুতা",
+          "C": "সাত সুতা",
+          "D": "ছয় সুতা"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 12,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Six Suta = ?",
+        "bn": "ছয় সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1/8\"",
+          "B": "7/16\"",
+          "C": "3/4\"",
+          "D": "1\""
+        },
+        "bn": {
+          "A": "1/8\"",
+          "B": "7/16\"",
+          "C": "3/4\"",
+          "D": "1\""
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 13,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "7/8\" = ?",
+        "bn": "7/8\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Seven Suta",
+          "B": "Eight Suta",
+          "C": "Four Suta",
+          "D": "Five and a Half Suta"
+        },
+        "bn": {
+          "A": "সাত সুতা",
+          "B": "আট সুতা",
+          "C": "চার সুতা",
+          "D": "সাড়ে পাঁচ সুতা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 14,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Seven Suta = ?",
+        "bn": "সাত সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "7/8\"",
+          "B": "1/2\"",
+          "C": "9/16\"",
+          "D": "3/4\""
+        },
+        "bn": {
+          "A": "7/8\"",
+          "B": "1/2\"",
+          "C": "9/16\"",
+          "D": "3/4\""
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 15,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1\" = ?",
+        "bn": "1\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Three Suta",
+          "B": "Six and a Half Suta",
+          "C": "Eight Suta",
+          "D": "Two Suta"
+        },
+        "bn": {
+          "A": "তিন সুতা",
+          "B": "সাড়ে ছয় সুতা",
+          "C": "আট সুতা",
+          "D": "দুই সুতা"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 16,
+      "section": {
+        "en": "1\" (8 Divisions)",
+        "bn": "১\" (আট ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Eight Suta = ?",
+        "bn": "আট সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1\"",
+          "B": "1/4\"",
+          "C": "5/8\"",
+          "D": "9/16\""
+        },
+        "bn": {
+          "A": "1\"",
+          "B": "1/4\"",
+          "C": "5/8\"",
+          "D": "9/16\""
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 17,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1/8\" (One Suta) = ?",
+        "bn": "1/8\" (এক সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "125 parts",
+          "B": "312.5 parts",
+          "C": "437.5 parts",
+          "D": "375 parts"
+        },
+        "bn": {
+          "A": "১২৫ ভাগ",
+          "B": "৩১২.৫ ভাগ",
+          "C": "৪৩৭.৫ ভাগ",
+          "D": "৩৭৫ ভাগ"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 18,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "125 parts = ?",
+        "bn": "১২৫ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1/8\" (One Suta)",
+          "B": "Eight Suta",
+          "C": "Six and a Half Suta",
+          "D": "Half Suta"
+        },
+        "bn": {
+          "A": "1/8\" (এক সুতা)",
+          "B": "আট সুতা",
+          "C": "সাড়ে ছয় সুতা",
+          "D": "হাফ সুতা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 19,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1/4\" (Two Suta) = ?",
+        "bn": "1/4\" (দুই সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "250 parts",
+          "B": "1000 parts",
+          "C": "875 parts",
+          "D": "125 parts"
+        },
+        "bn": {
+          "A": "২৫০ ভাগ",
+          "B": "১০০০ ভাগ",
+          "C": "৮৭৫ ভাগ",
+          "D": "১২৫ ভাগ"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 20,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "250 parts = ?",
+        "bn": "২৫০ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Two and a Half Suta",
+          "B": "Seven Suta",
+          "C": "1/4\" (Two Suta)",
+          "D": "Three Suta"
+        },
+        "bn": {
+          "A": "আড়াই সুতা",
+          "B": "সাত সুতা",
+          "C": "1/4\" (দুই সুতা)",
+          "D": "তিন সুতা"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 21,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "3/8\" (Three Suta) = ?",
+        "bn": "3/8\" (তিন সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "562.5 parts",
+          "B": "1000 parts",
+          "C": "437.5 parts",
+          "D": "375 parts"
+        },
+        "bn": {
+          "A": "৫৬২.৫ ভাগ",
+          "B": "১০০০ ভাগ",
+          "C": "৪৩৭.৫ ভাগ",
+          "D": "৩৭৫ ভাগ"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 22,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "375 parts = ?",
+        "bn": "৩৭৫ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Two Suta",
+          "B": "Seven Suta",
+          "C": "Seven and a Half Suta",
+          "D": "3/8\" (Three Suta)"
+        },
+        "bn": {
+          "A": "দুই সুতা",
+          "B": "সাত সুতা",
+          "C": "সাড়ে সাত সুতা",
+          "D": "3/8\" (তিন সুতা)"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 23,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1/2\" (Four Suta) = ?",
+        "bn": "1/2\" (চার সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "562.5 parts",
+          "B": "625 parts",
+          "C": "687.5 parts",
+          "D": "500 parts"
+        },
+        "bn": {
+          "A": "৫৬২.৫ ভাগ",
+          "B": "৬২৫ ভাগ",
+          "C": "৬৮৭.৫ ভাগ",
+          "D": "৫০০ ভাগ"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 24,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "500 parts = ?",
+        "bn": "৫০০ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Four and a Half Suta",
+          "B": "Three and a Half Suta",
+          "C": "One and a Half Suta",
+          "D": "1/2\" (Four Suta)"
+        },
+        "bn": {
+          "A": "সাড়ে চার সুতা",
+          "B": "সাড়ে তিন সুতা",
+          "C": "দের সুতা",
+          "D": "1/2\" (চার সুতা)"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 25,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "5/8\" (Five Suta) = ?",
+        "bn": "5/8\" (পাঁচ সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "750 parts",
+          "B": "1000 parts",
+          "C": "625 parts",
+          "D": "875 parts"
+        },
+        "bn": {
+          "A": "৭৫০ ভাগ",
+          "B": "১০০০ ভাগ",
+          "C": "৬২৫ ভাগ",
+          "D": "৮৭৫ ভাগ"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 26,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "625 parts = ?",
+        "bn": "৬২৫ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Five and a Half Suta",
+          "B": "5/8\" (Five Suta)",
+          "C": "Seven and a Half Suta",
+          "D": "Five Suta"
+        },
+        "bn": {
+          "A": "সাড়ে পাঁচ সুতা",
+          "B": "5/8\" (পাঁচ সুতা)",
+          "C": "সাড়ে সাত সুতা",
+          "D": "পাঁচ সুতা"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 27,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "3/4\" (Six Suta) = ?",
+        "bn": "3/4\" (ছয় সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "187.5 parts",
+          "B": "500 parts",
+          "C": "750 parts",
+          "D": "625 parts"
+        },
+        "bn": {
+          "A": "১৮৭.৫ ভাগ",
+          "B": "৫০০ ভাগ",
+          "C": "৭৫০ ভাগ",
+          "D": "৬২৫ ভাগ"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 28,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "750 parts = ?",
+        "bn": "৭৫০ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "3/4\" (Six Suta)",
+          "B": "Two and a Half Suta",
+          "C": "Six Suta",
+          "D": "Two Suta"
+        },
+        "bn": {
+          "A": "3/4\" (ছয় সুতা)",
+          "B": "আড়াই সুতা",
+          "C": "ছয় সুতা",
+          "D": "দুই সুতা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 29,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "7/8\" (Seven Suta) = ?",
+        "bn": "7/8\" (সাত সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "812.5 parts",
+          "B": "875 parts",
+          "C": "187.5 parts",
+          "D": "437.5 parts"
+        },
+        "bn": {
+          "A": "৮১২.৫ ভাগ",
+          "B": "৮৭৫ ভাগ",
+          "C": "১৮৭.৫ ভাগ",
+          "D": "৪৩৭.৫ ভাগ"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 30,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "875 parts = ?",
+        "bn": "৮৭৫ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Six Suta",
+          "B": "One and a Half Suta",
+          "C": "Seven Suta",
+          "D": "7/8\" (Seven Suta)"
+        },
+        "bn": {
+          "A": "ছয় সুতা",
+          "B": "দের সুতা",
+          "C": "সাত সুতা",
+          "D": "7/8\" (সাত সুতা)"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 31,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1\" (Eight Suta) = ?",
+        "bn": "1\" (আট সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "375 parts",
+          "B": "687.5 parts",
+          "C": "812.5 parts",
+          "D": "1000 parts"
+        },
+        "bn": {
+          "A": "৩৭৫ ভাগ",
+          "B": "৬৮৭.৫ ভাগ",
+          "C": "৮১২.৫ ভাগ",
+          "D": "১০০০ ভাগ"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 32,
+      "section": {
+        "en": "1\" (8 Divisions - 1000 Parts)",
+        "bn": "১\" (আট ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "1000 parts = ?",
+        "bn": "১০০০ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Three and a Half Suta",
+          "B": "Five Suta",
+          "C": "1\" (Eight Suta)",
+          "D": "Four and a Half Suta"
+        },
+        "bn": {
+          "A": "সাড়ে তিন সুতা",
+          "B": "পাঁচ সুতা",
+          "C": "1\" (আট সুতা)",
+          "D": "সাড়ে চার সুতা"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 33,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1/16\" = ?",
+        "bn": "1/16\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Eight Suta",
+          "B": "Five Suta",
+          "C": "Half Suta",
+          "D": "Seven and a Half Suta"
+        },
+        "bn": {
+          "A": "আট সুতা",
+          "B": "পাঁচ সুতা",
+          "C": "হাফ সুতা",
+          "D": "সাড়ে সাত সুতা"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 34,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Half Suta = ?",
+        "bn": "হাফ সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "7/8\"",
+          "B": "1/16\"",
+          "C": "5/8\"",
+          "D": "3/8\""
+        },
+        "bn": {
+          "A": "7/8\"",
+          "B": "1/16\"",
+          "C": "5/8\"",
+          "D": "3/8\""
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 35,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "3/16\" = ?",
+        "bn": "3/16\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "One Suta",
+          "B": "Four and a Half Suta",
+          "C": "Three and a Half Suta",
+          "D": "One and a Half Suta"
+        },
+        "bn": {
+          "A": "এক সুতা",
+          "B": "সাড়ে চার সুতা",
+          "C": "সাড়ে তিন সুতা",
+          "D": "দের সুতা"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 36,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "One and a Half Suta = ?",
+        "bn": "দের সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "11/16\"",
+          "B": "9/16\"",
+          "C": "1/16\"",
+          "D": "3/16\""
+        },
+        "bn": {
+          "A": "11/16\"",
+          "B": "9/16\"",
+          "C": "1/16\"",
+          "D": "3/16\""
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 37,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "5/16\" = ?",
+        "bn": "5/16\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Eight Suta",
+          "B": "Six Suta",
+          "C": "Five and a Half Suta",
+          "D": "Two and a Half Suta"
+        },
+        "bn": {
+          "A": "আট সুতা",
+          "B": "ছয় সুতা",
+          "C": "সাড়ে পাঁচ সুতা",
+          "D": "আড়াই সুতা"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 38,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Two and a Half Suta = ?",
+        "bn": "আড়াই সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "5/16\"",
+          "B": "1/8\"",
+          "C": "11/16\"",
+          "D": "1/4\""
+        },
+        "bn": {
+          "A": "5/16\"",
+          "B": "1/8\"",
+          "C": "11/16\"",
+          "D": "1/4\""
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 39,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "7/16\" = ?",
+        "bn": "7/16\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Three Suta",
+          "B": "Four and a Half Suta",
+          "C": "Seven Suta",
+          "D": "Three and a Half Suta"
+        },
+        "bn": {
+          "A": "তিন সুতা",
+          "B": "সাড়ে চার সুতা",
+          "C": "সাত সুতা",
+          "D": "সাড়ে তিন সুতা"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 40,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Three and a Half Suta = ?",
+        "bn": "সাড়ে তিন সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "7/16\"",
+          "B": "1/8\"",
+          "C": "5/16\"",
+          "D": "1\""
+        },
+        "bn": {
+          "A": "7/16\"",
+          "B": "1/8\"",
+          "C": "5/16\"",
+          "D": "1\""
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 41,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "9/16\" = ?",
+        "bn": "9/16\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Four and a Half Suta",
+          "B": "Two Suta",
+          "C": "Three and a Half Suta",
+          "D": "Seven Suta"
+        },
+        "bn": {
+          "A": "সাড়ে চার সুতা",
+          "B": "দুই সুতা",
+          "C": "সাড়ে তিন সুতা",
+          "D": "সাত সুতা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 42,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Four and a Half Suta = ?",
+        "bn": "সাড়ে চার সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "15/16\"",
+          "B": "1/2\"",
+          "C": "9/16\"",
+          "D": "1/16\""
+        },
+        "bn": {
+          "A": "15/16\"",
+          "B": "1/2\"",
+          "C": "9/16\"",
+          "D": "1/16\""
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 43,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "11/16\" = ?",
+        "bn": "11/16\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Five and a Half Suta",
+          "B": "Three and a Half Suta",
+          "C": "Quarter Suta (Powa Suta)",
+          "D": "Half Suta"
+        },
+        "bn": {
+          "A": "সাড়ে পাঁচ সুতা",
+          "B": "সাড়ে তিন সুতা",
+          "C": "পোয়া সুতা",
+          "D": "হাফ সুতা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 44,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Five and a Half Suta = ?",
+        "bn": "সাড়ে পাঁচ সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1/2\"",
+          "B": "13/16\"",
+          "C": "11/16\"",
+          "D": "7/8\""
+        },
+        "bn": {
+          "A": "1/2\"",
+          "B": "13/16\"",
+          "C": "11/16\"",
+          "D": "7/8\""
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 45,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "13/16\" = ?",
+        "bn": "13/16\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Eight Suta",
+          "B": "Four Suta",
+          "C": "Six and a Half Suta",
+          "D": "Two and a Half Suta"
+        },
+        "bn": {
+          "A": "আট সুতা",
+          "B": "চার সুতা",
+          "C": "সাড়ে ছয় সুতা",
+          "D": "আড়াই সুতা"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 46,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Six and a Half Suta = ?",
+        "bn": "সাড়ে ছয় সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "3/8\"",
+          "B": "13/16\"",
+          "C": "1/4\"",
+          "D": "9/16\""
+        },
+        "bn": {
+          "A": "3/8\"",
+          "B": "13/16\"",
+          "C": "1/4\"",
+          "D": "9/16\""
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 47,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "15/16\" = ?",
+        "bn": "15/16\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Six Suta",
+          "B": "Two Suta",
+          "C": "One and a Half Suta",
+          "D": "Seven and a Half Suta"
+        },
+        "bn": {
+          "A": "ছয় সুতা",
+          "B": "দুই সুতা",
+          "C": "দের সুতা",
+          "D": "সাড়ে সাত সুতা"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 48,
+      "section": {
+        "en": "1\" (16 Divisions)",
+        "bn": "১\" (ষোল ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Seven and a Half Suta = ?",
+        "bn": "সাড়ে সাত সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "3/16\"",
+          "B": "15/16\"",
+          "C": "1/32\"",
+          "D": "5/8\""
+        },
+        "bn": {
+          "A": "3/16\"",
+          "B": "15/16\"",
+          "C": "1/32\"",
+          "D": "5/8\""
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 49,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1/16\" (Half Suta) = ?",
+        "bn": "1/16\" (হাফ সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "187.5 parts",
+          "B": "62.5 parts",
+          "C": "750 parts",
+          "D": "1000 parts"
+        },
+        "bn": {
+          "A": "১৮৭.৫ ভাগ",
+          "B": "৬২.৫ ভাগ",
+          "C": "৭৫০ ভাগ",
+          "D": "১০০০ ভাগ"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 50,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "62.5 parts = ?",
+        "bn": "৬২.৫ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "One Suta",
+          "B": "1/16\" (Half Suta)",
+          "C": "Four and a Half Suta",
+          "D": "Five Suta"
+        },
+        "bn": {
+          "A": "এক সুতা",
+          "B": "1/16\" (হাফ সুতা)",
+          "C": "সাড়ে চার সুতা",
+          "D": "পাঁচ সুতা"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 51,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "3/16\" (One and a Half Suta) = ?",
+        "bn": "3/16\" (দের সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "875 parts",
+          "B": "187.5 parts",
+          "C": "62.5 parts",
+          "D": "500 parts"
+        },
+        "bn": {
+          "A": "৮৭৫ ভাগ",
+          "B": "১৮৭.৫ ভাগ",
+          "C": "৬২.৫ ভাগ",
+          "D": "৫০০ ভাগ"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 52,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "187.5 parts = ?",
+        "bn": "১৮৭.৫ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "One and a Half Suta",
+          "B": "Seven and a Half Suta",
+          "C": "Half Suta",
+          "D": "3/16\" (One and a Half Suta)"
+        },
+        "bn": {
+          "A": "দের সুতা",
+          "B": "সাড়ে সাত সুতা",
+          "C": "হাফ সুতা",
+          "D": "3/16\" (দের সুতা)"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 53,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "5/16\" (Two and a Half Suta) = ?",
+        "bn": "5/16\" (আড়াই সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "312.5 parts",
+          "B": "625 parts",
+          "C": "125 parts",
+          "D": "750 parts"
+        },
+        "bn": {
+          "A": "৩১২.৫ ভাগ",
+          "B": "৬২৫ ভাগ",
+          "C": "১২৫ ভাগ",
+          "D": "৭৫০ ভাগ"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 54,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "312.5 parts = ?",
+        "bn": "৩১২.৫ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "5/16\" (Two and a Half Suta)",
+          "B": "Two and a Half Suta",
+          "C": "Six Suta",
+          "D": "Half Suta"
+        },
+        "bn": {
+          "A": "5/16\" (আড়াই সুতা)",
+          "B": "আড়াই সুতা",
+          "C": "ছয় সুতা",
+          "D": "হাফ সুতা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 55,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "7/16\" (Three and a Half Suta) = ?",
+        "bn": "7/16\" (সাড়ে তিন সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "437.5 parts",
+          "B": "500 parts",
+          "C": "125 parts",
+          "D": "750 parts"
+        },
+        "bn": {
+          "A": "৪৩৭.৫ ভাগ",
+          "B": "৫০০ ভাগ",
+          "C": "১২৫ ভাগ",
+          "D": "৭৫০ ভাগ"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 56,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "437.5 parts = ?",
+        "bn": "৪৩৭.৫ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Six and a Half Suta",
+          "B": "Six Suta",
+          "C": "7/16\" (Three and a Half Suta)",
+          "D": "Four and a Half Suta"
+        },
+        "bn": {
+          "A": "সাড়ে ছয় সুতা",
+          "B": "ছয় সুতা",
+          "C": "7/16\" (সাড়ে তিন সুতা)",
+          "D": "সাড়ে চার সুতা"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 57,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "9/16\" (Four and a Half Suta) = ?",
+        "bn": "9/16\" (সাড়ে চার সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "312.5 parts",
+          "B": "562.5 parts",
+          "C": "1000 parts",
+          "D": "62.5 parts"
+        },
+        "bn": {
+          "A": "৩১২.৫ ভাগ",
+          "B": "৫৬২.৫ ভাগ",
+          "C": "১০০০ ভাগ",
+          "D": "৬২.৫ ভাগ"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 58,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "562.5 parts = ?",
+        "bn": "৫৬২.৫ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Two and a Half Suta",
+          "B": "Four and a Half Suta",
+          "C": "Six and a Half Suta",
+          "D": "9/16\" (Four and a Half Suta)"
+        },
+        "bn": {
+          "A": "আড়াই সুতা",
+          "B": "সাড়ে চার সুতা",
+          "C": "সাড়ে ছয় সুতা",
+          "D": "9/16\" (সাড়ে চার সুতা)"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 59,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "11/16\" (Five and a Half Suta) = ?",
+        "bn": "11/16\" (সাড়ে পাঁচ সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "250 parts",
+          "B": "562.5 parts",
+          "C": "62.5 parts",
+          "D": "687.5 parts"
+        },
+        "bn": {
+          "A": "২৫০ ভাগ",
+          "B": "৫৬২.৫ ভাগ",
+          "C": "৬২.৫ ভাগ",
+          "D": "৬৮৭.৫ ভাগ"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 60,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "687.5 parts = ?",
+        "bn": "৬৮৭.৫ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "11/16\" (Five and a Half Suta)",
+          "B": "One and a Half Suta",
+          "C": "One Suta",
+          "D": "Half Suta"
+        },
+        "bn": {
+          "A": "11/16\" (সাড়ে পাঁচ সুতা)",
+          "B": "দের সুতা",
+          "C": "এক সুতা",
+          "D": "হাফ সুতা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 61,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "13/16\" (Six and a Half Suta) = ?",
+        "bn": "13/16\" (সাড়ে ছয় সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "812.5 parts",
+          "B": "437.5 parts",
+          "C": "625 parts",
+          "D": "62.5 parts"
+        },
+        "bn": {
+          "A": "৮১২.৫ ভাগ",
+          "B": "৪৩৭.৫ ভাগ",
+          "C": "৬২৫ ভাগ",
+          "D": "৬২.৫ ভাগ"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 62,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "812.5 parts = ?",
+        "bn": "৮১২.৫ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Six Suta",
+          "B": "13/16\" (Six and a Half Suta)",
+          "C": "Eight Suta",
+          "D": "One and a Half Suta"
+        },
+        "bn": {
+          "A": "ছয় সুতা",
+          "B": "13/16\" (সাড়ে ছয় সুতা)",
+          "C": "আট সুতা",
+          "D": "দের সুতা"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 63,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "15/16\" (Seven and a Half Suta) = ?",
+        "bn": "15/16\" (সাড়ে সাত সুতা) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "875 parts",
+          "B": "812.5 parts",
+          "C": "187.5 parts",
+          "D": "937.5 parts"
+        },
+        "bn": {
+          "A": "৮৭৫ ভাগ",
+          "B": "৮১২.৫ ভাগ",
+          "C": "১৮৭.৫ ভাগ",
+          "D": "৯৩৭.৫ ভাগ"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 64,
+      "section": {
+        "en": "1\" (16 Divisions - 1000 Parts)",
+        "bn": "১\" (ষোল ভাগ - ১০০০ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "937.5 parts = ?",
+        "bn": "৯৩৭.৫ ভাগ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Two Suta",
+          "B": "Four Suta",
+          "C": "One and a Half Suta",
+          "D": "15/16\" (Seven and a Half Suta)"
+        },
+        "bn": {
+          "A": "দুই সুতা",
+          "B": "চার সুতা",
+          "C": "দের সুতা",
+          "D": "15/16\" (সাড়ে সাত সুতা)"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 65,
+      "section": {
+        "en": "1\" (32 Divisions)",
+        "bn": "১\" (বত্রিশ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1/32\" = ?",
+        "bn": "1/32\" = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Eight Suta",
+          "B": "Two and a Half Suta",
+          "C": "Quarter Suta (Powa Suta)",
+          "D": "Three and a Half Suta"
+        },
+        "bn": {
+          "A": "আট সুতা",
+          "B": "আড়াই সুতা",
+          "C": "পোয়া সুতা",
+          "D": "সাড়ে তিন সুতা"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 66,
+      "section": {
+        "en": "1\" (32 Divisions)",
+        "bn": "১\" (বত্রিশ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Quarter Suta (Powa Suta) = ?",
+        "bn": "পোয়া সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1/32\"",
+          "B": "1/16\"",
+          "C": "3/8\"",
+          "D": "9/16\""
+        },
+        "bn": {
+          "A": "1/32\"",
+          "B": "1/16\"",
+          "C": "3/8\"",
+          "D": "9/16\""
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 67,
+      "section": {
+        "en": "1\" (32 Divisions)",
+        "bn": "১\" (বত্রিশ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1/16\" (32-div table) = ?",
+        "bn": "1/16\" (বত্রিশ ভাগ টেবিল) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "One Suta",
+          "B": "Seven Suta",
+          "C": "Five and a Half Suta",
+          "D": "Half Suta"
+        },
+        "bn": {
+          "A": "এক সুতা",
+          "B": "সাত সুতা",
+          "C": "সাড়ে পাঁচ সুতা",
+          "D": "হাফ সুতা"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 68,
+      "section": {
+        "en": "1\" (32 Divisions)",
+        "bn": "১\" (বত্রিশ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Half Suta = ?",
+        "bn": "হাফ সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1/16\" (32-div table)",
+          "B": "1/4\"",
+          "C": "1/32\"",
+          "D": "1\""
+        },
+        "bn": {
+          "A": "1/16\" (বত্রিশ ভাগ টেবিল)",
+          "B": "1/4\"",
+          "C": "1/32\"",
+          "D": "1\""
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 69,
+      "section": {
+        "en": "1\" (32 Divisions)",
+        "bn": "১\" (বত্রিশ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1/8\" (32-div table) = ?",
+        "bn": "1/8\" (বত্রিশ ভাগ টেবিল) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Two Suta",
+          "B": "One Suta",
+          "C": "Six Suta",
+          "D": "Six and a Half Suta"
+        },
+        "bn": {
+          "A": "দুই সুতা",
+          "B": "এক সুতা",
+          "C": "ছয় সুতা",
+          "D": "সাড়ে ছয় সুতা"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 70,
+      "section": {
+        "en": "1\" (32 Divisions)",
+        "bn": "১\" (বত্রিশ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "One Suta = ?",
+        "bn": "এক সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1/8\" (32-div table)",
+          "B": "3/4\"",
+          "C": "3/8\"",
+          "D": "1/2\""
+        },
+        "bn": {
+          "A": "1/8\" (বত্রিশ ভাগ টেবিল)",
+          "B": "3/4\"",
+          "C": "3/8\"",
+          "D": "1/2\""
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 71,
+      "section": {
+        "en": "1\" (32 Divisions)",
+        "bn": "১\" (বত্রিশ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "3/16\" (32-div table) = ?",
+        "bn": "3/16\" (বত্রিশ ভাগ টেবিল) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "Two Suta",
+          "B": "Five Suta",
+          "C": "One and a Half Suta",
+          "D": "One Suta"
+        },
+        "bn": {
+          "A": "দুই সুতা",
+          "B": "পাঁচ সুতা",
+          "C": "দেড় সুতা",
+          "D": "এক সুতা"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 72,
+      "section": {
+        "en": "1\" (32 Divisions)",
+        "bn": "১\" (বত্রিশ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "One and a Half Suta = ?",
+        "bn": "দেড় সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1/32\"",
+          "B": "3/8\"",
+          "C": "3/16\" (32-div table)",
+          "D": "7/8\""
+        },
+        "bn": {
+          "A": "1/32\"",
+          "B": "3/8\"",
+          "C": "3/16\" (বত্রিশ ভাগ টেবিল)",
+          "D": "7/8\""
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 73,
+      "section": {
+        "en": "1\" (32 Divisions)",
+        "bn": "১\" (বত্রিশ ভাগ)"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "5/16\" (32-div table) = ?",
+        "bn": "5/16\" (বত্রিশ ভাগ টেবিল) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "One Suta",
+          "B": "Three Suta",
+          "C": "Two and a Half Suta",
+          "D": "Two Suta"
+        },
+        "bn": {
+          "A": "এক সুতা",
+          "B": "তিন সুতা",
+          "C": "আড়াই সুতা",
+          "D": "দুই সুতা"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 74,
+      "section": {
+        "en": "1\" (32 Divisions)",
+        "bn": "১\" (বত্রিশ ভাগ)"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "Two and a Half Suta = ?",
+        "bn": "আড়াই সুতা = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1/32\"",
+          "B": "5/16\" (32-div table)",
+          "C": "3/16\"",
+          "D": "9/16\""
+        },
+        "bn": {
+          "A": "1/32\"",
+          "B": "5/16\" (বত্রিশ ভাগ টেবিল)",
+          "C": "3/16\"",
+          "D": "9/16\""
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 75,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1 Inch = ?",
+        "bn": "১ ইঞ্চি = ?"
+      },
+      "options": {
+        "en": {
+          "A": "3 MM Millimeter (Approx.)",
+          "B": "2.54 CM (Centimeter)",
+          "C": "1/8 Inch",
+          "D": "39.37 Inches"
+        },
+        "bn": {
+          "A": "৩ MM মিলিমিটার (প্রায়)",
+          "B": "২.৫৪ CM (সেন্টিমিটার)",
+          "C": "১/৮ ইঞ্চি",
+          "D": "৩৯.৩৭ ইঞ্চি"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 76,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "2.54 CM (Centimeter) = ?",
+        "bn": "২.৫৪ CM (সেন্টিমিটার) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1 Inch",
+          "B": "12 Inches",
+          "C": "25.4 MM (Millimeter)",
+          "D": "1 CM (Centimeter)"
+        },
+        "bn": {
+          "A": "১ ইঞ্চি",
+          "B": "১২ ইঞ্চি",
+          "C": "২৫.৪ MM (মিলিমিটার)",
+          "D": "১ CM (সেন্টিমিটার)"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 77,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1 Inch = ?",
+        "bn": "১ ইঞ্চি = ?"
+      },
+      "options": {
+        "en": {
+          "A": "2.54 CM (Centimeter)",
+          "B": "100 CM (Centimeter)",
+          "C": "25.4 MM (Millimeter)",
+          "D": "36 Inches"
+        },
+        "bn": {
+          "A": "২.৫৪ CM (সেন্টিমিটার)",
+          "B": "১০০ CM (সেন্টিমিটার)",
+          "C": "২৫.৪ MM (মিলিমিটার)",
+          "D": "৩৬ ইঞ্চি"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 78,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "25.4 MM (Millimeter) = ?",
+        "bn": "২৫.৪ MM (মিলিমিটার) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1/8 Inch",
+          "B": "3 Feet",
+          "C": "1 Inch",
+          "D": "1 Meter"
+        },
+        "bn": {
+          "A": "১/৮ ইঞ্চি",
+          "B": "৩ ফুট",
+          "C": "১ ইঞ্চি",
+          "D": "১ মিটার"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 79,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "12 Inches = ?",
+        "bn": "১২ ইঞ্চি = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1 CM (Centimeter)",
+          "B": "3 Feet",
+          "C": "100 CM (Centimeter)",
+          "D": "1 Foot"
+        },
+        "bn": {
+          "A": "১ CM (সেন্টিমিটার)",
+          "B": "৩ ফুট",
+          "C": "১০০ CM (সেন্টিমিটার)",
+          "D": "১ ফুট"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 80,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "1 Foot = ?",
+        "bn": "১ ফুট = ?"
+      },
+      "options": {
+        "en": {
+          "A": "91.88 CM (Centimeter)",
+          "B": "12 Inches",
+          "C": "1 Yard",
+          "D": "39.37 Inches"
+        },
+        "bn": {
+          "A": "৯১.৮৮ CM (সেন্টিমিটার)",
+          "B": "১২ ইঞ্চি",
+          "C": "১ গজ",
+          "D": "৩৯.৩৭ ইঞ্চি"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 81,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "3 Feet = ?",
+        "bn": "৩ ফুট = ?"
+      },
+      "options": {
+        "en": {
+          "A": "3 MM Millimeter (Approx.)",
+          "B": "36 Inches",
+          "C": "1 Yard",
+          "D": "12 Inches"
+        },
+        "bn": {
+          "A": "৩ MM মিলিমিটার (প্রায়)",
+          "B": "৩৬ ইঞ্চি",
+          "C": "১ গজ",
+          "D": "১২ ইঞ্চি"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 82,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "1 Yard = ?",
+        "bn": "১ গজ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "25.4 MM (Millimeter)",
+          "B": "3 MM Millimeter (Approx.)",
+          "C": "1/8 Inch",
+          "D": "3 Feet"
+        },
+        "bn": {
+          "A": "২৫.৪ MM (মিলিমিটার)",
+          "B": "৩ MM মিলিমিটার (প্রায়)",
+          "C": "১/৮ ইঞ্চি",
+          "D": "৩ ফুট"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 83,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "36 Inches = ?",
+        "bn": "৩৬ ইঞ্চি = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1 Foot",
+          "B": "1 Yard",
+          "C": "3 Feet",
+          "D": "36 Inches"
+        },
+        "bn": {
+          "A": "১ ফুট",
+          "B": "১ গজ",
+          "C": "৩ ফুট",
+          "D": "৩৬ ইঞ্চি"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 84,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "1 Yard = ?",
+        "bn": "১ গজ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "12 Inches",
+          "B": "25.4 MM (Millimeter)",
+          "C": "36 Inches",
+          "D": "1 Yard"
+        },
+        "bn": {
+          "A": "১২ ইঞ্চি",
+          "B": "২৫.৪ MM (মিলিমিটার)",
+          "C": "৩৬ ইঞ্চি",
+          "D": "১ গজ"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 85,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "39.37 Inches = ?",
+        "bn": "৩৯.৩৭ ইঞ্চি = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1 Yard",
+          "B": "1 Meter",
+          "C": "10 MM (Millimeter)",
+          "D": "3 Feet"
+        },
+        "bn": {
+          "A": "১ গজ",
+          "B": "১ মিটার",
+          "C": "১০ MM (মিলিমিটার)",
+          "D": "৩ ফুট"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 86,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "1 Meter = ?",
+        "bn": "১ মিটার = ?"
+      },
+      "options": {
+        "en": {
+          "A": "36 Inches",
+          "B": "1 Inch",
+          "C": "1 Meter",
+          "D": "39.37 Inches"
+        },
+        "bn": {
+          "A": "৩৬ ইঞ্চি",
+          "B": "১ ইঞ্চি",
+          "C": "১ মিটার",
+          "D": "৩৯.৩৭ ইঞ্চি"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 87,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "1/8 Inch = ?",
+        "bn": "১/৮ ইঞ্চি = ?"
+      },
+      "options": {
+        "en": {
+          "A": "3 MM Millimeter (Approx.)",
+          "B": "1 Inch",
+          "C": "36 Inches",
+          "D": "1 CM (Centimeter)"
+        },
+        "bn": {
+          "A": "৩ MM মিলিমিটার (প্রায়)",
+          "B": "১ ইঞ্চি",
+          "C": "৩৬ ইঞ্চি",
+          "D": "১ CM (সেন্টিমিটার)"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 88,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "3 MM Millimeter (Approx.) = ?",
+        "bn": "৩ MM মিলিমিটার (প্রায়) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "100 CM (Centimeter)",
+          "B": "1 Inch",
+          "C": "25.4 MM (Millimeter)",
+          "D": "1/8 Inch"
+        },
+        "bn": {
+          "A": "১০০ CM (সেন্টিমিটার)",
+          "B": "১ ইঞ্চি",
+          "C": "২৫.৪ MM (মিলিমিটার)",
+          "D": "১/৮ ইঞ্চি"
+        }
+      },
+      "correctAnswer": "D"
+    },
+    {
+      "id": 89,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "10 MM (Millimeter) = ?",
+        "bn": "১০ MM (মিলিমিটার) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "91.88 CM (Centimeter)",
+          "B": "10 MM (Millimeter)",
+          "C": "1 CM (Centimeter)",
+          "D": "3 Feet"
+        },
+        "bn": {
+          "A": "৯১.৮৮ CM (সেন্টিমিটার)",
+          "B": "১০ MM (মিলিমিটার)",
+          "C": "১ CM (সেন্টিমিটার)",
+          "D": "৩ ফুট"
+        }
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 90,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "1 CM (Centimeter) = ?",
+        "bn": "১ CM (সেন্টিমিটার) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "10 MM (Millimeter)",
+          "B": "1 Inch",
+          "C": "1 Yard",
+          "D": "1 Meter"
+        },
+        "bn": {
+          "A": "১০ MM (মিলিমিটার)",
+          "B": "১ ইঞ্চি",
+          "C": "১ গজ",
+          "D": "১ মিটার"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 91,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "100 CM (Centimeter) = ?",
+        "bn": "১০০ CM (সেন্টিমিটার) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "36 Inches",
+          "B": "1 Meter",
+          "C": "12 Inches",
+          "D": "1 Yard"
+        },
+        "bn": {
+          "A": "৩৬ ইঞ্চি",
+          "B": "১ মিটার",
+          "C": "১২ ইঞ্চি",
+          "D": "১ গজ"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 92,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "1 Meter = ?",
+        "bn": "১ মিটার = ?"
+      },
+      "options": {
+        "en": {
+          "A": "100 CM (Centimeter)",
+          "B": "36 Inches",
+          "C": "1 Inch",
+          "D": "1 CM (Centimeter)"
+        },
+        "bn": {
+          "A": "১০০ CM (সেন্টিমিটার)",
+          "B": "৩৬ ইঞ্চি",
+          "C": "১ ইঞ্চি",
+          "D": "১ CM (সেন্টিমিটার)"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 93,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "left_to_right",
+      "question": {
+        "en": "91.88 CM (Centimeter) = ?",
+        "bn": "৯১.৮৮ CM (সেন্টিমিটার) = ?"
+      },
+      "options": {
+        "en": {
+          "A": "1 Yard",
+          "B": "12 Inches",
+          "C": "1 Meter",
+          "D": "1 Foot"
+        },
+        "bn": {
+          "A": "১ গজ",
+          "B": "১২ ইঞ্চি",
+          "C": "১ মিটার",
+          "D": "১ ফুট"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 94,
+      "section": {
+        "en": "Other Units",
+        "bn": "অন্যান্য একক"
+      },
+      "direction": "right_to_left",
+      "question": {
+        "en": "1 Yard = ?",
+        "bn": "১ গজ = ?"
+      },
+      "options": {
+        "en": {
+          "A": "91.88 CM (Centimeter)",
+          "B": "25.4 MM (Millimeter)",
+          "C": "36 Inches",
+          "D": "1 Inch"
+        },
+        "bn": {
+          "A": "৯১.৮৮ CM (সেন্টিমিটার)",
+          "B": "২৫.৪ MM (মিলিমিটার)",
+          "C": "৩৬ ইঞ্চি",
+          "D": "১ ইঞ্চি"
+        }
+      },
+      "correctAnswer": "A"
+    }
+  ]
+}

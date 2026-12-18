@@ -1,0 +1,6 @@
+{
+  "name": "QualityHub",
+  "description": "QualityHub — Finishing Quality leave tracking, line layout, night-duty roster, daily quiz, and live weather for Standard Stitches Ltd.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

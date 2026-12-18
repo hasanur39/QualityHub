@@ -1,11 +1,14 @@
-<div align="center">
+# QualityHub
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Offline-first Finishing Quality leave tracking, line station layout, night-duty roster, bilingual daily quiz (`English / বাংলা`), live Bangladesh weather clock, and Google Apps Script cloud sync for **Standard Stitches Ltd**.
 
-  <h1>Built with AI Studio</h2>
+## Quick Commands
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- `npm run dev` — Start development server on port `3000`
+- `npm run build` — Build both the installable PWA (`dist/`) and the standalone single-file `dist-standalone/index.html`
+- `npm run build:standalone` — Build only the standalone single-file `dist-standalone/index.html`
+- `npm start` — Run production Express server on port `3000` (includes Admin-only `GET /download/index.html`)
+- `npm run lint` — Run TypeScript type check (`tsc --noEmit`)
+- `npx --yes tsx --test src/utils/qualityLogic.test.ts` — Run automated unit and bundle tests
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+See [`DOCUMENTATION.md`](./DOCUMENTATION.md) for full architecture, security RBAC, standalone `file://` usage, and deployment instructions.

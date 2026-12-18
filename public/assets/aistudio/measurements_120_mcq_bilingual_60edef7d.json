@@ -1,0 +1,1810 @@
+{
+  "source": "STANDARD | GROIUP — QUALITY REGULAR TRANING PROGRAM (QRTP)-2026 — MEASUREMENT SHEET",
+  "totalQuestions": 120,
+  "languages": [
+    "en",
+    "bn"
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "According to the 1\" (8 divisions) table, what does 1/8\" equal in Suta?",
+        "bn": "১\" (আট ভাগ) টেবিল অনুযায়ী 1/8\" সমান কত সুতা?"
+      },
+      "options": {
+        "A": "Half Suta / হাফ সুতা",
+        "B": "One Suta / এক সুতা",
+        "C": "Two Suta / দুই সুতা",
+        "D": "Three Suta / তিন সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 2,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "In the 1\" (8 divisions) chart, 1/8\" (এক সুতা) equals how many parts out of 1,000?",
+        "bn": "১\" (আট ভাগ) চার্টে 1/8\" (এক সুতা) ১০০০ ভাগের কত ভাগের সমান?"
+      },
+      "options": {
+        "A": "62.5 parts / ৬২.৫ ভাগ",
+        "B": "125 parts / ১২৫ ভাগ",
+        "C": "187.5 parts / ১৮৭.৫ ভাগ",
+        "D": "250 parts / ২৫০ ভাগ"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 3,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "Which inch fraction equals দুই সুতা (Two Suta) in the 1\" (8 divisions) section?",
+        "bn": "১\" (আট ভাগ) অংশে দুই সুতা (Two Suta) কোন ইঞ্চি ভগ্নাংশের সমান?"
+      },
+      "options": {
+        "A": "1/8\"",
+        "B": "1/4\"",
+        "C": "3/8\"",
+        "D": "1/2\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 4,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "In the 1\" (8 divisions) table, 1/4\" (দুই সুতা) corresponds to how many 1000-part divisions?",
+        "bn": "১\" (আট ভাগ) টেবিলে 1/4\" (দুই সুতা) ১০০০ ভাগের কত ভাগের সমান?"
+      },
+      "options": {
+        "A": "125 parts / ১২৫ ভাগ",
+        "B": "250 parts / ২৫০ ভাগ",
+        "C": "312.5 parts / ৩১২.৫ ভাগ",
+        "D": "375 parts / ৩৭৫ ভাগ"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 5,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "What is 3/8\" equal to in Suta on the measurement sheet?",
+        "bn": "মেজারমেন্ট শিটে 3/8\" কত সুতার সমান?"
+      },
+      "options": {
+        "A": "Two Suta / দুই সুতা",
+        "B": "Three Suta / তিন সুতা",
+        "C": "Four Suta / চার সুতা",
+        "D": "Five Suta / পাঁচ সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 6,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "How many 1000-part divisions equal 3/8\" (তিন সুতা)?",
+        "bn": "3/8\" (তিন সুতা) ১০০০ ভাগের কত ভাগের সমান?"
+      },
+      "options": {
+        "A": "250 parts / ২৫০ ভাগ",
+        "B": "312.5 parts / ৩১২.৫ ভাগ",
+        "C": "375 parts / ৩৭৫ ভাগ",
+        "D": "500 parts / ৫০০ ভাগ"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 7,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "In the 1\" (8 divisions) chart, 1/2\" equals which Suta value?",
+        "bn": "১\" (আট ভাগ) চার্টে 1/2\" কোন সুতা মানের সমান?"
+      },
+      "options": {
+        "A": "Three Suta / তিন সুতা",
+        "B": "Four Suta / চার সুতা",
+        "C": "Five Suta / পাঁচ সুতা",
+        "D": "Six Suta / ছয় সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 8,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "What is the 1000-part value of 1/2\" (চার সুতা) on the sheet?",
+        "bn": "শিটে 1/2\" (চার সুতা)-এর ১০০০ ভাগের মান কত?"
+      },
+      "options": {
+        "A": "375 parts / ৩৭৫ ভাগ",
+        "B": "437.5 parts / ৪৩৭.৫ ভাগ",
+        "C": "500 parts / ৫০০ ভাগ",
+        "D": "625 parts / ৬২৫ ভাগ"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 9,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "Which inch fraction equals পাঁচ সুতা (Five Suta) in the 1\" (8 divisions) table?",
+        "bn": "১\" (আট ভাগ) টেবিলে পাঁচ সুতা (Five Suta) কোন ভগ্নাংশের সমান?"
+      },
+      "options": {
+        "A": "3/8\"",
+        "B": "1/2\"",
+        "C": "5/8\"",
+        "D": "3/4\""
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 10,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "In the 1\" (8 divisions) section, 5/8\" (পাঁচ সুতা) equals how many 1000-part divisions?",
+        "bn": "১\" (আট ভাগ) অংশে 5/8\" (পাঁচ সুতা) ১০০০ ভাগের কত ভাগের সমান?"
+      },
+      "options": {
+        "A": "500 parts / ৫০০ ভাগ",
+        "B": "562.5 parts / ৫৬২.৫ ভাগ",
+        "C": "625 parts / ৬২৫ ভাগ",
+        "D": "750 parts / ৭৫০ ভাগ"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 11,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "What is 3/4\" equal to in Suta on the measurement sheet?",
+        "bn": "মেজারমেন্ট শিটে 3/4\" কত সুতার সমান?"
+      },
+      "options": {
+        "A": "Four Suta / চার সুতা",
+        "B": "Five Suta / পাঁচ সুতা",
+        "C": "Six Suta / ছয় সুতা",
+        "D": "Seven Suta / সাত সুতা"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 12,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "How many 1000-part divisions equal 3/4\" (ছয় সুতা)?",
+        "bn": "3/4\" (ছয় সুতা) ১০০০ ভাগের কত ভাগের সমান?"
+      },
+      "options": {
+        "A": "625 parts / ৬২৫ ভাগ",
+        "B": "687.5 parts / ৬৮৭.৫ ভাগ",
+        "C": "750 parts / ৭৫০ ভাগ",
+        "D": "875 parts / ৮৭৫ ভাগ"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 13,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "In the 1\" (8 divisions) chart, 7/8\" equals which Suta value?",
+        "bn": "১\" (আট ভাগ) চার্টে 7/8\" কোন সুতা মানের সমান?"
+      },
+      "options": {
+        "A": "Six Suta / ছয় সুতা",
+        "B": "Seven Suta / সাত সুতা",
+        "C": "Eight Suta / আট সুতা",
+        "D": "Five Suta / পাঁচ সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 14,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "What is the 1000-part value of 7/8\" (সাত সুতা) on the sheet?",
+        "bn": "শিটে 7/8\" (সাত সুতা)-এর ১০০০ ভাগের মান কত?"
+      },
+      "options": {
+        "A": "750 parts / ৭৫০ ভাগ",
+        "B": "812.5 parts / ৮১২.৫ ভাগ",
+        "C": "875 parts / ৮৭৫ ভাগ",
+        "D": "937.5 parts / ৯৩৭.৫ ভাগ"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 15,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "On the measurement sheet, 1\" equals how many Suta in total?",
+        "bn": "মেজারমেন্ট শিটে 1\" মোট কত সুতার সমান?"
+      },
+      "options": {
+        "A": "Six Suta / ছয় সুতা",
+        "B": "Seven Suta / সাত সুতা",
+        "C": "Eight Suta / আট সুতা",
+        "D": "Ten Suta / দশ সুতা"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 16,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "In the 1\" (8 divisions) chart, 1\" (আট সুতা) equals how many 1000-part divisions?",
+        "bn": "১\" (আট ভাগ) চার্টে 1\" (আট সুতা) ১০০০ ভাগের কত ভাগের সমান?"
+      },
+      "options": {
+        "A": "875 parts / ৮৭৫ ভাগ",
+        "B": "937.5 parts / ৯৩৭.৫ ভাগ",
+        "C": "1000 parts / ১০০০ ভাগ",
+        "D": "500 parts / ৫০০ ভাগ"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 17,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "Which fraction equals 125 parts out of 1,000 on the sheet?",
+        "bn": "শিটে ১০০০ ভাগের ১২৫ ভাগ কোন ভগ্নাংশের সমান?"
+      },
+      "options": {
+        "A": "1/16\"",
+        "B": "1/8\"",
+        "C": "3/16\"",
+        "D": "1/4\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 18,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "Which fraction equals 250 parts out of 1,000 on the sheet?",
+        "bn": "শিটে ১০০০ ভাগের ২৫০ ভাগ কোন ভগ্নাংশের সমান?"
+      },
+      "options": {
+        "A": "1/8\"",
+        "B": "3/16\"",
+        "C": "1/4\"",
+        "D": "5/16\""
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 19,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "Which fraction equals 375 parts out of 1,000 on the sheet?",
+        "bn": "শিটে ১০০০ ভাগের ৩৭৫ ভাগ কোন ভগ্নাংশের সমান?"
+      },
+      "options": {
+        "A": "1/4\"",
+        "B": "5/16\"",
+        "C": "3/8\"",
+        "D": "1/2\""
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 20,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "Which fraction equals 500 parts out of 1,000 on the sheet?",
+        "bn": "শিটে ১০০০ ভাগের ৫০০ ভাগ কোন ভগ্নাংশের সমান?"
+      },
+      "options": {
+        "A": "3/8\"",
+        "B": "1/2\"",
+        "C": "5/8\"",
+        "D": "3/4\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 21,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "Which fraction equals 625 parts out of 1,000 on the sheet?",
+        "bn": "শিটে ১০০০ ভাগের ৬২৫ ভাগ কোন ভগ্নাংশের সমান?"
+      },
+      "options": {
+        "A": "1/2\"",
+        "B": "5/8\"",
+        "C": "3/4\"",
+        "D": "7/8\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 22,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "Which fraction equals 750 parts out of 1,000 on the sheet?",
+        "bn": "শিটে ১০০০ ভাগের ৭৫০ ভাগ কোন ভগ্নাংশের সমান?"
+      },
+      "options": {
+        "A": "5/8\"",
+        "B": "3/4\"",
+        "C": "7/8\"",
+        "D": "1\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 23,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "Which fraction equals 875 parts out of 1,000 on the sheet?",
+        "bn": "শিটে ১০০০ ভাগের ৮৭৫ ভাগ কোন ভগ্নাংশের সমান?"
+      },
+      "options": {
+        "A": "5/8\"",
+        "B": "3/4\"",
+        "C": "7/8\"",
+        "D": "1\""
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 24,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "Each step of 1 Suta (এক সুতা) in the 1\" (8 divisions) chart adds how many 1000-part divisions?",
+        "bn": "১\" (আট ভাগ) চার্টে প্রতি ১ সুতা (এক সুতা) বাড়লে ১০০০ ভাগের কত ভাগ বাড়ে?"
+      },
+      "options": {
+        "A": "62.5 parts / ৬২.৫ ভাগ",
+        "B": "100 parts / ১০০ ভাগ",
+        "C": "125 parts / ১২৫ ভাগ",
+        "D": "250 parts / ২৫০ ভাগ"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 25,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "What is the Bangla term for 'One Suta' on the measurement sheet?",
+        "bn": "মেজারমেন্ট শিটে 'One Suta'-এর বাংলা পরিভাষা কী?"
+      },
+      "options": {
+        "A": "হাফ সুতা",
+        "B": "এক সুতা",
+        "C": "পোয়া সুতা",
+        "D": "দের সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 26,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "What is the Bangla term for 'Four Suta' on the measurement sheet?",
+        "bn": "মেজারমেন্ট শিটে 'Four Suta'-এর বাংলা পরিভাষা কী?"
+      },
+      "options": {
+        "A": "তিন সুতা",
+        "B": "চার সুতা",
+        "C": "পাঁচ সুতা",
+        "D": "ছয় সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 27,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "What is the Bangla term for 'Six Suta' on the measurement sheet?",
+        "bn": "মেজারমেন্ট শিটে 'Six Suta'-এর বাংলা পরিভাষা কী?"
+      },
+      "options": {
+        "A": "পাঁচ সুতা",
+        "B": "ছয় সুতা",
+        "C": "সাত সুতা",
+        "D": "আট সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 28,
+      "section": "1\" (8 Divisions / আট ভাগ)",
+      "question": {
+        "en": "What is the Bangla term for 'Seven Suta' on the measurement sheet?",
+        "bn": "মেজারমেন্ট শিটে 'Seven Suta'-এর বাংলা পরিভাষা কী?"
+      },
+      "options": {
+        "A": "ছয় সুতা",
+        "B": "সাত সুতা",
+        "C": "আট সুতা",
+        "D": "পাঁচ সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 29,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions / ষোল ভাগ) table, what is 1/16\" equal to in Suta?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 1/16\" কত সুতার সমান?"
+      },
+      "options": {
+        "A": "পোয়া সুতা",
+        "B": "হাফ সুতা",
+        "C": "এক সুতা",
+        "D": "দের সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 30,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 1/16\" (হাফ সুতা) equals how many 1000-part divisions?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 1/16\" (হাফ সুতা) ১০০০ ভাগের কত ভাগের সমান?"
+      },
+      "options": {
+        "A": "31.25 parts / ৩১.২৫ ভাগ",
+        "B": "62.5 parts / ৬২.৫ ভাগ",
+        "C": "125 parts / ১২৫ ভাগ",
+        "D": "187.5 parts / ১৮৭.৫ ভাগ"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 31,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, what does 3/16\" equal in Suta?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 3/16\" কত সুতার সমান?"
+      },
+      "options": {
+        "A": "এক সুতা",
+        "B": "দের সুতা",
+        "C": "আড়াই সুতা",
+        "D": "তিন সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 32,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 3/16\" (দের সুতা) equals how many 1000-part divisions?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 3/16\" (দের সুতা) ১০০০ ভাগের কত ভাগের সমান?"
+      },
+      "options": {
+        "A": "125 parts / ১২৫ ভাগ",
+        "B": "187.5 parts / ১৮৭.৫ ভাগ",
+        "C": "250 parts / ২৫০ ভাগ",
+        "D": "312.5 parts / ৩১২.৫ ভাগ"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 33,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, what does 5/16\" equal in Suta?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 5/16\" কত সুতার সমান?"
+      },
+      "options": {
+        "A": "দের সুতা",
+        "B": "আড়াই সুতা",
+        "C": "তিন সুতা",
+        "D": "সাড়ে তিন সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 34,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 5/16\" (আড়াই সুতা) equals how many 1000-part divisions?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 5/16\" (আড়াই সুতা) ১০০০ ভাগের কত ভাগের সমান?"
+      },
+      "options": {
+        "A": "250 parts / ২৫০ ভাগ",
+        "B": "312.5 parts / ৩১২.৫ ভাগ",
+        "C": "375 parts / ৩৭৫ ভাগ",
+        "D": "437.5 parts / ৪৩৭.৫ ভাগ"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 35,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, what does 7/16\" equal in Suta?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 7/16\" কত সুতার সমান?"
+      },
+      "options": {
+        "A": "তিন সুতা",
+        "B": "সাড়ে তিন সুতা",
+        "C": "চার সুতা",
+        "D": "সাড়ে চার সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 36,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 7/16\" (সাড়ে তিন সুতা) equals how many 1000-part divisions?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 7/16\" (সাড়ে তিন সুতা) ১০০০ ভাগের কত ভাগের সমান?"
+      },
+      "options": {
+        "A": "375 parts / ৩৭৫ ভাগ",
+        "B": "437.5 parts / ৪৩৭.৫ ভাগ",
+        "C": "500 parts / ৫০০ ভাগ",
+        "D": "562.5 parts / ৫৬২.৫ ভাগ"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 37,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, what does 9/16\" equal in Suta?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 9/16\" কত সুতার সমান?"
+      },
+      "options": {
+        "A": "চার সুতা",
+        "B": "সাড়ে চার সুতা",
+        "C": "পাঁচ সুতা",
+        "D": "সাড়ে পাঁচ সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 38,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 9/16\" (সাড়ে চার সুতা) equals how many 1000-part divisions?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 9/16\" (সাড়ে চার সুতা) ১০০০ ভাগের কত ভাগের সমান?"
+      },
+      "options": {
+        "A": "500 parts / ৫০০ ভাগ",
+        "B": "562.5 parts / ৫৬২.৫ ভাগ",
+        "C": "625 parts / ৬২৫ ভাগ",
+        "D": "687.5 parts / ৬৮৭.৫ ভাগ"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 39,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, what does 11/16\" equal in Suta?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 11/16\" কত সুতার সমান?"
+      },
+      "options": {
+        "A": "পাঁচ সুতা",
+        "B": "সাড়ে পাঁচ সুতা",
+        "C": "ছয় সুতা",
+        "D": "সাড়ে ছয় সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 40,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 11/16\" (সাড়ে পাঁচ সুতা) equals how many 1000-part divisions?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 11/16\" (সাড়ে পাঁচ সুতা) ১০০০ ভাগের কত ভাগের সমান?"
+      },
+      "options": {
+        "A": "625 parts / ৬২৫ ভাগ",
+        "B": "687.5 parts / ৬৮৭.৫ ভাগ",
+        "C": "750 parts / ৭৫০ ভাগ",
+        "D": "812.5 parts / ৮১২.৫ ভাগ"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 41,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, what does 13/16\" equal in Suta?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 13/16\" কত সুতার সমান?"
+      },
+      "options": {
+        "A": "ছয় সুতা",
+        "B": "সাড়ে ছয় সুতা",
+        "C": "সাত সুতা",
+        "D": "সাড়ে সাত সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 42,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 13/16\" (সাড়ে ছয় সুতা) equals how many 1000-part divisions?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 13/16\" (সাড়ে ছয় সুতা) ১০০০ ভাগের কত ভাগের সমান?"
+      },
+      "options": {
+        "A": "750 parts / ৭৫০ ভাগ",
+        "B": "812.5 parts / ৮১২.৫ ভাগ",
+        "C": "875 parts / ৮৭৫ ভাগ",
+        "D": "937.5 parts / ৯৩৭.৫ ভাগ"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 43,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, what does 15/16\" equal in Suta?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 15/16\" কত সুতার সমান?"
+      },
+      "options": {
+        "A": "সাত সুতা",
+        "B": "সাড়ে সাত সুতা",
+        "C": "আট সুতা",
+        "D": "ছয় সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 44,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 15/16\" (সাড়ে সাত সুতা) equals how many 1000-part divisions?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 15/16\" (সাড়ে সাত সুতা) ১০০০ ভাগের কত ভাগের সমান?"
+      },
+      "options": {
+        "A": "812.5 parts / ৮১২.৫ ভাগ",
+        "B": "875 parts / ৮৭৫ ভাগ",
+        "C": "937.5 parts / ৯৩৭.৫ ভাগ",
+        "D": "1000 parts / ১০০০ ভাগ"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 45,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "Which inch fraction equals 62.5 parts out of 1,000?",
+        "bn": "কোন ইঞ্চি ভগ্নাংশটি ১০০০ ভাগের ৬২.৫ ভাগের সমান?"
+      },
+      "options": {
+        "A": "1/32\"",
+        "B": "1/16\"",
+        "C": "1/8\"",
+        "D": "3/16\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 46,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "Which inch fraction equals 187.5 parts out of 1,000?",
+        "bn": "কোন ইঞ্চি ভগ্নাংশটি ১০০০ ভাগের ১৮৭.৫ ভাগের সমান?"
+      },
+      "options": {
+        "A": "1/8\"",
+        "B": "3/16\"",
+        "C": "1/4\"",
+        "D": "5/16\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 47,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "Which inch fraction equals 312.5 parts out of 1,000?",
+        "bn": "কোন ইঞ্চি ভগ্নাংশটি ১০০০ ভাগের ৩১২.৫ ভাগের সমান?"
+      },
+      "options": {
+        "A": "1/4\"",
+        "B": "5/16\"",
+        "C": "3/8\"",
+        "D": "7/16\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 48,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "Which inch fraction equals 437.5 parts out of 1,000?",
+        "bn": "কোন ইঞ্চি ভগ্নাংশটি ১০০০ ভাগের ৪৩৭.৫ ভাগের সমান?"
+      },
+      "options": {
+        "A": "3/8\"",
+        "B": "7/16\"",
+        "C": "1/2\"",
+        "D": "9/16\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 49,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "Which inch fraction equals 562.5 parts out of 1,000?",
+        "bn": "কোন ইঞ্চি ভগ্নাংশটি ১০০০ ভাগের ৫৬২.৫ ভাগের সমান?"
+      },
+      "options": {
+        "A": "1/2\"",
+        "B": "9/16\"",
+        "C": "5/8\"",
+        "D": "11/16\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 50,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "Which inch fraction equals 687.5 parts out of 1,000?",
+        "bn": "কোন ইঞ্চি ভগ্নাংশটি ১০০০ ভাগের ৬৮৭.৫ ভাগের সমান?"
+      },
+      "options": {
+        "A": "5/8\"",
+        "B": "11/16\"",
+        "C": "3/4\"",
+        "D": "13/16\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 51,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "Which inch fraction equals 812.5 parts out of 1,000?",
+        "bn": "কোন ইঞ্চি ভগ্নাংশটি ১০০০ ভাগের ৮১২.৫ ভাগের সমান?"
+      },
+      "options": {
+        "A": "3/4\"",
+        "B": "13/16\"",
+        "C": "7/8\"",
+        "D": "15/16\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 52,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "Which inch fraction equals 937.5 parts out of 1,000?",
+        "bn": "কোন ইঞ্চি ভগ্নাংশটি ১০০০ ভাগের ৯৩৭.৫ ভাগের সমান?"
+      },
+      "options": {
+        "A": "13/16\"",
+        "B": "7/8\"",
+        "C": "15/16\"",
+        "D": "1\""
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 53,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 1/8\" (এক সুতা) sits between which two entries?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 1/8\" (এক সুতা) কোন দুটি মানের মাঝে রয়েছে?"
+      },
+      "options": {
+        "A": "1/16\" and 3/16\"",
+        "B": "3/16\" and 1/4\"",
+        "C": "1/4\" and 5/16\"",
+        "D": "5/16\" and 3/8\""
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 54,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 1/4\" (দুই সুতা) sits between which two entries?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 1/4\" (দুই সুতা) কোন দুটি মানের মাঝে রয়েছে?"
+      },
+      "options": {
+        "A": "1/16\" and 3/16\"",
+        "B": "3/16\" and 5/16\"",
+        "C": "5/16\" and 3/8\"",
+        "D": "3/8\" and 7/16\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 55,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 3/8\" (তিন সুতা) sits between which two entries?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 3/8\" (তিন সুতা) কোন দুটি মানের মাঝে রয়েছে?"
+      },
+      "options": {
+        "A": "1/4\" and 5/16\"",
+        "B": "5/16\" and 7/16\"",
+        "C": "7/16\" and 1/2\"",
+        "D": "1/2\" and 9/16\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 56,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 1/2\" (চার সুতা) sits between which two entries?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 1/2\" (চার সুতা) কোন দুটি মানের মাঝে রয়েছে?"
+      },
+      "options": {
+        "A": "3/8\" and 7/16\"",
+        "B": "7/16\" and 9/16\"",
+        "C": "9/16\" and 5/8\"",
+        "D": "5/8\" and 11/16\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 57,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 5/8\" (পাঁচ সুতা) sits between which two entries?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 5/8\" (পাঁচ সুতা) কোন দুটি মানের মাঝে রয়েছে?"
+      },
+      "options": {
+        "A": "7/16\" and 9/16\"",
+        "B": "9/16\" and 11/16\"",
+        "C": "11/16\" and 3/4\"",
+        "D": "3/4\" and 13/16\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 58,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 3/4\" (ছয় সুতা) sits between which two entries?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 3/4\" (ছয় সুতা) কোন দুটি মানের মাঝে রয়েছে?"
+      },
+      "options": {
+        "A": "9/16\" and 11/16\"",
+        "B": "11/16\" and 13/16\"",
+        "C": "13/16\" and 7/8\"",
+        "D": "7/8\" and 15/16\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 59,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "In the 1\" (16 divisions) table, 7/8\" (সাত সুতা) sits between which two entries?",
+        "bn": "১\" (ষোল ভাগ) টেবিলে 7/8\" (সাত সুতা) কোন দুটি মানের মাঝে রয়েছে?"
+      },
+      "options": {
+        "A": "11/16\" and 13/16\"",
+        "B": "13/16\" and 15/16\"",
+        "C": "15/16\" and 1\"",
+        "D": "3/4\" and 13/16\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 60,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "Each step of 1/2 Suta (হাফ সুতা) in the 1\" (16 divisions) chart equals how many 1000-part divisions?",
+        "bn": "১\" (ষোল ভাগ) চার্টে প্রতি হাফ সুতা (1/2 Suta) বাড়লে ১০০০ ভাগের কত ভাগ বাড়ে?"
+      },
+      "options": {
+        "A": "31.25 parts / ৩১.২৫ ভাগ",
+        "B": "62.5 parts / ৬২.৫ ভাগ",
+        "C": "125 parts / ১২৫ ভাগ",
+        "D": "100 parts / ১০০ ভাগ"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 61,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "What is the Bangla term for 'Half Suta' on the measurement sheet?",
+        "bn": "মেজারমেন্ট শিটে 'Half Suta'-এর বাংলা পরিভাষা কী?"
+      },
+      "options": {
+        "A": "পোয়া সুতা",
+        "B": "হাফ সুতা",
+        "C": "এক সুতা",
+        "D": "দের সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 62,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "What is the Bangla term for 'Three and a Half Suta' on the sheet?",
+        "bn": "শিটে 'Three and a Half Suta'-এর বাংলা পরিভাষা কী?"
+      },
+      "options": {
+        "A": "আড়াই সুতা",
+        "B": "সাড়ে তিন সুতা",
+        "C": "সাড়ে চার সুতা",
+        "D": "সাড়ে পাঁচ সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 63,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "What is the Bangla term for 'Five and a Half Suta' on the sheet?",
+        "bn": "শিটে 'Five and a Half Suta'-এর বাংলা পরিভাষা কী?"
+      },
+      "options": {
+        "A": "সাড়ে চার সুতা",
+        "B": "সাড়ে পাঁচ সুতা",
+        "C": "সাড়ে ছয় সুতা",
+        "D": "সাড়ে সাত সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 64,
+      "section": "1\" (16 Divisions / ষোল ভাগ)",
+      "question": {
+        "en": "What is the Bangla term for 'Seven and a Half Suta' on the sheet?",
+        "bn": "শিটে 'Seven and a Half Suta'-এর বাংলা পরিভাষা কী?"
+      },
+      "options": {
+        "A": "সাড়ে পাঁচ সুতা",
+        "B": "সাড়ে ছয় সুতা",
+        "C": "সাড়ে সাত সুতা",
+        "D": "আট সুতা"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 65,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "In the 1\" (32 divisions / বত্রিশ ভাগ) section, what is 1/32\" equal to?",
+        "bn": "১\" (বত্রিশ ভাগ) অংশে 1/32\" কিসের সমান?"
+      },
+      "options": {
+        "A": "পোয়া সুতা",
+        "B": "হাফ সুতা",
+        "C": "এক সুতা",
+        "D": "দের সুতা"
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 66,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "Which fraction is listed first in the 1\" (32 divisions / বত্রিশ ভাগ) section?",
+        "bn": "১\" (বত্রিশ ভাগ) অংশে কোন ভগ্নাংশটি প্রথমে তালিকাভুক্ত আছে?"
+      },
+      "options": {
+        "A": "1/32\"",
+        "B": "1/16\"",
+        "C": "1/8\"",
+        "D": "3/16\""
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 67,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "Which entries appear in the 1\" (32 divisions / বত্রিশ ভাগ) section of the sheet?",
+        "bn": "শিটের ১\" (বত্রিশ ভাগ) অংশে কোন মানগুলো রয়েছে?"
+      },
+      "options": {
+        "A": "1/32\", 1/16\", 1/8\", 3/16\", 5/16\"",
+        "B": "1/8\", 1/4\", 3/8\", 1/2\", 3/4\"",
+        "C": "1/16\", 3/16\", 5/16\", 7/16\"",
+        "D": "1/4\", 1/2\", 3/4\", 1\""
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 68,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "In the 1\" (32 divisions) section, 3/16\" is written with which Bangla spelling?",
+        "bn": "১\" (বত্রিশ ভাগ) অংশে 3/16\" কোন বাংলা বানানে লেখা আছে?"
+      },
+      "options": {
+        "A": "দের সুতা",
+        "B": "দেড় সুতা",
+        "C": "পোয়া সুতা",
+        "D": "আড়াই সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 69,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "In the 1\" (32 divisions) section, what is 5/16\" equal to?",
+        "bn": "১\" (বত্রিশ ভাগ) অংশে 5/16\" কিসের সমান?"
+      },
+      "options": {
+        "A": "এক সুতা",
+        "B": "দেড় সুতা",
+        "C": "আড়াই সুতা",
+        "D": "হাফ সুতা"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 70,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "According to 'অন্যান্য একক' (Other Units), 1 Inch (১ ইঞ্চি) equals how many CM?",
+        "bn": "'অন্যান্য একক' অনুযায়ী ১ ইঞ্চি কত CM (সেন্টিমিটার)-এর সমান?"
+      },
+      "options": {
+        "A": "2.54 CM",
+        "B": "25.4 CM",
+        "C": "10 CM",
+        "D": "91.88 CM"
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 71,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "According to 'অন্যান্য একক' (Other Units), 1 Inch (১ ইঞ্চি) equals how many MM?",
+        "bn": "'অন্যান্য একক' অনুযায়ী ১ ইঞ্চি কত MM (মিলিমিটার)-এর সমান?"
+      },
+      "options": {
+        "A": "2.54 MM",
+        "B": "25.4 MM",
+        "C": "100 MM",
+        "D": "30 MM"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 72,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "According to 'অন্যান্য একক' (Other Units), how many inches equal 1 Foot (১ ফুট)?",
+        "bn": "'অন্যান্য একক' অনুযায়ী ১ ফুট কত ইঞ্চির সমান?"
+      },
+      "options": {
+        "A": "3 Inches / ৩ ইঞ্চি",
+        "B": "12 Inches / ১২ ইঞ্চি",
+        "C": "36 Inches / ৩৬ ইঞ্চি",
+        "D": "39.37 Inches / ৩৯.৩৭ ইঞ্চি"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 73,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "According to 'অন্যান্য একক' (Other Units), how many feet equal 1 Yard (১ গজ)?",
+        "bn": "'অন্যান্য একক' অনুযায়ী ১ গজ কত ফুটের সমান?"
+      },
+      "options": {
+        "A": "2 Feet / ২ ফুট",
+        "B": "3 Feet / ৩ ফুট",
+        "C": "12 Feet / ১২ ফুট",
+        "D": "36 Feet / ৩৬ ফুট"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 74,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "According to 'অন্যান্য একক' (Other Units), how many inches equal 1 Yard (১ গজ)?",
+        "bn": "'অন্যান্য একক' অনুযায়ী ১ গজ কত ইঞ্চির সমান?"
+      },
+      "options": {
+        "A": "12 Inches / ১২ ইঞ্চি",
+        "B": "24 Inches / ২৪ ইঞ্চি",
+        "C": "36 Inches / ৩৬ ইঞ্চি",
+        "D": "39.37 Inches / ৩৯.৩৭ ইঞ্চি"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 75,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "According to 'অন্যান্য একক' (Other Units), how many inches equal 1 Meter (১ মিটার)?",
+        "bn": "'অন্যান্য একক' অনুযায়ী ১ মিটার কত ইঞ্চির সমান?"
+      },
+      "options": {
+        "A": "36 Inches / ৩৬ ইঞ্চি",
+        "B": "39.37 Inches / ৩৯.৩৭ ইঞ্চি",
+        "C": "91.88 Inches / ৯১.৮৮ ইঞ্চি",
+        "D": "100 Inches / ১০০ ইঞ্চি"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 76,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "According to 'অন্যান্য একক' (Other Units), 1/8\" (এক সুতা) equals approximately how many MM?",
+        "bn": "'অন্যান্য একক' অনুযায়ী 1/8\" প্রায় কত MM মিলিমিটারের সমান?"
+      },
+      "options": {
+        "A": "2.54 MM",
+        "B": "3 MM (প্রায়)",
+        "C": "10 MM",
+        "D": "25.4 MM"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 77,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "According to 'অন্যান্য একক' (Other Units), 10 MM (মিলিমিটার) equals what?",
+        "bn": "'অন্যান্য একক' অনুযায়ী ১০ MM (মিলিমিটার) কিসের সমান?"
+      },
+      "options": {
+        "A": "1 CM (সেন্টিমিটার)",
+        "B": "1 Inch (ইঞ্চি)",
+        "C": "1 Foot (ফুট)",
+        "D": "1 Meter (মিটার)"
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 78,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "According to 'অন্যান্য একক' (Other Units), 100 CM (সেন্টিমিটার) equals what?",
+        "bn": "'অন্যান্য একক' অনুযায়ী ১০০ CM (সেন্টিমিটার) কিসের সমান?"
+      },
+      "options": {
+        "A": "1 Foot / ১ ফুট",
+        "B": "1 Yard / ১ গজ",
+        "C": "1 Meter / ১ মিটার",
+        "D": "1 Inch / ১ ইঞ্চি"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 79,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "According to 'অন্যান্য একক' (Other Units), 91.88 CM (সেন্টিমিটার) equals what?",
+        "bn": "'অন্যান্য একক' অনুযায়ী ৯১.৮৮ CM (সেন্টিমিটার) কিসের সমান?"
+      },
+      "options": {
+        "A": "1 Meter / ১ মিটার",
+        "B": "1 Yard / ১ গজ",
+        "C": "1 Foot / ১ ফুট",
+        "D": "12 Inches / ১২ ইঞ্চি"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 80,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "Which department is listed as 'PREPARED BY' at the bottom of the sheet?",
+        "bn": "শিটের নিচে 'PREPARED BY' হিসেবে কোন বিভাগ উল্লেখ আছে?"
+      },
+      "options": {
+        "A": "MERCHANDISING",
+        "B": "CENTRAL QUALITY",
+        "C": "CUTTING SECTION",
+        "D": "FINISHING STORE"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 81,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "What is the program title printed on the measurement sheet?",
+        "bn": "মেজারমেন্ট শিটে ছাপা প্রোগ্রামের নাম কী?"
+      },
+      "options": {
+        "A": "QUALITY REGULAR TRANING PROGRAM (QRTP)-2026",
+        "B": "ADVANCED SEWING AUDIT 2026",
+        "C": "FINAL INSPECTION GUIDE",
+        "D": "PATTERN GRADING MANUAL"
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 82,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "What is the organization name printed at the top of the sheet?",
+        "bn": "শিটের শীর্ষে ছাপা প্রতিষ্ঠানের নাম কী?"
+      },
+      "options": {
+        "A": "STANDARD | GROIUP",
+        "B": "APEX GROUP",
+        "C": "BEACON APPARELS",
+        "D": "SQ GROUP"
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 83,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "Between 1 Meter (39.37\") and 1 Yard (36\"), which unit is longer on the sheet?",
+        "bn": "শিট অনুযায়ী ১ মিটার (৩৯.৩৭\") ও ১ গজ (৩৬\")-এর মধ্যে কোনটি বড়?"
+      },
+      "options": {
+        "A": "1 Meter / ১ মিটার",
+        "B": "1 Yard / ১ গজ",
+        "C": "Both are equal / উভয়ই সমান",
+        "D": "Cannot tell / বলা যাবে না"
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 84,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "Between 1 Yard (91.88 CM) and 1 Meter (100 CM), which is longer on the sheet?",
+        "bn": "শিট অনুযায়ী ১ গজ (৯১.৮৮ CM) ও ১ মিটার (১০০ CM)-এর মধ্যে কোনটি বড়?"
+      },
+      "options": {
+        "A": "1 Meter (100 CM)",
+        "B": "1 Yard (91.88 CM)",
+        "C": "Both are equal / উভয়ই সমান",
+        "D": "1 Foot / ১ ফুট"
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 85,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "How many inches are in 2 Feet based on '12 ইঞ্চি = ১ ফুট'?",
+        "bn": "'১২ ইঞ্চি = ১ ফুট' অনুযায়ী ২ ফুটে কত ইঞ্চি?"
+      },
+      "options": {
+        "A": "12 Inches / ১২ ইঞ্চি",
+        "B": "24 Inches / ২৪ ইঞ্চি",
+        "C": "36 Inches / ৩৬ ইঞ্চি",
+        "D": "48 Inches / ৪৮ ইঞ্চি"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 86,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "How many inches are in 1/2 Foot based on '12 ইঞ্চি = ১ ফুট'?",
+        "bn": "'১২ ইঞ্চি = ১ ফুট' অনুযায়ী ১/২ ফুটে কত ইঞ্চি?"
+      },
+      "options": {
+        "A": "4 Inches / ৪ ইঞ্চি",
+        "B": "6 Inches / ৬ ইঞ্চি",
+        "C": "8 Inches / ৮ ইঞ্চি",
+        "D": "9 Inches / ৯ ইঞ্চি"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 87,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "How many CM are in 2 Inches based on '১ ইঞ্চি = ২.৫৪ CM'?",
+        "bn": "'১ ইঞ্চি = ২.৫৪ CM' অনুযায়ী ২ ইঞ্চিতে কত CM?"
+      },
+      "options": {
+        "A": "2.54 CM",
+        "B": "5.08 CM",
+        "C": "7.62 CM",
+        "D": "10.16 CM"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 88,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "How many MM are in 2 Inches based on '১ ইঞ্চি = ২৫.৪ MM'?",
+        "bn": "'১ ইঞ্চি = ২৫.৪ MM' অনুযায়ী ২ ইঞ্চিতে কত MM?"
+      },
+      "options": {
+        "A": "25.4 MM",
+        "B": "50.8 MM",
+        "C": "76.2 MM",
+        "D": "100 MM"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 89,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "How many CM are in 20 MM based on '১০ MM = ১ CM'?",
+        "bn": "'১০ MM = ১ CM' অনুযায়ী ২০ MM-এ কত CM?"
+      },
+      "options": {
+        "A": "1 CM",
+        "B": "2 CM",
+        "C": "5 CM",
+        "D": "20 CM"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 90,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "How many CM are in 2 Meters based on '১০০ CM = ১ মিটার'?",
+        "bn": "'১০০ CM = ১ মিটার' অনুযায়ী ২ মিটারে কত CM?"
+      },
+      "options": {
+        "A": "100 CM",
+        "B": "150 CM",
+        "C": "200 CM",
+        "D": "250 CM"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 91,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "How many feet are in 2 Yards based on '৩ ফুট = ১ গজ'?",
+        "bn": "'৩ ফুট = ১ গজ' অনুযায়ী ২ গজে কত ফুট?"
+      },
+      "options": {
+        "A": "3 Feet / ৩ ফুট",
+        "B": "6 Feet / ৬ ফুট",
+        "C": "9 Feet / ৯ ফুট",
+        "D": "12 Feet / ১২ ফুট"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 92,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "How many inches are in 2 Yards based on '৩৬ ইঞ্চি = ১ গজ'?",
+        "bn": "'৩৬ ইঞ্চি = ১ গজ' অনুযায়ী ২ গজে কত ইঞ্চি?"
+      },
+      "options": {
+        "A": "36 Inches / ৩৬ ইঞ্চি",
+        "B": "48 Inches / ৪৮ ইঞ্চি",
+        "C": "72 Inches / ৭২ ইঞ্চি",
+        "D": "96 Inches / ৯৬ ইঞ্চি"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 93,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "What is the approximate MM value of 1/8\" (এক সুতা) listed under Other Units?",
+        "bn": "অন্যান্য একক অংশে 1/8\" (এক সুতা)-এর আনুমানিক MM মান কত?"
+      },
+      "options": {
+        "A": "1 MM",
+        "B": "3 MM (প্রায়)",
+        "C": "10 MM",
+        "D": "25.4 MM"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 94,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "What is the CM value of 1 Yard (১ গজ) listed under Other Units?",
+        "bn": "অন্যান্য একক অংশে ১ গজ-এর CM মান কত?"
+      },
+      "options": {
+        "A": "2.54 CM",
+        "B": "100 CM",
+        "C": "91.88 CM",
+        "D": "39.37 CM"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 95,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "Which year is part of the QRTP training program title on the sheet?",
+        "bn": "শিটের QRTP ট্রেনিং প্রোগ্রামের নামের সাথে কোন সালটি যুক্ত আছে?"
+      },
+      "options": {
+        "A": "2024",
+        "B": "2025",
+        "C": "2026",
+        "D": "2027"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 96,
+      "section": "1\" (32 Divisions) & Other Units",
+      "question": {
+        "en": "What document type is written below the program title on the sheet?",
+        "bn": "শিটে প্রোগ্রামের নামের নিচে কোন ডকুমেন্টের ধরন লেখা আছে?"
+      },
+      "options": {
+        "A": "MEASUREMENT SHEET",
+        "B": "INSPECTION REPORT",
+        "C": "AQL CHART",
+        "D": "DEFECT LIST"
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 97,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "Adding 1/8\" (এক সুতা) and 1/8\" (এক সুতা) gives which measurement and Suta value?",
+        "bn": "1/8\" (এক সুতা) ও 1/8\" (এক সুতা) যোগ করলে কোন মাপ ও সুতা পাওয়া যায়?"
+      },
+      "options": {
+        "A": "1/4\" (দুই সুতা)",
+        "B": "3/8\" (তিন সুতা)",
+        "C": "1/2\" (চার সুতা)",
+        "D": "1/16\" (হাফ সুতা)"
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 98,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "Adding 1/4\" (দুই সুতা) and 1/8\" (এক সুতা) gives which measurement?",
+        "bn": "1/4\" (দুই সুতা) ও 1/8\" (এক সুতা) যোগ করলে কোন মাপ পাওয়া যায়?"
+      },
+      "options": {
+        "A": "1/8\" (এক সুতা)",
+        "B": "3/8\" (তিন সুতা)",
+        "C": "1/2\" (চার সুতা)",
+        "D": "5/8\" (পাঁচ সুতা)"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 99,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "Adding 1/2\" (চার সুতা) and 1/4\" (দুই সুতা) gives which measurement?",
+        "bn": "1/2\" (চার সুতা) ও 1/4\" (দুই সুতা) যোগ করলে কোন মাপ পাওয়া যায়?"
+      },
+      "options": {
+        "A": "5/8\" (পাঁচ সুতা)",
+        "B": "3/4\" (ছয় সুতা)",
+        "C": "7/8\" (সাত সুতা)",
+        "D": "1\" (আট সুতা)"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 100,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "Adding 3/4\" (ছয় সুতা) and 1/8\" (এক সুতা) gives which measurement?",
+        "bn": "3/4\" (ছয় সুতা) ও 1/8\" (এক সুতা) যোগ করলে কোন মাপ পাওয়া যায়?"
+      },
+      "options": {
+        "A": "5/8\" (পাঁচ সুতা)",
+        "B": "7/8\" (সাত সুতা)",
+        "C": "1\" (আট সুতা)",
+        "D": "1/2\" (চার সুতা)"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 101,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "Subtracting 1/8\" (এক সুতা) from 1/2\" (চার সুতা) gives which measurement?",
+        "bn": "1/2\" (চার সুতা) থেকে 1/8\" (এক সুতা) বাদ দিলে কোন মাপ পাওয়া যায়?"
+      },
+      "options": {
+        "A": "1/4\" (দুই সুতা)",
+        "B": "3/8\" (তিন সুতা)",
+        "C": "5/8\" (পাঁচ সুতা)",
+        "D": "3/4\" (ছয় সুতা)"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 102,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "Subtracting 1/4\" (দুই সুতা) from 3/4\" (ছয় সুতা) gives which measurement?",
+        "bn": "3/4\" (ছয় সুতা) থেকে 1/4\" (দুই সুতা) বাদ দিলে কোন মাপ পাওয়া যায়?"
+      },
+      "options": {
+        "A": "3/8\" (তিন সুতা)",
+        "B": "1/2\" (চার সুতা)",
+        "C": "5/8\" (পাঁচ সুতা)",
+        "D": "7/8\" (সাত সুতা)"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 103,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "Adding 1/16\" (হাফ সুতা) and 1/16\" (হাফ সুতা) equals what?",
+        "bn": "1/16\" (হাফ সুতা) ও 1/16\" (হাফ সুতা) যোগ করলে কী হয়?"
+      },
+      "options": {
+        "A": "1/32\" (পোয়া সুতা)",
+        "B": "1/8\" (এক সুতা)",
+        "C": "3/16\" (দের সুতা)",
+        "D": "1/4\" (দুই সুতা)"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 104,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "Adding 1/8\" (এক সুতা) and 1/16\" (হাফ সুতা) gives which measurement and 1000-part value?",
+        "bn": "1/8\" (এক সুতা) ও 1/16\" (হাফ সুতা) যোগ করলে কোন মাপ ও ১০০০ ভাগের মান পাওয়া যায়?"
+      },
+      "options": {
+        "A": "3/16\" (১৮৭.৫ ভাগ)",
+        "B": "1/4\" (২৫০ ভাগ)",
+        "C": "5/16\" (৩১২.৫ ভাগ)",
+        "D": "3/8\" (৩৭৫ ভাগ)"
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 105,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "Adding 1/4\" (দুই সুতা) and 1/16\" (হাফ সুতা) gives which measurement and 1000-part value?",
+        "bn": "1/4\" (দুই সুতা) ও 1/16\" (হাফ সুতা) যোগ করলে কোন মাপ ও ১০০০ ভাগের মান পাওয়া যায়?"
+      },
+      "options": {
+        "A": "3/16\" (১৮৭.৫ ভাগ)",
+        "B": "5/16\" (৩১২.৫ ভাগ)",
+        "C": "3/8\" (৩৭৫ ভাগ)",
+        "D": "7/16\" (৪৩৭.৫ ভাগ)"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 106,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "Adding 1/2\" (চার সুতা) and 1/16\" (হাফ সুতা) gives which measurement and 1000-part value?",
+        "bn": "1/2\" (চার সুতা) ও 1/16\" (হাফ সুতা) যোগ করলে কোন মাপ ও ১০০০ ভাগের মান পাওয়া যায়?"
+      },
+      "options": {
+        "A": "7/16\" (৪৩৭.৫ ভাগ)",
+        "B": "9/16\" (৫৬২.৫ ভাগ)",
+        "C": "5/8\" (৬২৫ ভাগ)",
+        "D": "11/16\" (৬৮৭.৫ ভাগ)"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 107,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "Adding 3/4\" (ছয় সুতা) and 1/16\" (হাফ সুতা) gives which measurement and 1000-part value?",
+        "bn": "3/4\" (ছয় সুতা) ও 1/16\" (হাফ সুতা) যোগ করলে কোন মাপ ও ১০০০ ভাগের মান পাওয়া যায়?"
+      },
+      "options": {
+        "A": "11/16\" (৬৮৭.৫ ভাগ)",
+        "B": "13/16\" (৮১২.৫ ভাগ)",
+        "C": "7/8\" (৮৭৫ ভাগ)",
+        "D": "15/16\" (৯৩৭.৫ ভাগ)"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 108,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "Adding 7/8\" (সাত সুতা) and 1/16\" (হাফ সুতা) gives which measurement and 1000-part value?",
+        "bn": "7/8\" (সাত সুতা) ও 1/16\" (হাফ সুতা) যোগ করলে কোন মাপ ও ১০০০ ভাগের মান পাওয়া যায়?"
+      },
+      "options": {
+        "A": "13/16\" (৮১২.৫ ভাগ)",
+        "B": "15/16\" (৯৩৭.৫ ভাগ)",
+        "C": "1\" (১০০০ ভাগ)",
+        "D": "5/8\" (৬২৫ ভাগ)"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 109,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "If a placket width is 1/2\" (চার সুতা) and tolerance is +/- 1/16\" (হাফ সুতা), what is the allowed range?",
+        "bn": "প্ল্যাকেটের প্রস্থ 1/2\" (চার সুতা) এবং টলারেন্স +/- 1/16\" (হাফ সুতা) হলে অনুমোদিত রেঞ্জ কত?"
+      },
+      "options": {
+        "A": "7/16\" to 9/16\"",
+        "B": "3/8\" to 5/8\"",
+        "C": "1/4\" to 3/4\"",
+        "D": "1/8\" to 7/8\""
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 110,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "If a collar height is 1-1/2\" and increases by 1/8\" (এক সুতা), what is the new measurement?",
+        "bn": "কলারের উচ্চতা 1-1/2\" থেকে 1/8\" (এক সুতা) বাড়লে নতুন মাপ কত হবে?"
+      },
+      "options": {
+        "A": "1-3/8\"",
+        "B": "1-5/8\"",
+        "C": "1-3/4\"",
+        "D": "2\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 111,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "If a sleeve hem is 3/4\" (ছয় সুতা) and shrinks by 1/4\" (দুই সুতা), what is the remaining width?",
+        "bn": "স্লিভ হেম 3/4\" (ছয় সুতা) থেকে 1/4\" (দুই সুতা) কমলে বাকি প্রস্থ কত হবে?"
+      },
+      "options": {
+        "A": "3/8\" (তিন সুতা)",
+        "B": "1/2\" (চার সুতা)",
+        "C": "5/8\" (পাঁচ সুতা)",
+        "D": "1/4\" (দুই সুতা)"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 112,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "If a seam allowance is 3/8\" (তিন সুতা) and is sewn 1/8\" (এক সুতা) narrow, what is the sewn seam allowance?",
+        "bn": "সিম অ্যালাউন্স 3/8\" (তিন সুতা) এর বদলে 1/8\" (এক সুতা) কম সেলাই হলে সেলাইকৃত সিম অ্যালাউন্স কত?"
+      },
+      "options": {
+        "A": "1/8\" (এক সুতা)",
+        "B": "1/4\" (দুই সুতা)",
+        "C": "1/2\" (চার সুতা)",
+        "D": "5/8\" (পাঁচ সুতা)"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 113,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "In 1000-part units, what is the sum of 1/4\" (250 parts) and 1/2\" (500 parts)?",
+        "bn": "১০০০ ভাগের এককে 1/4\" (২৫০ ভাগ) ও 1/2\" (৫০০ ভাগ)-এর যোগফল কত?"
+      },
+      "options": {
+        "A": "625 parts / ৬২৫ ভাগ",
+        "B": "750 parts / ৭৫০ ভাগ",
+        "C": "875 parts / ৮৭৫ ভাগ",
+        "D": "1000 parts / ১০০০ ভাগ"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 114,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "In 1000-part units, what is the difference between 7/8\" (875 parts) and 3/8\" (375 parts)?",
+        "bn": "১০০০ ভাগের এককে 7/8\" (৮৭৫ ভাগ) ও 3/8\" (৩৭৫ ভাগ)-এর পার্থক্য কত?"
+      },
+      "options": {
+        "A": "250 parts / ২৫০ ভাগ",
+        "B": "375 parts / ৩৭৫ ভাগ",
+        "C": "500 parts / ৫০০ ভাগ",
+        "D": "625 parts / ৬২৫ ভাগ"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 115,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "What is 1/16\" (62.5 parts) plus 1/4\" (250 parts) in 1000-part units?",
+        "bn": "১০০০ ভাগের এককে 1/16\" (৬২.৫ ভাগ) যোগ 1/4\" (২৫০ ভাগ) কত?"
+      },
+      "options": {
+        "A": "187.5 parts / ১৮৭.৫ ভাগ",
+        "B": "312.5 parts / ৩১২.৫ ভাগ",
+        "C": "375 parts / ৩৭৫ ভাগ",
+        "D": "437.5 parts / ৪৩৭.৫ ভাগ"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 116,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "What is 15/16\" (937.5 parts) minus 1/16\" (62.5 parts) in 1000-part units?",
+        "bn": "১০০০ ভাগের এককে 15/16\" (৯৩৭.৫ ভাগ) বিয়োগ 1/16\" (৬২.৫ ভাগ) কত?"
+      },
+      "options": {
+        "A": "750 parts / ৭৫০ ভাগ",
+        "B": "812.5 parts / ৮১২.৫ ভাগ",
+        "C": "875 parts / ৮৭৫ ভাগ",
+        "D": "900 parts / ৯০০ ভাগ"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 117,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "If a spec is 10\" and tolerance is +/- 1/4\" (দুই সুতা), what are the minimum and maximum acceptable values?",
+        "bn": "স্পেক ১০\" এবং টলারেন্স +/- 1/4\" (দুই সুতা) হলে সর্বনিম্ন ও সর্বোচ্চ গ্রহণযোগ্য মাপ কত?"
+      },
+      "options": {
+        "A": "9-7/8\" to 10-1/8\"",
+        "B": "9-3/4\" to 10-1/4\"",
+        "C": "9-1/2\" to 10-1/2\"",
+        "D": "9\" to 11\""
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 118,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "If a spec is 20\" and a garment measures 20-3/8\" (তিন সুতা over), by how many Suta is it over spec?",
+        "bn": "স্পেক ২০\" হলে এবং গার্মেন্টস ২০-3/8\" (তিন সুতা বেশি) হলে এটি কত সুতা বেশি আছে?"
+      },
+      "options": {
+        "A": "Two Suta / দুই সুতা",
+        "B": "Three Suta / তিন সুতা",
+        "C": "Four Suta / চার সুতা",
+        "D": "Five Suta / পাঁচ সুতা"
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 119,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "If a spec is 15\" and a garment measures 14-1/2\" (চার সুতা under), by how many Suta is it under spec?",
+        "bn": "স্পেক ১৫\" হলে এবং গার্মেন্টস ১৪-1/2\" (চার সুতা কম) হলে এটি কত সুতা কম আছে?"
+      },
+      "options": {
+        "A": "Two Suta / দুই সুতা",
+        "B": "Three Suta / তিন সুতা",
+        "C": "Four Suta / চার সুতা",
+        "D": "Six Suta / ছয় সুতা"
+      },
+      "correctAnswer": "C"
+    },
+    {
+      "id": 120,
+      "section": "Suta Math & Practical Garment QC",
+      "question": {
+        "en": "Combining 1/2\" (চার সুতা) and 3/8\" (তিন সুতা) equals how many Suta in total?",
+        "bn": "1/2\" (চার সুতা) ও 3/8\" (তিন সুতা) একসাথে মোট কত সুতার সমান?"
+      },
+      "options": {
+        "A": "Five Suta / পাঁচ সুতা",
+        "B": "Six Suta / ছয় সুতা",
+        "C": "Seven Suta / সাত সুতা",
+        "D": "Eight Suta / আট সুতা"
+      },
+      "correctAnswer": "C"
+    }
+  ]
+}

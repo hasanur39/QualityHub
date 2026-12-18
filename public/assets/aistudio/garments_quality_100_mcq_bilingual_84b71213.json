@@ -1,0 +1,2310 @@
+{
+  "title": "Garments Quality Control & Assurance Interview MCQ Bank (Bilingual)",
+  "totalQuestions": 100,
+  "languages": [
+    "en",
+    "bn"
+  ],
+  "questions": [
+    {
+      "id": 1,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "What does AQL stand for in garment inspection?",
+        "bn": "গার্মেন্টস ইন্সপেকশনে AQL-এর পূর্ণরূপ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Average Quality Level",
+          "B": "Acceptable Quality Limit",
+          "C": "Actual Quantity Limit",
+          "D": "Approved Quality Line"
+        },
+        "bn": {
+          "A": "এভারেজ কোয়ালিটি লেভেল",
+          "B": "অ্যাক্সেপ্টেবল কোয়ালিটি লিমিট",
+          "C": "অ্যাকচুয়াল কোয়ান্টিটি লিমিট",
+          "D": "অ্যাপ্রুভড কোয়ালিটি লাইন"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 2,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "On a lot of 3,200 garments with General Inspection Level II, what is the sample size?",
+        "bn": "৩,২০০ পিস লটে General Inspection Level II অনুযায়ী স্যাম্পল সাইজ কত?"
+      },
+      "options": {
+        "en": {
+          "A": "80 pieces",
+          "B": "125 pieces",
+          "C": "200 pieces",
+          "D": "315 pieces"
+        },
+        "bn": {
+          "A": "৮০ পিস",
+          "B": "১২৫ পিস",
+          "C": "২০০ পিস",
+          "D": "৩১৫ পিস"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 3,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "In an FRI of 125 shirts (Major AQL 2.5: Ac 7, Re 8; Minor AQL 4.0: Ac 10, Re 11), 7 Major and 12 Minor defects are found. What is the decision?",
+        "bn": "১২৫ পিস শার্টের FRI-তে ৭টি Major ও ১২টি Minor ডিফেক্ট পাওয়া গেলে সিদ্ধান্ত কী হবে?"
+      },
+      "options": {
+        "en": {
+          "A": "Accept the lot",
+          "B": "Reject the lot",
+          "C": "Re-iron only",
+          "D": "Pass with warning"
+        },
+        "bn": {
+          "A": "লট গ্রহণ করা হবে",
+          "B": "লট বাতিল করা হবে",
+          "C": "শুধু পুনরায় আয়রন করা হবে",
+          "D": "সতর্কতা দিয়ে পাস করা হবে"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 4,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "A raw needle hole on the visible front chest of a knit polo shirt is classified as:",
+        "bn": "নিট পোলো শার্টের সামনের দৃশ্যমান অংশে কাঁচা নিডল হোল কোন ধরনের ডিফেক্ট?"
+      },
+      "options": {
+        "en": {
+          "A": "Critical defect",
+          "B": "Major defect",
+          "C": "Minor defect",
+          "D": "No defect"
+        },
+        "bn": {
+          "A": "ক্রিটিক্যাল ডিফেক্ট",
+          "B": "মেজর ডিফেক্ট",
+          "C": "মাইনর ডিফেক্ট",
+          "D": "কোনো ডিফেক্ট নয়"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 5,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "Which defect on a children's hoodie is universally treated as a Critical defect?",
+        "bn": "শিশুদের হুডির কোন ডিফেক্টটি সাধারণত Critical defect হিসেবে ধরা হয়?"
+      },
+      "options": {
+        "en": {
+          "A": "Slightly uneven hem",
+          "B": "Exposed functional neck drawstring",
+          "C": "Extra thread end",
+          "D": "Light crease mark"
+        },
+        "bn": {
+          "A": "সামান্য অসমান হেম",
+          "B": "ঝুঁকিপূর্ণ গলার ড্রস্ট্রিং",
+          "C": "বাড়তি সুতার মাথা",
+          "D": "হালকা ভাঁজের দাগ"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 6,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "What does DHU stand for in sewing line quality control?",
+        "bn": "সেলাই লাইনের কোয়ালিটি কন্ট্রোলে DHU-এর পূর্ণরূপ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Defects Per Hundred Units",
+          "B": "Daily Hourly Utility",
+          "C": "Damaged Hangtag Unit",
+          "D": "Direct Handover Unit"
+        },
+        "bn": {
+          "A": "প্রতি ১০০ ইউনিটে ডিফেক্টের সংখ্যা",
+          "B": "ডেইলি আওয়ারলি ইউটিলিটি",
+          "C": "ড্যামেজড হ্যাংট্যাগ ইউনিট",
+          "D": "ডিরেক্ট হ্যান্ডওভার ইউনিট"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 7,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "If 200 garments are inspected and 14 total defects are found (including one garment with 2 defects), what is the DHU?",
+        "bn": "২০০টি গার্মেন্টস চেক করে মোট ১৪টি ডিফেক্ট পাওয়া গেলে (একটিতে ২টি থাকলেও) DHU কত?"
+      },
+      "options": {
+        "en": {
+          "A": "3.5 DHU",
+          "B": "7.0 DHU",
+          "C": "14.0 DHU",
+          "D": "28.0 DHU"
+        },
+        "bn": {
+          "A": "3.5 DHU",
+          "B": "7.0 DHU",
+          "C": "14.0 DHU",
+          "D": "28.0 DHU"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 8,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "How does DHU differ from Percentage Defective?",
+        "bn": "Percentage Defective থেকে DHU-এর মূল পার্থক্য কী?"
+      },
+      "options": {
+        "en": {
+          "A": "DHU counts every defect, even multiple on one piece",
+          "B": "DHU only counts major defects",
+          "C": "DHU is only used in cutting",
+          "D": "There is no difference"
+        },
+        "bn": {
+          "A": "DHU প্রতিটি ডিফেক্ট গোনে, এক পিসে একাধিক থাকলেও",
+          "B": "DHU শুধু মেজর ডিফেক্ট গোনে",
+          "C": "DHU শুধু কাটিংয়ে ব্যবহৃত হয়",
+          "D": "কোনো পার্থক্য নেই"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 9,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "What is the main difference between QC and QA in a garments factory?",
+        "bn": "গার্মেন্টস ফ্যাক্টরিতে QC এবং QA-এর মূল পার্থক্য কী?"
+      },
+      "options": {
+        "en": {
+          "A": "QC checks output; QA builds prevention systems",
+          "B": "QC is for export; QA is for local",
+          "C": "QC counts fabric; QA counts cartons",
+          "D": "Both mean the exact same thing"
+        },
+        "bn": {
+          "A": "QC আউটপুট চেক করে; QA প্রতিরোধ ব্যবস্থা গড়ে তোলে",
+          "B": "QC এক্সপোর্টের জন্য; QA লোকালের জন্য",
+          "C": "QC কাপড় গোনে; QA কার্টন গোনে",
+          "D": "দুটির অর্থ একই"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 10,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "What does FRI stand for in garment quality inspection?",
+        "bn": "গার্মেন্টস কোয়ালিটি ইন্সপেকশনে FRI-এর পূর্ণরূপ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Final Random Inspection",
+          "B": "First Row Inspection",
+          "C": "Fabric Roll Inspection",
+          "D": "Finishing Room Inspection"
+        },
+        "bn": {
+          "A": "ফাইনাল র‍্যান্ডম ইন্সপেকশন",
+          "B": "ফার্স্ট রো ইন্সপেকশন",
+          "C": "ফ্যাব্রিক রোল ইন্সপেকশন",
+          "D": "ফিনিশিং রুম ইন্সপেকশন"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 11,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "What does DUPRO stand for?",
+        "bn": "DUPRO-এর পূর্ণরূপ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "During Production Inspection",
+          "B": "Dual Process Review",
+          "C": "Duplicate Production Order",
+          "D": "Direct Product Output"
+        },
+        "bn": {
+          "A": "ডিউরিং প্রোডাকশন ইন্সপেকশন",
+          "B": "ডুয়াল প্রসেস রিভিউ",
+          "C": "ডুপ্লিকেট প্রোডাকশন অর্ডার",
+          "D": "ডিরেক্ট প্রোডাক্ট আউটপুট"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 12,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "How is a non-functioning main zipper on a jacket typically classified?",
+        "bn": "জ্যাকেটের মূল জিপার ঠিকমতো কাজ না করলে তা সাধারণত কী হিসেবে শ্রেণীবদ্ধ হয়?"
+      },
+      "options": {
+        "en": {
+          "A": "Minor defect",
+          "B": "Major defect",
+          "C": "Acceptable variation",
+          "D": "Packing defect"
+        },
+        "bn": {
+          "A": "মাইনর ডিফেক্ট",
+          "B": "মেজর ডিফেক্ট",
+          "C": "গ্রহণযোগ্য ভিন্নতা",
+          "D": "প্যাকিং ডিফেক্ট"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 13,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "A small stain inside a pocket bag that is hidden during normal wear is treated as:",
+        "bn": "পকেটের ভেতরের ব্যাগে এমন ছোট দাগ যা স্বাভাবিক ব্যবহারে দেখা যায় না, তা কীভাবে বিবেচিত হয়?"
+      },
+      "options": {
+        "en": {
+          "A": "More severe than a front chest stain",
+          "B": "Lower severity than a visible exterior defect",
+          "C": "Always a critical defect",
+          "D": "Automatic lot rejection"
+        },
+        "bn": {
+          "A": "সামনের বুকের দাগের চেয়ে বেশি গুরুতর",
+          "B": "দৃশ্যমান বাইরের ডিফেক্টের চেয়ে কম গুরুতর",
+          "C": "সর্বদা ক্রিটিক্যাল ডিফেক্ট",
+          "D": "স্বয়ংক্রিয়ভাবে লট বাতিল"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 14,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "Why must random AQL samples be picked from different cartons and positions?",
+        "bn": "র‍্যান্ডম AQL স্যাম্পল বিভিন্ন কার্টন ও অবস্থান থেকে নেওয়া জরুরি কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "To represent the whole lot fairly",
+          "B": "To save time for packers",
+          "C": "Because top cartons are empty",
+          "D": "To avoid measuring garments"
+        },
+        "bn": {
+          "A": "পুরো লটের সঠিক প্রতিনিধিত্ব নিশ্চিত করতে",
+          "B": "প্যাকারদের সময় বাঁচাতে",
+          "C": "উপরের কার্টন খালি থাকে বলে",
+          "D": "গার্মেন্টস না মাপার জন্য"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 15,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "What does CAPA stand for in quality management?",
+        "bn": "কোয়ালিটি ম্যানেজমেন্টে CAPA-এর পূর্ণরূপ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Corrective and Preventive Action",
+          "B": "Central Apparel Production Audit",
+          "C": "Cutting and Packing Area",
+          "D": "Carton and Polybag Approval"
+        },
+        "bn": {
+          "A": "কারেক্টিভ অ্যান্ড প্রিভেন্টিভ অ্যাকশন",
+          "B": "সেন্ট্রাল অ্যাপরেল প্রোডাকশন অডিট",
+          "C": "কাটিং অ্যান্ড প্যাকিং এরিয়া",
+          "D": "কার্টন অ্যান্ড পলিব্যাগ অ্যাপ্রুভাল"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 16,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "Why is a Gold Seal Sample kept on the sewing line and inspection table?",
+        "bn": "সেলাই লাইন ও ইন্সপেকশন টেবিলে Gold Seal Sample রাখার মূল উদ্দেশ্য কী?"
+      },
+      "options": {
+        "en": {
+          "A": "As the approved reference standard for quality",
+          "B": "For operators to practice stitching",
+          "C": "To pack inside the first carton",
+          "D": "To check fabric GSM"
+        },
+        "bn": {
+          "A": "কোয়ালিটির অনুমোদিত রেফারেন্স স্ট্যান্ডার্ড হিসেবে",
+          "B": "অপারেটরদের সেলাই প্র্যাকটিসের জন্য",
+          "C": "প্রথম কার্টনে প্যাক করার জন্য",
+          "D": "ফ্যাব্রিক GSM চেক করার জন্য"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 17,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "What is the purpose of a defect log or tally sheet?",
+        "bn": "ডিফেক্ট লগ বা ট্যালি শিটের কাজ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Track defect types, counts, and trends",
+          "B": "Calculate worker salary",
+          "C": "Measure carton weight",
+          "D": "Print shipping marks"
+        },
+        "bn": {
+          "A": "ডিফেক্টের ধরন, সংখ্যা ও প্রবণতা রেকর্ড করা",
+          "B": "শ্রমিকের বেতন হিসাব করা",
+          "C": "কার্টনের ওজন মাপা",
+          "D": "শিপিং মার্ক প্রিন্ট করা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 18,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "Why must reworked garments be re-inspected before packing?",
+        "bn": "রিওয়ার্ক করা গার্মেন্টস প্যাকিংয়ের আগে পুনরায় চেক করা হয় কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "To confirm the fix worked without new damage",
+          "B": "To add extra hangtags",
+          "C": "To reduce fabric shrinkage",
+          "D": "To change the size label"
+        },
+        "bn": {
+          "A": "ত্রুটি ঠিক হয়েছে কি না এবং নতুন ক্ষতি হয়নি কি না নিশ্চিত করতে",
+          "B": "বাড়তি হ্যাংট্যাগ লাগাতে",
+          "C": "কাপড়ের শ্রিংকেজ কমাতে",
+          "D": "সাইজ লেবেল বদলাতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 19,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "If Major and Minor defects pass AQL but 18 of 125 pieces fail measurement tolerance, what is the result?",
+        "bn": "Major ও Minor ডিফেক্টে পাস করলেও ১২৫টির মধ্যে ১৮টি পিস মাপের টলারেন্সে ফেল করলে কী হয়?"
+      },
+      "options": {
+        "en": {
+          "A": "Lot can still fail measurement criteria",
+          "B": "Measurement failure is ignored",
+          "C": "Lot automatically passes",
+          "D": "Only minor defects matter"
+        },
+        "bn": {
+          "A": "মাপের শর্তে লট ফেল করতে পারে",
+          "B": "মাপের ত্রুটি উপেক্ষা করা হয়",
+          "C": "লট স্বয়ংক্রিয়ভাবে পাস হয়",
+          "D": "শুধু মাইনর ডিফেক্ট গুরুত্বপূর্ণ"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 20,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "Misaligned placket buttonholes causing buckling on a shirt front are typically a:",
+        "bn": "শার্টের সামনের অংশে বাটনহোল অসামঞ্জস্যপূর্ণ হয়ে কুঁচকে গেলে তা সাধারণত কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Major defect",
+          "B": "Minor defect",
+          "C": "Fabric GSM issue",
+          "D": "Polybag issue"
+        },
+        "bn": {
+          "A": "মেজর ডিফেক্ট",
+          "B": "মাইনর ডিফেক্ট",
+          "C": "ফ্যাব্রিক GSM সমস্যা",
+          "D": "পলিব্যাগ সমস্যা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 21,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "What does BOM stand for in garment documentation?",
+        "bn": "গার্মেন্টস ডকুমেন্টেশনে BOM-এর পূর্ণরূপ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Bill of Materials",
+          "B": "Batch of Measurements",
+          "C": "Basic Order Manual",
+          "D": "Bundle Overlock Machine"
+        },
+        "bn": {
+          "A": "বিল অব ম্যাটেরিয়ালস",
+          "B": "ব্যাচ অব মেজারমেন্টস",
+          "C": "বেসিক অর্ডার ম্যানুয়াল",
+          "D": "বান্ডল ওভারলক মেশিন"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 22,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "What is a TOP sample (Production Sample)?",
+        "bn": "TOP স্যাম্পল (প্রোডাকশন স্যাম্পল) কী নির্দেশ করে?"
+      },
+      "options": {
+        "en": {
+          "A": "Sample made from actual bulk fabric and trims",
+          "B": "A rough hand-sketched pattern",
+          "C": "A washed sample only",
+          "D": "A damaged carton sample"
+        },
+        "bn": {
+          "A": "আসল বাল্ক ফ্যাব্রিক ও ট্রিমস দিয়ে তৈরি স্যাম্পল",
+          "B": "হাতে আঁকা রাফ প্যাটার্ন",
+          "C": "শুধু ওয়াশ করা স্যাম্পল",
+          "D": "ক্ষতিগ্রস্ত কার্টনের স্যাম্পল"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 23,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "Why is batch/lot traceability important after shipment?",
+        "bn": "শিপমেন্টের পর ব্যাচ বা লট ট্রেসেবিলিটি গুরুত্বপূর্ণ কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "To pinpoint affected rolls, lines, and dates",
+          "B": "To avoid using barcodes",
+          "C": "To skip metal detection",
+          "D": "To increase carton height"
+        },
+        "bn": {
+          "A": "ক্ষতিগ্রস্ত রোল, লাইন ও তারিখ দ্রুত শনাক্ত করতে",
+          "B": "বারকোড এড়াতে",
+          "C": "মেটাল ডিটেকশন বাদ দিতে",
+          "D": "কার্টনের উচ্চতা বাড়াতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 24,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "Why is end-of-line (EOL) inspection alone not enough?",
+        "bn": "শুধু End-of-Line (EOL) ইন্সপেকশন কেন যথেষ্ট নয়?"
+      },
+      "options": {
+        "en": {
+          "A": "It catches defects after many pieces are made",
+          "B": "It cannot check measurements",
+          "C": "It is done before cutting",
+          "D": "It ignores thread color"
+        },
+        "bn": {
+          "A": "অনেক পিস তৈরি হয়ে যাওয়ার পর ত্রুটি ধরা পড়ে",
+          "B": "এটি মাপ চেক করতে পারে না",
+          "C": "এটি কাটিংয়ের আগে করা হয়",
+          "D": "এটি সুতার রঙ উপেক্ষা করে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 25,
+      "section": "AQL, Sampling & Defect Classification",
+      "question": {
+        "en": "What is the main difference between Line QC and DUPRO/FRI?",
+        "bn": "লাইন QC এবং DUPRO/FRI-এর মূল পার্থক্য কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Line QC is daily production control; DUPRO/FRI are milestone audits",
+          "B": "Line QC is outside the factory",
+          "C": "DUPRO is only for fabric",
+          "D": "FRI happens before sewing"
+        },
+        "bn": {
+          "A": "লাইন QC দৈনিক নিয়ন্ত্রণ; DUPRO/FRI মাইলস্টোন অডিট",
+          "B": "লাইন QC ফ্যাক্টরির বাইরে হয়",
+          "C": "DUPRO শুধু ফ্যাব্রিকের জন্য",
+          "D": "FRI সেলাইয়ের আগে হয়"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 26,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What does GSM stand for in textiles?",
+        "bn": "টেক্সটাইলে GSM-এর পূর্ণরূপ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Grams per Square Meter",
+          "B": "Garment Size Measurement",
+          "C": "General Sewing Method",
+          "D": "Grade Standard Material"
+        },
+        "bn": {
+          "A": "গ্রাম পার স্কয়ার মিটার",
+          "B": "গার্মেন্টস সাইজ মেজারমেন্ট",
+          "C": "জেনারেল সুইং মেথড",
+          "D": "গ্রেড স্ট্যান্ডার্ড ম্যাটেরিয়াল"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 27,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "Which tool cuts a standard circular specimen for fabric GSM testing?",
+        "bn": "ফ্যাব্রিক GSM পরীক্ষার জন্য নির্দিষ্ট বৃত্তাকার স্যাম্পল কাটতে কোন যন্ত্র ব্যবহৃত হয়?"
+      },
+      "options": {
+        "en": {
+          "A": "GSM circular cutter",
+          "B": "Seam ripper",
+          "C": "Chalk wheel",
+          "D": "Steam iron"
+        },
+        "bn": {
+          "A": "GSM সার্কুলার কাটার",
+          "B": "সিম রিপার",
+          "C": "চক হুইল",
+          "D": "স্টিম আয়রন"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 28,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What is the primary purpose of the 4-Point System (ASTM D5430)?",
+        "bn": "4-Point System (ASTM D5430)-এর মূল উদ্দেশ্য কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Score fabric defects by length",
+          "B": "Measure garment chest width",
+          "C": "Test button pull force",
+          "D": "Check carton barcode"
+        },
+        "bn": {
+          "A": "দৈর্ঘ্য অনুযায়ী ফ্যাব্রিক ডিফেক্টে পয়েন্ট দেওয়া",
+          "B": "গার্মেন্টসের চেস্ট মাপা",
+          "C": "বাটনের পুল ফোর্স মাপা",
+          "D": "কার্টনের বারকোড চেক করা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 29,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "In the 4-Point System, what is the maximum penalty for one continuous defect in one linear yard?",
+        "bn": "4-Point System-এ এক লিনিয়ার ইয়ার্ডে একটি একটানা ডিফেক্টের সর্বোচ্চ পয়েন্ট কত?"
+      },
+      "options": {
+        "en": {
+          "A": "2 points",
+          "B": "4 points",
+          "C": "6 points",
+          "D": "8 points"
+        },
+        "bn": {
+          "A": "২ পয়েন্ট",
+          "B": "৪ পয়েন্ট",
+          "C": "৬ পয়েন্ট",
+          "D": "৮ পয়েন্ট"
+        }
+      },
+      "correctAnswer": "B"
+    },
+    {
+      "id": 30,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What is 'crocking' in textile testing?",
+        "bn": "টেক্সটাইল পরীক্ষায় 'crocking' বলতে কী বোঝায়?"
+      },
+      "options": {
+        "en": {
+          "A": "Color transfer by rubbing",
+          "B": "Fabric shrinking in hot water",
+          "C": "Seam opening under tension",
+          "D": "Yarn twisting in knitting"
+        },
+        "bn": {
+          "A": "ঘষার ফলে রঙ স্থানান্তর হওয়া",
+          "B": "গরম পানিতে কাপড় সংকুচিত হওয়া",
+          "C": "টানে সেলাই খুলে যাওয়া",
+          "D": "নিটিংয়ে সুতা পাকিয়ে যাওয়া"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 31,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "Why is relaxation time needed after unrolling/spreading knit fabric before cutting?",
+        "bn": "নিট ফ্যাব্রিক বিছানোর পর কাটিংয়ের আগে রিল্যাক্সেশন টাইম দেওয়া হয় কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "To release tension and prevent shrinkage",
+          "B": "To dry the fabric",
+          "C": "To iron out creases",
+          "D": "To count rolls"
+        },
+        "bn": {
+          "A": "টান মুক্ত করে পরবর্তী শ্রিংকেজ কমাতে",
+          "B": "কাপড় শুকাতে",
+          "C": "ভাঁজ তুলতে",
+          "D": "রোল গুনতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 32,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What is the main risk if pattern pieces are placed 15 degrees off grain when 0 degrees is required?",
+        "bn": "০ ডিগ্রি গ্রেইন চাহিদার জায়গায় ১৫ ডিগ্রি বাঁকা করে প্যাটার্ন বসালে প্রধান ঝুঁকি কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Garment skewing and drape distortion",
+          "B": "Higher GSM",
+          "C": "Brighter color",
+          "D": "Stronger buttons"
+        },
+        "bn": {
+          "A": "গার্মেন্টস বেঁকে যাওয়া ও ড্র্যাপ নষ্ট হওয়া",
+          "B": "GSM বেড়ে যাওয়া",
+          "C": "রঙ বেশি উজ্জ্বল হওয়া",
+          "D": "বাটন বেশি শক্ত হওয়া"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 33,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What is 'shading' within a single finished garment?",
+        "bn": "একটি তৈরি গার্মেন্টসের ভেতরে 'shading' বলতে কী বোঝায়?"
+      },
+      "options": {
+        "en": {
+          "A": "Color difference across panels",
+          "B": "Extra seam allowance",
+          "C": "Tighter stitch density",
+          "D": "Long care label"
+        },
+        "bn": {
+          "A": "বিভিন্ন প্যানেলের মধ্যে রঙের পার্থক্য",
+          "B": "বাড়তি সিম অ্যালাউন্স",
+          "C": "বেশি স্টিচ ডেনসিটি",
+          "D": "লম্বা কেয়ার লেবেল"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 34,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "Why is shade matching done under standardized lighting like D65?",
+        "bn": "D65-এর মতো স্ট্যান্ডার্ড আলোয় শেড ম্যাচিং করা হয় কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "To prevent metamerism lighting bias",
+          "B": "To save electricity",
+          "C": "To warm the fabric",
+          "D": "To dry ink"
+        },
+        "bn": {
+          "A": "আলোর প্রভাবে রঙের ভ্রম (metamerism) এড়াতে",
+          "B": "বিদ্যুৎ বাঁচাতে",
+          "C": "কাপড় গরম করতে",
+          "D": "কালি শুকাতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 35,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What is the purpose of 'shade sorting' or ply numbering before sewing?",
+        "bn": "সেলাইয়ের আগে শেড সর্টিং বা প্লাই নম্বর দেওয়ার উদ্দেশ্য কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Keep matching shades and layers together",
+          "B": "Reduce operator count",
+          "C": "Skip endline check",
+          "D": "Increase carton size"
+        },
+        "bn": {
+          "A": "একই শেড ও লেয়ারের প্যানেল একসাথে রাখা",
+          "B": "অপারেটর কমানো",
+          "C": "এন্ডলাইন চেক বাদ দেওয়া",
+          "D": "কার্টনের সাইজ বাড়ানো"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 36,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What is a 'slub' or 'thick place' in fabric inspection?",
+        "bn": "ফ্যাব্রিক ইন্সপেকশনে 'slub' বা 'thick place' কী?"
+      },
+      "options": {
+        "en": {
+          "A": "An abnormally thick section of yarn",
+          "B": "A missing button",
+          "C": "A torn polybag",
+          "D": "A crooked barcode"
+        },
+        "bn": {
+          "A": "সুতার অস্বাভাবিকভাবে মোটা অংশ",
+          "B": "অনুপস্থিত বাটন",
+          "C": "ছেঁড়া পলিব্যাগ",
+          "D": "বাঁকা বারকোড"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 37,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What is 'bow' in woven or knitted fabric?",
+        "bn": "ওভেন বা নিট ফ্যাব্রিকে 'bow' বলতে কী বোঝায়?"
+      },
+      "options": {
+        "en": {
+          "A": "Arcing or curving of crosswise lines",
+          "B": "Fabric tearing at edge",
+          "C": "Color fading in sun",
+          "D": "Loose button thread"
+        },
+        "bn": {
+          "A": "আড়াআড়ি সুতা বা কোর্স লাইনের ধনুকের মতো বাঁক",
+          "B": "কিনারা ছিঁড়ে যাওয়া",
+          "C": "রোদে রঙ চটে যাওয়া",
+          "D": "আলগা বাটন সুতা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 38,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What is 'skew' in fabric quality inspection?",
+        "bn": "ফ্যাব্রিক কোয়ালিটি ইন্সপেকশনে 'skew' কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Angled distortion of crosswise yarns/courses",
+          "B": "High GSM reading",
+          "C": "Clean seam finish",
+          "D": "Exact measurement"
+        },
+        "bn": {
+          "A": "আড়াআড়ি সুতা বা কোর্সের কৌণিক বিকৃতি",
+          "B": "বেশি GSM রিডিং",
+          "C": "পরিষ্কার সেলাই",
+          "D": "সঠিক মাপ"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 39,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "Why is a 'wash test' run on initial bulk garments?",
+        "bn": "প্রাথমিক বাল্ক গার্মেন্টসে 'wash test' করা হয় কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "Check shrinkage, shade change, and wash effect",
+          "B": "Test carton drop strength",
+          "C": "Check needle point type",
+          "D": "Measure thread cone weight"
+        },
+        "bn": {
+          "A": "শ্রিংকেজ, শেড পরিবর্তন ও ওয়াশ ইফেক্ট যাচাই করতে",
+          "B": "কার্টনের ড্রপ শক্তি দেখতে",
+          "C": "নিডল পয়েন্ট দেখতে",
+          "D": "সুতার কোনের ওজন মাপতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 40,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What is 'pilling' on a garment surface?",
+        "bn": "গার্মেন্টসের উপরিভাগে 'pilling' কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Small tangled fiber balls on the surface",
+          "B": "Missing stitch",
+          "C": "Broken zipper teeth",
+          "D": "Crooked collar point"
+        },
+        "bn": {
+          "A": "উপরিভাগে জট পাকানো ছোট আঁশের বল",
+          "B": "বাদ পড়া সেলাই",
+          "C": "ভাঙা জিপার দাঁত",
+          "D": "বাঁকা কলার পয়েন্ট"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 41,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What is 'layer shifting' or 'step cutting' in the cutting room?",
+        "bn": "কাটিং রুমে 'layer shifting' বা 'step cutting' কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Misaligned or stepped fabric layers during cutting",
+          "B": "Folding shirts neatly",
+          "C": "Checking barcode scan",
+          "D": "Adjusting steam pressure"
+        },
+        "bn": {
+          "A": "কাটার সময় কাপড়ের লেয়ার সরে গিয়ে ধাপ তৈরি হওয়া",
+          "B": "শার্ট সুন্দরভাবে ভাঁজ করা",
+          "C": "বারকোড স্ক্যান চেক করা",
+          "D": "স্টিম প্রেসার ঠিক করা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 42,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What does CAD stand for in pattern and cutting operations?",
+        "bn": "প্যাটার্ন ও কাটিংয়ে CAD-এর পূর্ণরূপ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Computer-Aided Design",
+          "B": "Central Apparel Division",
+          "C": "Carton Assembly Detail",
+          "D": "Cutting Accuracy Device"
+        },
+        "bn": {
+          "A": "কম্পিউটার-এইডেড ডিজাইন",
+          "B": "সেন্ট্রাল অ্যাপরেল ডিভিশন",
+          "C": "কার্টন অ্যাসেম্বলি ডিটেইল",
+          "D": "কাটিং অ্যাকুরেসি ডিভাইস"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 43,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What is 'shrinkage' after garment washing?",
+        "bn": "ওয়াশের পর গার্মেন্টসের 'shrinkage' কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Dimensional contraction after laundering",
+          "B": "Increase in fabric width",
+          "C": "Change in button color",
+          "D": "Extra stitching on hem"
+        },
+        "bn": {
+          "A": "ধোয়ার পর মাপে সংকুচিত হয়ে যাওয়া",
+          "B": "কাপড়ের প্রস্থ বেড়ে যাওয়া",
+          "C": "বাটনের রঙ বদলানো",
+          "D": "হেমে বাড়তি সেলাই"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 44,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "If a knit shirt shrinks 6% in length when max allowed shrinkage is 4%, what is the issue?",
+        "bn": "সর্বোচ্চ ৪% শ্রিংকেজ অনুমোদিত থাকলে ৬% শ্রিংক করলে কী সমস্যা হয়?"
+      },
+      "options": {
+        "en": {
+          "A": "Fails buyer shrinkage specification",
+          "B": "Improves fit automatically",
+          "C": "Reduces GSM to zero",
+          "D": "No issue at all"
+        },
+        "bn": {
+          "A": "বায়ারের শ্রিংকেজ স্পেসিফিকেশন অমান্য করে",
+          "B": "ফিট স্বয়ংক্রিয়ভাবে ভালো হয়",
+          "C": "GSM শূন্য হয়ে যায়",
+          "D": "কোনো সমস্যাই নয়"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 45,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What is a 'tuck' or 'miss' stitch in circular knitting?",
+        "bn": "সার্কুলার নিটিংয়ে 'tuck' বা 'miss' স্টিচ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Knitting needle loop variation",
+          "B": "Extra collar button",
+          "C": "Crooked carton label",
+          "D": "Over-pressed cuff"
+        },
+        "bn": {
+          "A": "নিটিং নিডলের লুপ গঠনে ত্রুটি বা বাদ পড়া",
+          "B": "বাড়তি কলার বাটন",
+          "C": "বাঁকা কার্টন লেবেল",
+          "D": "বেশি আয়রন করা কাফ"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 46,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "Why is fusible interlining tested before bulk collar/cuff production?",
+        "bn": "কলার বা কাফের বাল্ক প্রোডাকশনের আগে ফিউজিবল ইন্টারলাইনিং পরীক্ষা করা হয় কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "To prevent delamination and bubbling",
+          "B": "To increase carton weight",
+          "C": "To shorten sewing time",
+          "D": "To change thread color"
+        },
+        "bn": {
+          "A": "লেয়ার খুলে যাওয়া ও ফোস্কা পড়া রোধ করতে",
+          "B": "কার্টনের ওজন বাড়াতে",
+          "C": "সেলাইয়ের সময় কমাতে",
+          "D": "সুতার রঙ বদলাতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 47,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "Which yarn/fabric property often causes leg twist ('torque') in denim or twill?",
+        "bn": "ডেনিম বা টুইল কাপড়ে লেগ টুইস্ট বা টর্কের প্রধান কারণ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Yarn twist and fabric spirality",
+          "B": "Carton tape width",
+          "C": "Hangtag string length",
+          "D": "Polybag thickness"
+        },
+        "bn": {
+          "A": "সুতার পাক ও কাপড়ের স্পাইরালিটি",
+          "B": "কার্টন টেপের প্রস্থ",
+          "C": "হ্যাংট্যাগ সুতার দৈর্ঘ্য",
+          "D": "পলিব্যাগের পুরুত্ব"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 48,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "What is 'seam allowance' in garment construction?",
+        "bn": "গার্মেন্টস কনস্ট্রাকশনে 'seam allowance' কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Fabric width between seam line and raw edge",
+          "B": "Total garment length",
+          "C": "Number of buttons",
+          "D": "Iron temperature"
+        },
+        "bn": {
+          "A": "সেলাই লাইন ও কাঁচা কিনারার মাঝের কাপড়ের প্রস্থ",
+          "B": "গার্মেন্টসের মোট দৈর্ঘ্য",
+          "C": "বাটনের সংখ্যা",
+          "D": "আয়রনের তাপমাত্রা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 49,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "If a 0.50\" seam allowance is sewn at 0.25\" on side seams, what happens to garment width?",
+        "bn": "সাইড সিমে ০.৫০\" এর বদলে ০.২৫\" সিম অ্যালাউন্স দিলে গার্মেন্টসের প্রস্থে কী ঘটে?"
+      },
+      "options": {
+        "en": {
+          "A": "Finished width becomes wider than spec",
+          "B": "Finished width becomes narrower",
+          "C": "Length becomes zero",
+          "D": "No change occurs"
+        },
+        "bn": {
+          "A": "নির্ধারিত মাপের চেয়ে প্রস্থ বড় হয়ে যায়",
+          "B": "প্রস্থ ছোট হয়ে যায়",
+          "C": "দৈর্ঘ্য শূন্য হয়",
+          "D": "কোনো পরিবর্তন হয় না"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 50,
+      "section": "Fabric, Cutting & Lab Testing",
+      "question": {
+        "en": "Which key tech pack item guides a QC during measurement and construction checks?",
+        "bn": "মাপ ও কনস্ট্রাকশন চেকের সময় Tech Pack-এর কোন অংশটি সবচেয়ে জরুরি?"
+      },
+      "options": {
+        "en": {
+          "A": "Measurement specs, tolerances, and POM",
+          "B": "Shipping vessel name",
+          "C": "Bank account details",
+          "D": "Worker attendance sheet"
+        },
+        "bn": {
+          "A": "মেজারমেন্ট স্পেক, টলারেন্স ও POM",
+          "B": "জাহাজের নাম",
+          "C": "ব্যাংক হিসাবের তথ্য",
+          "D": "শ্রমিকের হাজিরা খাতা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 51,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What is the main purpose of a pilot/PP run (5–10 pieces) before bulk sewing?",
+        "bn": "বাল্ক সেলাইয়ের আগে ৫–১০ পিসের পাইলট বা PP রানের মূল উদ্দেশ্য কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Validate method, trims, fit, and bottlenecks",
+          "B": "Pack goods for export",
+          "C": "Print master cartons",
+          "D": "Replace quality inspectors"
+        },
+        "bn": {
+          "A": "পদ্ধতি, ট্রিমস, ফিট ও বটলনেক যাচাই করা",
+          "B": "এক্সপোর্টের জন্য প্যাক করা",
+          "C": "মাস্টার কার্টন প্রিন্ট করা",
+          "D": "কোয়ালিটি ইন্সপেক্টর বদলানো"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 52,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What does SPI stand for in garment stitching?",
+        "bn": "গার্মেন্টস সেলাইয়ে SPI-এর পূর্ণরূপ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Stitches Per Inch",
+          "B": "Seam Pressure Index",
+          "C": "Standard Pattern Inch",
+          "D": "Single Ply Inspection"
+        },
+        "bn": {
+          "A": "প্রতি ইঞ্চিতে স্টিচের সংখ্যা",
+          "B": "সিম প্রেসার ইনডেক্স",
+          "C": "স্ট্যান্ডার্ড প্যাটার্ন ইঞ্চি",
+          "D": "সিঙ্গেল প্লাই ইন্সপেকশন"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 53,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "When 'skipped stitches' repeat on a lockstitch (301) machine, what should be checked first?",
+        "bn": "লকস্টিচ (৩০১) মেশিনে বারবার 'skipped stitch' হলে প্রথমে কী চেক করা উচিত?"
+      },
+      "options": {
+        "en": {
+          "A": "Needle size, point type, and threading",
+          "B": "Carton barcode",
+          "C": "Hangtag price",
+          "D": "Polybag size"
+        },
+        "bn": {
+          "A": "নিডল সাইজ, পয়েন্ট ও থ্রেডিং",
+          "B": "কার্টনের বারকোড",
+          "C": "হ্যাংট্যাগের দাম",
+          "D": "পলিব্যাগের সাইজ"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 54,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What causes thread loops on the top or bottom of a lockstitch seam?",
+        "bn": "লকস্টিচ সেলাইয়ের ওপর বা নিচে সুতার লুপ হওয়ার সাধারণ কারণ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Unbalanced needle or bobbin thread tension",
+          "B": "Wrong size label",
+          "C": "Wet floor",
+          "D": "Extra button"
+        },
+        "bn": {
+          "A": "নিডল বা ববিন থ্রেড টেনশনের ভারসাম্যহীনতা",
+          "B": "ভুল সাইজ লেবেল",
+          "C": "ভেজা মেঝে",
+          "D": "বাড়তি বাটন"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 55,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "Asymmetrical left and right collar points on a woven shirt often trace back to:",
+        "bn": "ওভেন শার্টের বাম ও ডান কলার পয়েন্ট অসমান হলে তার সম্ভাব্য উৎস কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Collar molding, fusing, or cutting",
+          "B": "Polybag sealing",
+          "C": "Barcode printing",
+          "D": "Master carton strapping"
+        },
+        "bn": {
+          "A": "কলার মোল্ডিং, ফিউজ বা কাটিং ত্রুটি",
+          "B": "পলিব্যাগ সিলিং",
+          "C": "বারকোড প্রিন্ট",
+          "D": "মাস্টার কার্টন স্ট্র্যাপিং"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 56,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What is 'run-off' or 'dropped stitch' on an overlock/coverstitch seam?",
+        "bn": "ওভারলক বা কাভারস্টিচ সিমে 'run-off' বা 'dropped stitch' কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Stitch line running off the fabric edge or dropping",
+          "B": "Clean overlock edge",
+          "C": "Exact SPI match",
+          "D": "Flat collar"
+        },
+        "bn": {
+          "A": "কাপড়ের কিনারা থেকে সেলাই সরে যাওয়া বা বাদ পড়া",
+          "B": "পরিষ্কার ওভারলক কিনারা",
+          "C": "সঠিক SPI মিল",
+          "D": "সমান কলার"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 57,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What is the risk of sewing a shirt button with an overly loose/long thread shank?",
+        "bn": "শার্টের বাটন অতিরিক্ত আলগা বা লম্বা সুতার শ্যাঙ্ক দিয়ে লাগালে কী ঝুঁকি হয়?"
+      },
+      "options": {
+        "en": {
+          "A": "Snagging and premature button loss",
+          "B": "Better fabric drape",
+          "C": "Lower GSM",
+          "D": "Faster packing"
+        },
+        "bn": {
+          "A": "আটকে গিয়ে বাটন ছিঁড়ে যাওয়ার ঝুঁকি",
+          "B": "কাপড়ের ড্র্যাপ ভালো হয়",
+          "C": "GSM কমে যায়",
+          "D": "প্যাকিং দ্রুত হয়"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 58,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What is 'needle cutting' or seam damage along a stitch line?",
+        "bn": "সেলাই লাইনের পাশে 'needle cutting' বা সিম ড্যামেজ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Needle or feed dog cutting fabric yarns",
+          "B": "Neatly pressed seam",
+          "C": "Correct tension balance",
+          "D": "Clean hem"
+        },
+        "bn": {
+          "A": "নিডল বা ফিড ডগ কাপড়ের সুতা কেটে ছোট ছিদ্র করা",
+          "B": "সুন্দর আয়রন করা সিম",
+          "C": "সঠিক টেনশন ব্যালেন্স",
+          "D": "পরিষ্কার হেম"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 59,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What does 'INLINE inspection' focus on?",
+        "bn": "'INLINE inspection' কীসের ওপর নজর দেয়?"
+      },
+      "options": {
+        "en": {
+          "A": "Active sewing operations on the line",
+          "B": "Packed export containers",
+          "C": "Raw yarn spinning",
+          "D": "Warehouse rent"
+        },
+        "bn": {
+          "A": "লাইনে চলমান সেলাই প্রক্রিয়া",
+          "B": "প্যাক করা এক্সপোর্ট কন্টেইনার",
+          "C": "কাঁচা সুতা স্পিনিং",
+          "D": "গুদামের ভাড়া"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 60,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What does 'ENDLINE inspection' focus on?",
+        "bn": "'ENDLINE inspection' কীসের ওপর নজর দেয়?"
+      },
+      "options": {
+        "en": {
+          "A": "Completed garments coming off the sewing line",
+          "B": "Uncut fabric rolls",
+          "C": "Sewing machine oil",
+          "D": "Buyer invoice"
+        },
+        "bn": {
+          "A": "সেলাই লাইন থেকে বের হওয়া সম্পূর্ণ গার্মেন্টস",
+          "B": "না কাটা ফ্যাব্রিক রোল",
+          "C": "সেলাই মেশিনের তেল",
+          "D": "বায়ার ইনভয়েস"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 61,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "Why must a garment be laid flat smoothly without pulling when measuring?",
+        "bn": "গার্মেন্টস মাপার সময় টানাটানি না করে সমতলভাবে বিছানো হয় কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "To avoid artificial stretching and measurement error",
+          "B": "To save tape measure",
+          "C": "To wrinkle the fabric",
+          "D": "To change size"
+        },
+        "bn": {
+          "A": "কৃত্রিম টান ও মাপের ভুল এড়াতে",
+          "B": "ফিতা বাঁচাতে",
+          "C": "কাপড় কুঁচকাতে",
+          "D": "সাইজ বদলাতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 62,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What causes 'puckering' along a straight seam on lightweight woven fabric?",
+        "bn": "হালকা ওভেন কাপড়ের সোজা সিমে 'puckering' হওয়ার সাধারণ কারণ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Excessive thread tension or feeding mismatch",
+          "B": "Proper needle point",
+          "C": "Clean bobbin",
+          "D": "Accurate grainline"
+        },
+        "bn": {
+          "A": "অতিরিক্ত থ্রেড টেনশন বা ফিডিংয়ের অমিল",
+          "B": "সঠিক নিডল পয়েন্ট",
+          "C": "পরিষ্কার ববিন",
+          "D": "সঠিক গ্রেইনলাইন"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 63,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What is an 'open seam' on an overlock edge?",
+        "bn": "ওভারলক কিনারায় 'open seam' বলতে কী বোঝায়?"
+      },
+      "options": {
+        "en": {
+          "A": "Loose or un-interlocked stitches opening under pull",
+          "B": "Tightly locked stitch",
+          "C": "Even topstitch",
+          "D": "Clean trim"
+        },
+        "bn": {
+          "A": "আলগা বা ঠিকমতো লক না হওয়া সেলাই টানে খুলে যাওয়া",
+          "B": "শক্তভাবে লক করা সেলাই",
+          "C": "সমান টপস্টিচ",
+          "D": "পরিষ্কার ট্রিম"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 64,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "Why is checking waistband circumference and inseam length together important on trousers?",
+        "bn": "ট্রাউজারে ওয়েস্টব্যান্ড ও ইনসিম একসাথে চেক করা গুরুত্বপূর্ণ কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "To verify fit and cut/stitch accuracy",
+          "B": "To test water resistance",
+          "C": "To count pockets",
+          "D": "To check carton color"
+        },
+        "bn": {
+          "A": "ফিট এবং কাটিং ও সেলাইয়ের নির্ভুলতা যাচাই করতে",
+          "B": "পানিরোধক ক্ষমতা যাচাই করতে",
+          "C": "পকেট গুনতে",
+          "D": "কার্টনের রঙ দেখতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 65,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What is a 'bottleneck' operation in a sewing line?",
+        "bn": "সেলাই লাইনে 'bottleneck' অপারেশন কী?"
+      },
+      "options": {
+        "en": {
+          "A": "The slowest operation limiting overall line output",
+          "B": "The fastest ironing station",
+          "C": "The final packing table",
+          "D": "The trim store"
+        },
+        "bn": {
+          "A": "সবচেয়ে ধীরগতির কাজ যা পুরো লাইনের আউটপুট সীমিত করে",
+          "B": "সবচেয়ে দ্রুত আয়রন স্টেশন",
+          "C": "শেষ প্যাকিং টেবিল",
+          "D": "ট্রিম স্টোর"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 66,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What often happens when heavy WIP piles up in front of an operator?",
+        "bn": "অপারেটরের সামনে অতিরিক্ত WIP জমে গেলে কী ঝুঁকি বাড়ে?"
+      },
+      "options": {
+        "en": {
+          "A": "Rushed work, handling marks, and defects",
+          "B": "Higher quality score",
+          "C": "Zero thread waste",
+          "D": "Faster drying"
+        },
+        "bn": {
+          "A": "তাড়াহুড়ো, হ্যান্ডলিং দাগ ও ডিফেক্ট বাড়ে",
+          "B": "কোয়ালিটি স্কোর বেড়ে যায়",
+          "C": "সুতার অপচয় শূন্য হয়",
+          "D": "দ্রুত শুকানো হয়"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 67,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What is 'twin needle' or 'double needle' stitching commonly used for on T-shirts?",
+        "bn": "টি-শার্টে 'twin needle' বা 'double needle' স্টিচ সাধারণত কীসের জন্য ব্যবহৃত হয়?"
+      },
+      "options": {
+        "en": {
+          "A": "Hems, sleeves, and decorative seams",
+          "B": "Attaching barcodes",
+          "C": "Sealing polybags",
+          "D": "Weighing cartons"
+        },
+        "bn": {
+          "A": "হেম, হাতা ও ডেকোরেটিভ সিমে",
+          "B": "বারকোড লাগাতে",
+          "C": "পলিব্যাগ সিল করতে",
+          "D": "কার্টন ওজন করতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 68,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What does WIP stand for in garment manufacturing?",
+        "bn": "গার্মেন্টস ম্যানুফ্যাকচারিংয়ে WIP-এর পূর্ণরূপ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Work In Progress",
+          "B": "Weekly Inspection Plan",
+          "C": "Woven Inspection Point",
+          "D": "Worker Incentive Program"
+        },
+        "bn": {
+          "A": "ওয়ার্ক ইন প্রোগ্রেস",
+          "B": "উইকলি ইন্সপেকশন প্ল্যান",
+          "C": "ওভেন ইন্সপেকশন পয়েন্ট",
+          "D": "ওয়ার্কার ইনসেন্টিভ প্রোগ্রাম"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 69,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What does SMV stand for in apparel manufacturing?",
+        "bn": "অ্যাপরেল ম্যানুফ্যাকচারিংয়ে SMV-এর পূর্ণরূপ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Standard Minute Value",
+          "B": "Sewing Machine Voltage",
+          "C": "Sample Measurement Value",
+          "D": "Shipment Manifest Volume"
+        },
+        "bn": {
+          "A": "স্ট্যান্ডার্ড মিনিট ভ্যালু",
+          "B": "সুইং মেশিন ভোল্টেজ",
+          "C": "স্যাম্পল মেজারমেন্ট ভ্যালু",
+          "D": "শিপমেন্ট ম্যানিফেস্ট ভলিউম"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 70,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "Why is checking hem circumference and tension important on a knit T-shirt?",
+        "bn": "নিট টি-শার্টে হেমের পরিধি ও টেনশন চেক করা গুরুত্বপূর্ণ কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "To prevent flaring, tight hem, or waviness",
+          "B": "To change fabric GSM",
+          "C": "To print hangtags",
+          "D": "To fold cartons"
+        },
+        "bn": {
+          "A": "ছড়িয়ে যাওয়া, আঁটসাঁট হওয়া বা ঢেউ খেলানো রোধ করতে",
+          "B": "ফ্যাব্রিক GSM বদলাতে",
+          "C": "হ্যাংট্যাগ প্রিন্ট করতে",
+          "D": "কার্টন ভাঁজ করতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 71,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "How should a QC measure a garment with a dropped shoulder or high-low hem?",
+        "bn": "ড্রপড শোল্ডার বা হাই-লো হেমের গার্মেন্টস কীভাবে মাপা উচিত?"
+      },
+      "options": {
+        "en": {
+          "A": "Follow exact POM points shown in the tech pack",
+          "B": "Guess from memory",
+          "C": "Measure diagonally only",
+          "D": "Skip measurement"
+        },
+        "bn": {
+          "A": "Tech Pack-এ দেওয়া নির্দিষ্ট POM অনুযায়ী",
+          "B": "অনুমান করে",
+          "C": "শুধু কোণাকুণিভাবে",
+          "D": "মাপ বাদ দিয়ে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 72,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What does HPS stand for in garment measurement specs?",
+        "bn": "গার্মেন্টস মেজারমেন্ট স্পেসিফিকেশনে HPS-এর পূর্ণরূপ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "High Point Shoulder",
+          "B": "Heavy Press System",
+          "C": "Half Pattern Size",
+          "D": "Horizontal Placket Stitch"
+        },
+        "bn": {
+          "A": "হাই পয়েন্ট শোল্ডার",
+          "B": "হেভি প্রেস সিস্টেম",
+          "C": "হাফ প্যাটার্ন সাইজ",
+          "D": "হরাইজোন্টাল প্ল্যাকেট স্টিচ"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 73,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "Why check fly/placket alignment and coverage on a woven garment?",
+        "bn": "ওভেন গার্মেন্টসে ফ্লাই বা প্ল্যাকেটের অ্যালাইনমেন্ট ও কভারেজ চেক করা হয় কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "For neat closure and hiding zipper/hardware",
+          "B": "To increase carton weight",
+          "C": "To test fabric GSM",
+          "D": "To remove care labels"
+        },
+        "bn": {
+          "A": "পরিপাটি ক্লোজার ও জিপার/হার্ডওয়্যার ঢাকতে",
+          "B": "কার্টনের ওজন বাড়াতে",
+          "C": "GSM যাচাই করতে",
+          "D": "কেয়ার লেবেল সরাতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 74,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "What should a QC do when a brand-new style or fabric starts on a line?",
+        "bn": "নতুন স্টাইল বা ফ্যাব্রিক লাইনে শুরু হলে QC-এর করণীয় কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Check first-piece, specs, and potential risks",
+          "B": "Wait until packing",
+          "C": "Ignore tolerances",
+          "D": "Close the line"
+        },
+        "bn": {
+          "A": "ফার্স্ট-পিস, স্পেক ও সম্ভাব্য ঝুঁকি যাচাই করা",
+          "B": "প্যাকিং পর্যন্ত অপেক্ষা করা",
+          "C": "টলারেন্স উপেক্ষা করা",
+          "D": "লাইন বন্ধ করা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 75,
+      "section": "Sewing, Measurement & Operations",
+      "question": {
+        "en": "Which set of items defines garment 'workmanship'?",
+        "bn": "গার্মেন্টসের 'workmanship' বলতে মূলত কোন বিষয়গুলো বোঝায়?"
+      },
+      "options": {
+        "en": {
+          "A": "Stitching, seams, trims, and neatness",
+          "B": "Shipping freight rates",
+          "C": "Factory electricity bill",
+          "D": "Buyer office location"
+        },
+        "bn": {
+          "A": "সেলাই, সিম, ট্রিমস ও পরিচ্ছন্নতা",
+          "B": "শিপিং ভাড়া",
+          "C": "ফ্যাক্টরির বিদ্যুৎ বিল",
+          "D": "বায়ার অফিসের ঠিকানা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 76,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "Why is a metal detector mandatory in finishing for many export buyers?",
+        "bn": "অনেক এক্সপোর্ট বায়ারের ক্ষেত্রে ফিনিশিংয়ে মেটাল ডিটেক্টর বাধ্যতামূলক কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "To detect broken needles or metal fragments",
+          "B": "To count garments",
+          "C": "To press collars",
+          "D": "To measure GSM"
+        },
+        "bn": {
+          "A": "ভাঙা নিডল বা ধাতব টুকরো শনাক্ত করতে",
+          "B": "গার্মেন্টস গুনতে",
+          "C": "কলার আয়রন করতে",
+          "D": "GSM মাপতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 77,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "When a broken needle tip is only 70% recovered, what is the immediate QC action?",
+        "bn": "ভাঙা নিডলের ডগার মাত্র ৭০% পাওয়া গেলে QC-এর তাৎক্ষণিক কাজ কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Quarantine and scan affected garments/lot",
+          "B": "Continue normal packing",
+          "C": "Throw away the machine",
+          "D": "Ignore the remaining 30%"
+        },
+        "bn": {
+          "A": "সংশ্লিষ্ট গার্মেন্টস বা লট কোয়ারেন্টাইন ও স্ক্যান করা",
+          "B": "স্বাভাবিক প্যাকিং চালিয়ে যাওয়া",
+          "C": "মেশিন ফেলে দেওয়া",
+          "D": "বাকি ৩০% উপেক্ষা করা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 78,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "What does a 'barcode scan test' in packing verify?",
+        "bn": "প্যাকিংয়ে 'barcode scan test' কী যাচাই করে?"
+      },
+      "options": {
+        "en": {
+          "A": "Scannability and correct product/size data",
+          "B": "Fabric elasticity",
+          "C": "Steam temperature",
+          "D": "Needle sharpness"
+        },
+        "bn": {
+          "A": "স্ক্যানযোগ্যতা ও সঠিক প্রোডাক্ট/সাইজ তথ্য",
+          "B": "কাপড়ের স্থিতিস্থাপকতা",
+          "C": "স্টিমের তাপমাত্রা",
+          "D": "নিডলের ধার"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 79,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "What is it called when carton contents do not match the packing list or size ratio?",
+        "bn": "কার্টনের ভেতরের পিস প্যাকিং লিস্ট বা সাইজ রেশিওর সাথে না মিললে কী হয়?"
+      },
+      "options": {
+        "en": {
+          "A": "Packing or assortment error",
+          "B": "Correct shade sort",
+          "C": "Passed metal test",
+          "D": "Low GSM"
+        },
+        "bn": {
+          "A": "প্যাকিং বা অ্যাসর্টমেন্ট ত্রুটি",
+          "B": "সঠিক শেড সর্ট",
+          "C": "মেটাল টেস্ট পাস",
+          "D": "কম GSM"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 80,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "What is 'gloss' or 'iron shine' on dark woven garments?",
+        "bn": "গাঢ় রঙের ওভেন গার্মেন্টসে 'gloss' বা 'iron shine' কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Shiny flattened surface from pressing/ironing",
+          "B": "Missing buttonhole",
+          "C": "Extra pocket",
+          "D": "Loose overlock"
+        },
+        "bn": {
+          "A": "আয়রন বা প্রেসিংয়ের ফলে চকচকে হয়ে যাওয়া দাগ",
+          "B": "অনুপস্থিত বাটনহোল",
+          "C": "বাড়তি পকেট",
+          "D": "আলগা ওভারলক"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 81,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "Why should garments cool/stabilize before folding and polybagging?",
+        "bn": "ভাঁজ ও পলিব্যাগে ভরার আগে গার্মেন্টস ঠান্ডা ও স্থিতিশীল হতে দেওয়া হয় কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "To prevent trapped moisture and wrinkling",
+          "B": "To increase shipping cost",
+          "C": "To shrink the fabric",
+          "D": "To fade the color"
+        },
+        "bn": {
+          "A": "আর্দ্রতা আটকে থাকা ও কুঁচকে যাওয়া রোধ করতে",
+          "B": "শিপিং খরচ বাড়াতে",
+          "C": "কাপড় সংকুচিত করতে",
+          "D": "রঙ হালকা করতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 82,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "What can happen if a shipment has incorrect care labels?",
+        "bn": "কেয়ার লেবেলে ভুল তথ্য থাকলে শিপমেন্টে কী হতে পারে?"
+      },
+      "options": {
+        "en": {
+          "A": "Legal non-compliance and buyer rejection",
+          "B": "Faster customs clearance",
+          "C": "Higher fabric GSM",
+          "D": "Extra profit margin"
+        },
+        "bn": {
+          "A": "আইনগত জটিলতা ও বায়ারের প্রত্যাখ্যান",
+          "B": "দ্রুত কাস্টমস ক্লিয়ারেন্স",
+          "C": "বেশি GSM",
+          "D": "বাড়তি লাভ"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 83,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "Which test checks whether snaps, buttons, or rivets stay attached under pull?",
+        "bn": "স্ন্যাপ, বাটন বা রিভেট টানে খুলে যায় কি না তা কোন পরীক্ষায় যাচাই হয়?"
+      },
+      "options": {
+        "en": {
+          "A": "Attachment pull strength test",
+          "B": "GSM test",
+          "C": "Crocking test",
+          "D": "Shade sort"
+        },
+        "bn": {
+          "A": "অ্যাটাচমেন্ট পুল স্ট্রেংথ টেস্ট",
+          "B": "GSM টেস্ট",
+          "C": "ক্রকিং টেস্ট",
+          "D": "শেড সর্ট"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 84,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "If a care label is sewn upside down or unreadable, how is it typically handled?",
+        "bn": "কেয়ার লেবেল উল্টো বা অস্পষ্টভাবে সেলাই হলে সাধারণত কী করা হয়?"
+      },
+      "options": {
+        "en": {
+          "A": "Record defect and rework/re-sew properly",
+          "B": "Ship as is",
+          "C": "Cut off the label",
+          "D": "Change the carton size"
+        },
+        "bn": {
+          "A": "ডিফেক্ট রেকর্ড করে সঠিকভাবে রিওয়ার্ক করা হয়",
+          "B": "এভাবেই শিপ করা হয়",
+          "C": "লেবেল কেটে ফেলা হয়",
+          "D": "কার্টন বদলানো হয়"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 85,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "If oil spots appear on white polo shirts from ironing, what is the first priority?",
+        "bn": "আয়রন থেকে সাদা পোলো শার্টে তেলের দাগ পড়লে প্রথম করণীয় কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Check ironing/steam equipment for leaks",
+          "B": "Pack the stained shirts",
+          "C": "Ignore the stains",
+          "D": "Change the hangtag"
+        },
+        "bn": {
+          "A": "আয়রন বা স্টিম যন্ত্রের লিক পরীক্ষা করা",
+          "B": "দাগওয়ালা শার্ট প্যাক করা",
+          "C": "দাগ উপেক্ষা করা",
+          "D": "হ্যাংট্যাগ বদলানো"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 86,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "Why is iron/press temperature critical for elastane (spandex/Lycra) fabrics?",
+        "bn": "ইলাস্টেন (স্প্যান্ডেক্স/লাইক্রা) কাপড়ে আয়রনের তাপমাত্রা গুরুত্বপূর্ণ কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "Excessive heat degrades stretch and recovery",
+          "B": "It makes buttons shine",
+          "C": "It prints barcodes",
+          "D": "It adds pockets"
+        },
+        "bn": {
+          "A": "অতিরিক্ত তাপে স্ট্রেচ ও রিকভারি নষ্ট হয়",
+          "B": "বাটন চকচকে হয়",
+          "C": "বারকোড প্রিন্ট হয়",
+          "D": "পকেট যোগ হয়"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 87,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "What should a QC check on hoodie drawcords or metal eyelets?",
+        "bn": "হুডির ড্রস্ট্রিং বা মেটাল আইলেটে QC কী চেক করবে?"
+      },
+      "options": {
+        "en": {
+          "A": "Secure attachment, safety, and neat finish",
+          "B": "Only thread color",
+          "C": "Only carton weight",
+          "D": "Only barcode number"
+        },
+        "bn": {
+          "A": "মজবুত সংযুক্তি, নিরাপত্তা ও পরিচ্ছন্ন ফিনিশ",
+          "B": "শুধু সুতার রঙ",
+          "C": "শুধু কার্টনের ওজন",
+          "D": "শুধু বারকোড নম্বর"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 88,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "Why verify carton dimensions and gross/net weight before dispatch?",
+        "bn": "ডিসপ্যাচের আগে কার্টনের মাপ ও ওজন যাচাই করা হয় কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "Avoid shipping surcharges and handling damage",
+          "B": "Reduce stitch count",
+          "C": "Skip metal check",
+          "D": "Change fabric GSM"
+        },
+        "bn": {
+          "A": "বাড়তি ফ্রেইট চার্জ ও হ্যান্ডলিং ক্ষতি এড়াতে",
+          "B": "স্টিচ কমাতে",
+          "C": "মেটাল চেক বাদ দিতে",
+          "D": "GSM বদলাতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 89,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "What does '5S' stand for in factory workplace organization?",
+        "bn": "ফ্যাক্টরির কর্মপরিবেশ ব্যবস্থাপনায় '5S' কী নির্দেশ করে?"
+      },
+      "options": {
+        "en": {
+          "A": "Workplace organization and discipline",
+          "B": "Five sewing machines",
+          "C": "Five size grades",
+          "D": "Five shipping ports"
+        },
+        "bn": {
+          "A": "কর্মক্ষেত্রের সুশৃঙ্খল বিন্যাস ও শৃঙ্খলা",
+          "B": "পাঁচটি সেলাই মেশিন",
+          "C": "পাঁচটি সাইজ গ্রেড",
+          "D": "পাঁচটি শিপিং বন্দর"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 90,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "What is a 'polybag suffocation warning' in packing QC?",
+        "bn": "প্যাকিং QC-তে 'polybag suffocation warning' কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Required safety warning text on plastic bags",
+          "B": "A type of sewing needle",
+          "C": "A measurement tolerance",
+          "D": "A fabric defect"
+        },
+        "bn": {
+          "A": "প্লাস্টিক ব্যাগে থাকা বাধ্যতামূলক নিরাপত্তা সতর্কবার্তা",
+          "B": "এক ধরনের সেলাই নিডল",
+          "C": "এক ধরনের মাপের টলারেন্স",
+          "D": "এক ধরনের ফ্যাব্রিক ডিফেক্ট"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 91,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "How does separating clean finished stock from dirty/unprocessed items help?",
+        "bn": "পরিষ্কার ফিনিশড গার্মেন্টস ও অপরিষ্কার/অপ্রসেসড আইটেম আলাদা রাখলে কী উপকার হয়?"
+      },
+      "options": {
+        "en": {
+          "A": "Prevents cross-contamination of dirt, oil, or trims",
+          "B": "Increases DHU",
+          "C": "Slows down packing",
+          "D": "Removes care labels"
+        },
+        "bn": {
+          "A": "ময়লা, তেল বা বাড়তি ট্রিমসের ক্রস-কনট্যামিনেশন রোধ করে",
+          "B": "DHU বাড়ায়",
+          "C": "প্যাকিং ধীর করে",
+          "D": "কেয়ার লেবেল মুছে ফেলে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 92,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "In an interview, if a line's collar-attach DHU jumps from 3% to 12%, what is the best response?",
+        "bn": "ইন্টারভিউয়ে কলার অ্যাটাচে DHU ৩% থেকে ১২% হলে সেরা উত্তর কী হবে?"
+      },
+      "options": {
+        "en": {
+          "A": "Isolate defects, trace root cause, and retrain/adjust",
+          "B": "Blame the buyer",
+          "C": "Hide the report",
+          "D": "Stop all shipments"
+        },
+        "bn": {
+          "A": "ডিফেক্ট আলাদা করা, মূল কারণ খুঁজে বের করা ও প্রশিক্ষণ/সংশোধন",
+          "B": "বায়ারকে দোষ দেওয়া",
+          "C": "রিপোর্ট গোপন করা",
+          "D": "সব শিপমেন্ট বন্ধ করা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 93,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "How should you respond if production pressures you to pass a borderline lot?",
+        "bn": "বর্ডারলাইন লট পাস করার জন্য প্রোডাকশনের চাপ এলে কী করা উচিত?"
+      },
+      "options": {
+        "en": {
+          "A": "Follow quality standards and escalate objectively",
+          "B": "Pass it quietly",
+          "C": "Delete the defect log",
+          "D": "Argumentatively insult staff"
+        },
+        "bn": {
+          "A": "কোয়ালিটি স্ট্যান্ডার্ড মানা ও তথ্যভিত্তিকভাবে ঊর্ধ্বতনকে জানানো",
+          "B": "চুপচাপ পাস করে দেওয়া",
+          "C": "ডিফেক্ট লগ মুছে ফেলা",
+          "D": "অশোভন আচরণ করা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 94,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "How do you separate a true root cause from a recurring symptom?",
+        "bn": "বারবার আসা উপসর্গ ও আসল মূল কারণ (root cause) কীভাবে আলাদা করবেন?"
+      },
+      "options": {
+        "en": {
+          "A": "Trace why the process allowed the error to happen",
+          "B": "Look only at the final garment",
+          "C": "Guess randomly",
+          "D": "Ignore repeat defects"
+        },
+        "bn": {
+          "A": "প্রক্রিয়ার কোন দুর্বলতায় ত্রুটি ঘটছে তা খুঁজে বের করে",
+          "B": "শুধু শেষ গার্মেন্টস দেখে",
+          "C": "অনুমানের ভিত্তিতে",
+          "D": "পুনরাবৃত্ত ডিফেক্ট উপেক্ষা করে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 95,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "Why do interviewers ask about a defect you caught that saved time or money?",
+        "bn": "ইন্টারভিউয়ে এমন ডিফেক্টের কথা কেন জিজ্ঞেস করা হয় যা সময় বা অর্থ বাঁচিয়েছে?"
+      },
+      "options": {
+        "en": {
+          "A": "To assess proactive problem-solving and impact",
+          "B": "To test typing speed",
+          "C": "To check shoe size",
+          "D": "To count years only"
+        },
+        "bn": {
+          "A": "সক্রিয় সমস্যা সমাধানের দক্ষতা ও প্রভাব যাচাই করতে",
+          "B": "টাইপিং গতি যাচাই করতে",
+          "C": "জুতার সাইজ জানতে",
+          "D": "শুধু চাকরির বছর গুনতে"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 96,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "Which answer shows strong QA value when asked 'Why hire you?'",
+        "bn": "'কেন আপনাকে নিয়োগ দেব?' প্রশ্নে কোন উত্তরটি শক্তিশালী QA মান দেখায়?"
+      },
+      "options": {
+        "en": {
+          "A": "Data-driven prevention, standards, and clear teamwork",
+          "B": "Never speaking to production",
+          "C": "Guessing specs without tech pack",
+          "D": "Ignoring minor issues"
+        },
+        "bn": {
+          "A": "তথ্যভিত্তিক প্রতিরোধ, স্ট্যান্ডার্ড মানা ও কার্যকর সমন্বয়",
+          "B": "প্রোডাকশনের সাথে কথা না বলা",
+          "C": "Tech Pack ছাড়া মাপ অনুমান করা",
+          "D": "মাইনর সমস্যা উপেক্ষা করা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 97,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "Which skill combination is most essential across cutting, sewing, and finishing QA?",
+        "bn": "কাটিং, সেলাই ও ফিনিশিং QA-তে কোন দক্ষতার সমন্বয় সবচেয়ে জরুরি?"
+      },
+      "options": {
+        "en": {
+          "A": "Standards knowledge, defect root-cause analysis, and communication",
+          "B": "Only memorizing colors",
+          "C": "Only folding cartons",
+          "D": "Only counting buttons"
+        },
+        "bn": {
+          "A": "স্ট্যান্ডার্ড জ্ঞান, মূল কারণ বিশ্লেষণ ও যোগাযোগ",
+          "B": "শুধু রঙ মুখস্থ করা",
+          "C": "শুধু কার্টন ভাঁজ করা",
+          "D": "শুধু বাটন গোনা"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 98,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "If a garment is 1.0\" (2.5 cm) smaller than spec with a +/- 0.5\" (1.3 cm) tolerance, what is its status?",
+        "bn": "টলারেন্স +/- ০.৫\" হলে এবং মাপ ১.০\" ছোট হলে স্ট্যাটাস কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Out of tolerance",
+          "B": "Within tolerance",
+          "C": "Zero error",
+          "D": "Oversized"
+        },
+        "bn": {
+          "A": "আউট অব টলারেন্স",
+          "B": "উইদিন টলারেন্স",
+          "C": "ত্রুটিহীন",
+          "D": "ওভারসাইজড"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 99,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "Why is early inline detection better than late endline detection?",
+        "bn": "শেষ মুহূর্তের এন্ডলাইন চেকের চেয়ে শুরুতে ইনলাইন চেক ভালো কেন?"
+      },
+      "options": {
+        "en": {
+          "A": "Prevents mass rework and saves fabric/time",
+          "B": "Eliminates the need for tech packs",
+          "C": "Stops needle breakage completely",
+          "D": "Replaces final inspection"
+        },
+        "bn": {
+          "A": "বড় আকারের রিওয়ার্ক ঠেকায় এবং কাপড় ও সময় বাঁচায়",
+          "B": "Tech Pack-এর প্রয়োজন শেষ করে",
+          "C": "নিডল ভাঙা পুরোপুরি বন্ধ করে",
+          "D": "ফাইনাল ইন্সপেকশন বদলে দেয়"
+        }
+      },
+      "correctAnswer": "A"
+    },
+    {
+      "id": 100,
+      "section": "Finishing, Packing, Safety & Interview Scenarios",
+      "question": {
+        "en": "What is the ultimate goal of Garments Quality Assurance?",
+        "bn": "গার্মেন্টস কোয়ালিটি অ্যাসুরেন্সের মূল লক্ষ্য কী?"
+      },
+      "options": {
+        "en": {
+          "A": "Deliver conforming products consistently and prevent defects",
+          "B": "Maximize defects per hundred units",
+          "C": "Delay buyer shipments",
+          "D": "Skip lab tests"
+        },
+        "bn": {
+          "A": "নিয়মিত মানসম্মত পণ্য সরবরাহ ও ত্রুটি প্রতিরোধ করা",
+          "B": "DHU বাড়ানো",
+          "C": "বায়ার শিপমেন্ট বিলম্বিত করা",
+          "D": "ল্যাব টেস্ট বাদ দেওয়া"
+        }
+      },
+      "correctAnswer": "A"
+    }
+  ]
+}
