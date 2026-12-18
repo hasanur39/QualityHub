@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node server.ts",
-    "build": "vite build && npm run build:standalone",
+    "build": "NODE_ENV=production vite build && npm run build:standalone",
+    "build:pages": "NODE_ENV=production vite build && rm -rf dist/assets/aistudio docs && cp -r dist docs && touch docs/.nojekyll",
     "build:standalone": "NODE_ENV=production vite build --config vite.config.standalone.ts && node scripts/build-standalone.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist dist-standalone server.js",
