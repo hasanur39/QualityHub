@@ -41,6 +41,7 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.window.OnBackInvokedDispatcher;
 
 import org.json.JSONObject;
 
@@ -172,6 +173,13 @@ public class MainActivity extends Activity {
             webView.restoreState(savedInstanceState);
         } else {
             webView.loadUrl(BASE_URL);
+        }
+
+        // Support Android 13-16+ predictive back while preserving Android 7-12 behavior
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                    this::handleBackNavigation);
         }
 
         // Check GitHub Pages for newer web bundle right after launch if online
@@ -973,20 +981,24 @@ public class MainActivity extends Activity {
         }
     }
 
-    @Override
-    @SuppressWarnings("deprecation")
-    public void onBackPressed() {
+    private void handleBackNavigation() {
         if (webView != null && webView.canGoBack()) {
             webView.goBack();
             return;
         }
         long now = System.currentTimeMillis();
         if (now - lastBackPressMs < 2000L) {
-            super.onBackPressed();
+            finish();
         } else {
             lastBackPressMs = now;
             Toast.makeText(this, "Press back again to exit", Toast.LENGTH_SHORT).show();
         }
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onBackPressed() {
+        handleBackNavigation();
     }
 
     @Override

@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
 
@@ -43,13 +43,13 @@ jobs:
           cp -r dist/. android/app/src/main/assets/www/
           cat android/app/src/main/assets/www/version.json
 
-      - name: Setup Java 17
-        uses: actions/setup-java@v4
+      - name: Setup Java 21 LTS
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
-      - name: Setup Android SDK 34
+      - name: Setup Android SDK 36
         run: |
           SDK_DIR="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
           echo "ANDROID_HOME=$SDK_DIR" >> "$GITHUB_ENV"
@@ -61,12 +61,12 @@ jobs:
             SDKMGR="$(command -v sdkmanager)"
           fi
           yes | "$SDKMGR" --licenses > /dev/null || true
-          "$SDKMGR" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          "$SDKMGR" --install "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Setup Gradle 8.7
-        uses: gradle/actions/setup-gradle@v4
+      - name: Setup Gradle 8.13
+        uses: gradle/actions/setup-gradle@v6
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.13'
 
       - name: Decode optional release keystore
         env:
@@ -88,14 +88,14 @@ jobs:
           ls -lh QualityHub.apk
 
       - name: Upload APK workflow artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: QualityHub-APK
           path: QualityHub.apk
           retention-days: 90
 
       - name: Publish QualityHub.apk to GitHub Releases
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: latest
           name: QualityHub Android APK (v${{ env.APP_VERSION_NAME }})
