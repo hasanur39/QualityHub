@@ -373,38 +373,31 @@ export function DashboardTab({
         <div className="ov-col">
           {hasNightData && threeDayNight ? (
             <section className="ov-section">
-              <div className="sec-head">
+              <div className="sec-head nd-head">
                 <h3>{tr(lang, 'night')}</h3>
-                <div className="row" style={{ gap: 6 }}>
-                  <button
-                    type="button"
-                    className="sm"
-                    style={{
-                      background: 'transparent',
-                      borderColor: 'transparent',
-                      color: 'var(--mut)',
-                      padding: '4px 6px',
-                      minHeight: 28,
-                    }}
-                    onClick={() => setShowAllNightDays((v) => !v)}
-                  >
-                    <span>
-                      {showAllNightDays
-                        ? tr(lang, 'todayLabel')
-                        : `${tr(lang, 'yesterday')} / ${tr(lang, 'tomorrow')}`}
-                    </span>
-                    {showAllNightDays ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                {onOpenNightTab ? (
+                  <button type="button" className="sm nd-full-btn" onClick={onOpenNightTab}>
+                    {tr(lang, 'viewNightTab')}
                   </button>
-                  {onOpenNightTab ? (
-                    <button type="button" className="sm" onClick={onOpenNightTab}>
-                      {tr(lang, 'viewNightTab')}
-                    </button>
-                  ) : null}
-                </div>
+                ) : null}
               </div>
-              <div className="m" style={{ fontSize: 12, marginBottom: 4 }}>
-                {tr(lang, 'weekOf')} {formatShortDate(ws, lang)} –{' '}
-                {formatShortDate(addDays(ws, 6), lang)}
+              <div className="nd-meta-row">
+                <span className="m nd-week-range">
+                  {tr(lang, 'weekOf')} {formatShortDate(ws, lang)} –{' '}
+                  {formatShortDate(addDays(ws, 6), lang)}
+                </span>
+                <button
+                  type="button"
+                  className="sm nd-toggle-btn"
+                  onClick={() => setShowAllNightDays((v) => !v)}
+                >
+                  <span>
+                    {showAllNightDays
+                      ? tr(lang, 'todayLabel')
+                      : `${tr(lang, 'yesterday')} / ${tr(lang, 'tomorrow')}`}
+                  </span>
+                  {showAllNightDays ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                </button>
               </div>
 
               {visibleNightRows.map(([lblKey, item]) => (

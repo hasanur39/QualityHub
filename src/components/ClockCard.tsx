@@ -12,6 +12,7 @@ import {
   resolveClockVibe,
   type BangladeshWeather,
 } from '../utils/clockAtmosphere';
+import { GarmentFloorCrew } from './GarmentFloorCrew';
 
 interface ClockCardProps {
   lang: Lang;
@@ -227,6 +228,8 @@ export function ClockCard({ lang, online, clockStyle, onToggleClockStyle }: Cloc
             </div>
           )}
         </div>
+
+        <GarmentFloorCrew />
 
         <div className="clk-wx" id="clkwx">
           <span className="clk-wx-main">

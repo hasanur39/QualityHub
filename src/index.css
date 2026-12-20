@@ -52,6 +52,17 @@ html[data-qh="velvetLight"] {
   --hero-accent: #FFB224;
   --clk-dial: rgba(255, 255, 255, 0.08);
   --clk-tick-off: rgba(255, 255, 255, 0.24);
+  /* Garment Floor Crew theme clothing */
+  --crew-gown: #FFB224;
+  --crew-gown2: #F472B6;
+  --crew-s1: #14B8A6;
+  --crew-p1: #3730A3;
+  --crew-s2: #F8FAFC;
+  --crew-p2: #312E81;
+  --crew-v1: #F8FAFC;
+  --crew-vp1: #1E293B;
+  --crew-v2: #FB7185;
+  --crew-vp2: #1E1B4B;
   --stitch: rgba(19, 26, 62, 0.24);
   --weave: rgba(19, 26, 62, 0.036);
   --brand-a: #131A3E;
@@ -106,6 +117,17 @@ html[data-qh="velvetDark"] {
   --hero-mut: rgba(242, 244, 255, 0.72);
   --hero-stitch: rgba(255, 178, 36, 0.62);
   --hero-accent: #FFB224;
+  /* Garment Floor Crew theme clothing */
+  --crew-gown: #FB7185;
+  --crew-gown2: #C4B5FD;
+  --crew-s1: #22D3EE;
+  --crew-p1: #818CF8;
+  --crew-s2: #FBBF24;
+  --crew-p2: #2563EB;
+  --crew-v1: #BAE6FD;
+  --crew-vp1: #1D4ED8;
+  --crew-v2: #6EE7B7;
+  --crew-vp2: #1E40AF;
   --stitch: rgba(242, 244, 255, 0.25);
   --weave: rgba(242, 244, 255, 0.044);
   --brand-a: #F2F4FF;
@@ -151,6 +173,17 @@ html[data-qh="sage"] {
   --hero-mut: rgba(247, 241, 227, 0.74);
   --hero-stitch: rgba(167, 184, 154, 0.70);
   --hero-accent: #D7E5CB;
+  /* Garment Floor Crew theme clothing */
+  --crew-gown: #DFC7A0;
+  --crew-gown2: #F2B59A;
+  --crew-s1: #A7B89A;
+  --crew-p1: #6B4F3A;
+  --crew-s2: #F7F1E3;
+  --crew-p2: #A6926A;
+  --crew-v1: #F7F1E3;
+  --crew-vp1: #6B4F3A;
+  --crew-v2: #95A987;
+  --crew-vp2: #4A3525;
   --stitch: rgba(43, 53, 38, 0.25);
   --weave: rgba(43, 53, 38, 0.044);
   --brand-a: #2B3526;
@@ -196,6 +229,17 @@ html[data-qh="navy"] {
   --hero-mut: rgba(238, 240, 243, 0.72);
   --hero-stitch: rgba(209, 213, 219, 0.50);
   --hero-accent: #D1D5DB;
+  /* Garment Floor Crew theme clothing */
+  --crew-gown: #9CA3AF;
+  --crew-gown2: #F4C2C2;
+  --crew-s1: #7DD3FC;
+  --crew-p1: #475569;
+  --crew-s2: #F8FAFC;
+  --crew-p2: #64748B;
+  --crew-v1: #F8FAFC;
+  --crew-vp1: #0F172A;
+  --crew-v2: #EAB308;
+  --crew-vp2: #334155;
   --stitch: rgba(13, 27, 42, 0.26);
   --weave: rgba(13, 27, 42, 0.044);
   --brand-a: #0D1B2A;
@@ -241,6 +285,17 @@ html[data-qh="terra"] {
   --hero-mut: rgba(255, 253, 248, 0.80);
   --hero-stitch: rgba(255, 253, 248, 0.60);
   --hero-accent: #FFE5DC;
+  /* Garment Floor Crew theme clothing */
+  --crew-gown: #F5EFE2;
+  --crew-gown2: #2A9D8F;
+  --crew-s1: #FAF5EB;
+  --crew-p1: #4A2C22;
+  --crew-s2: #2A9D8F;
+  --crew-p2: #DCC7A1;
+  --crew-v1: #FAF5EB;
+  --crew-vp1: #6E4335;
+  --crew-v2: #2A9D8F;
+  --crew-vp2: #4A2C22;
   --stitch: rgba(58, 31, 23, 0.24);
   --weave: rgba(58, 31, 23, 0.042);
   --brand-a: #3A1F17;
@@ -906,6 +961,45 @@ select option {
   font-weight: 700;
   color: var(--mut);
   font-variant-numeric: tabular-nums;
+}
+
+.nd-head {
+  margin-bottom: 8px;
+}
+
+.nd-head h3 {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nd-full-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.nd-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-bottom: 6px;
+}
+
+.nd-week-range {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+button.sm.nd-toggle-btn {
+  background: transparent;
+  border-color: transparent;
+  color: var(--mut);
+  padding: 2px 4px;
+  min-height: 26px;
+  font-size: 12px;
+  white-space: nowrap;
+  margin-left: auto;
 }
 
 /* ==========================================================================
@@ -1692,7 +1786,7 @@ button.feed-row:hover {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 20px 20px 16px;
+  padding: 13px 18px 10px;
   background: var(--hero-bg);
   color: var(--hero-tx);
   border: 0;
@@ -1847,7 +1941,7 @@ button.feed-row:hover {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 0;
 }
 
 #ck {
@@ -1879,10 +1973,10 @@ button.feed-row:hover {
 
 .clk-hm {
   font-family: var(--font-display);
-  font-size: clamp(32px, 9.5vw, 43px);
+  font-size: clamp(29px, 8.6vw, 39px);
   font-weight: 800;
   letter-spacing: -0.02em;
-  line-height: 1.04;
+  line-height: 1.02;
   font-variant-numeric: tabular-nums;
   color: var(--hero-tx);
 }
@@ -1891,30 +1985,64 @@ button.feed-row:hover {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  line-height: 1.08;
+  line-height: 1.06;
   gap: 2px;
 }
 
 .clk-sec {
   font-family: var(--font-display);
-  font-size: clamp(14.5px, 3.8vw, 18.5px);
+  font-size: clamp(13.5px, 3.6vw, 17px);
   font-weight: 800;
   color: var(--hero-accent);
   font-variant-numeric: tabular-nums;
 }
 
 .clk-period {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
   color: var(--hero-mut);
   letter-spacing: 0.05em;
 }
 
 #dt {
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--hero-mut);
-  line-height: 1.3;
+  line-height: 1.2;
+}
+
+/* Garment Floor Crew — centred 72% width, pulled up -4px above dashed weather line */
+.crew-strip {
+  position: relative;
+  width: 72%;
+  margin: -4px auto 0;
+  aspect-ratio: 288 / 64;
+  flex: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.crew-scenes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  height: 100%;
+}
+
+.crew-scene {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.crew-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
 }
 
 .ckb {
@@ -1942,9 +2070,9 @@ button.feed-row:hover {
 }
 
 .dial-wrap {
-  width: 118px;
-  height: 118px;
-  margin: 0 auto;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 2px;
   border-radius: 50%;
   overflow: hidden;
   display: block;
@@ -1961,12 +2089,12 @@ button.feed-row:hover {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--hero-tx);
   border-top: 1.5px dashed var(--hero-stitch);
-  padding-top: 9px;
+  padding-top: 6px;
 }
 
 .clk-wx-main {
@@ -1996,20 +2124,23 @@ button.feed-row:hover {
     padding-right: 0;
   }
   .clk-hm {
-    font-size: 28px;
+    font-size: 25px;
   }
   .clk-sec {
-    font-size: 13px;
+    font-size: 12px;
   }
   .clk-period {
-    font-size: 9.5px;
+    font-size: 9px;
   }
   #dt {
-    font-size: 11px;
+    font-size: 10.5px;
   }
   .dial-wrap {
-    width: 114px;
-    height: 114px;
+    width: 88px;
+    height: 88px;
+  }
+  .crew-strip {
+    width: 86%;
   }
   .clk-wx {
     font-size: 10.5px;
