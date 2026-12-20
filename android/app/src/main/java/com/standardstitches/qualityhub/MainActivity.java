@@ -189,7 +189,7 @@ public class MainActivity extends Activity {
 
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(Color.parseColor("#131A3E"));
-        bg.setStroke(dp(1.5f), Color.parseColor("#FFB224"));
+        bg.setStroke(dp(2), Color.parseColor("#FFB224"));
         bg.setCornerRadius(dp(16));
         tv.setBackground(bg);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
