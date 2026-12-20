@@ -2886,7 +2886,7 @@ export function ControlTab({
                       style={{
                         marginTop: 8,
                         paddingTop: 8,
-                        borderTop: '1px solid var(--o3)',
+                        borderTop: '1px solid var(--bd)',
                         width: '100%',
                       }}
                     >

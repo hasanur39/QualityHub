@@ -1198,9 +1198,11 @@ export default function App() {
                 online={online}
                 clockStyle={clockStyle}
                 onToggleClockStyle={() => {
-                  const next = clockStyle === 'dig' ? 'ana' : 'dig';
-                  setClockStyle(next);
-                  lsSet('qlt-clk', next);
+                  setClockStyle((prev) => {
+                    const next: ClockStyle = prev === 'dig' ? 'ana' : 'dig';
+                    lsSet('qlt-clk', next);
+                    return next;
+                  });
                 }}
               />
             </div>
@@ -1236,7 +1238,9 @@ export default function App() {
                 value={activeSection.floor}
                 onChange={(e) => {
                   const flNum = +e.target.value;
-                  const targetSec = data.sections.find((x) => x.floor === flNum);
+                  const targetSec =
+                    availableSections.find((x) => x.floor === flNum) ||
+                    data.sections.find((x) => x.floor === flNum);
                   if (targetSec) {
                     setSecId(targetSec.id);
                     lsSet('qlt-sec', targetSec.id);
@@ -1384,9 +1388,11 @@ export default function App() {
                 online={online}
                 clockStyle={clockStyle}
                 onToggleClockStyle={() => {
-                  const next = clockStyle === 'dig' ? 'ana' : 'dig';
-                  setClockStyle(next);
-                  lsSet('qlt-clk', next);
+                  setClockStyle((prev) => {
+                    const next: ClockStyle = prev === 'dig' ? 'ana' : 'dig';
+                    lsSet('qlt-clk', next);
+                    return next;
+                  });
                 }}
               />
             </div>

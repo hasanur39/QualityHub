@@ -383,7 +383,7 @@ export function ControlNightSubtab({
             {tr(lang, 'nightRoster')} — {teamDisplayName(section, ct, lang)}
           </b>
           {editingLogDate === nrDate && hasRecorded ? (
-            <span className="sc" style={{ borderColor: 'var(--acc)', color: 'var(--accx)' }}>
+            <span className="sc" style={{ borderColor: 'var(--acc)', color: 'var(--acc-tx)' }}>
               ✏ {tr(lang, 'editingNight')}: {formatShortDate(nrDate, lang)}
             </span>
           ) : null}

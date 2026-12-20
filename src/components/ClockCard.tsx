@@ -131,17 +131,8 @@ export function ClockCard({ lang, online, clockStyle, onToggleClockStyle }: Cloc
         )}
       </div>
 
-      <button
-        className="sm ckb"
-        type="button"
-        onClick={onToggleClockStyle}
-        aria-label={tr(lang, 'clockStyleAria')}
-      >
-        <Clock size={14} strokeWidth={2.2} aria-hidden="true" />
-      </button>
-
       <div className="clk-fg">
-        <div id="ck">
+        <div id="ck" className={clockStyle === 'ana' ? 'is-ana' : 'is-dig'}>
           {clockStyle === 'dig' ? (
             <div className="clk-dig-stack">
               <div id="clk" className="clk-time-row">
@@ -245,6 +236,37 @@ export function ClockCard({ lang, online, clockStyle, onToggleClockStyle }: Cloc
           <span className="clk-wx-loc">{wx.locationText}</span>
         </div>
       </div>
+
+      <button
+        className="sm ckb"
+        type="button"
+        onClick={onToggleClockStyle}
+        aria-label={tr(lang, 'clockStyleAria')}
+        aria-pressed={clockStyle === 'ana'}
+        title={clockStyle === 'dig' ? (lang === 'bn' ? 'অ্যানালগ ঘড়ি' : 'Analog clock') : (lang === 'bn' ? 'ডিজিটাল ঘড়ি' : 'Digital clock')}
+      >
+        {clockStyle === 'dig' ? (
+          <Clock size={14} strokeWidth={2.2} aria-hidden="true" />
+        ) : (
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="2" y="6" width="20" height="12" rx="3" />
+            <circle cx="12" cy="10.2" r="0.9" fill="currentColor" stroke="none" />
+            <circle cx="12" cy="13.8" r="0.9" fill="currentColor" stroke="none" />
+            <path d="M7.5 10v4" />
+            <path d="M16.5 10v4" />
+          </svg>
+        )}
+      </button>
     </div>
   );
 }
