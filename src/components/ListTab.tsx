@@ -1,3 +1,5 @@
+import { useMemo, useState } from 'react';
+import { Search } from 'lucide-react';
 import type { Lang, Person, Section } from '../types';
 import { CL_LIMIT, ML_LIMIT } from '../data/initialData';
 import { fmtNum, tr } from '../i18n/translations';
@@ -11,12 +13,43 @@ interface ListTabProps {
 }
 
 export function ListTab({ section, people, lang, onOpenPerson }: ListTabProps) {
+  const [query, setQuery] = useState('');
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return people;
+    return people.filter((p) => {
+      const name = (p.n || '').toLowerCase();
+      const card = (p.c || '').toLowerCase();
+      const desig = (p.ds || '').toLowerCase();
+      const line = p.line > 0 ? String(p.line) : '';
+      return name.includes(q) || card.includes(q) || desig.includes(q) || line === q;
+    });
+  }, [people, query]);
+
   if (!people.length) {
     return <div className="c m">{tr(lang, 'empty')}</div>;
   }
 
   return (
     <div className="c" style={{ overflowX: 'auto' }}>
+      <div className="list-toolbar">
+        <div className="list-search-wrap">
+          <Search size={15} className="list-search-ico" aria-hidden="true" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={tr(lang, 'search')}
+            aria-label={tr(lang, 'search')}
+          />
+        </div>
+        <span className="m" style={{ fontSize: 12 }}>
+          {fmtNum(filtered.length, lang)} / {fmtNum(people.length, lang)} · {tr(lang, 'cl')} /{' '}
+          {tr(lang, 'ml')} = {tr(lang, 'left')}
+        </span>
+      </div>
+
       <table>
         <thead>
           <tr>
@@ -28,7 +61,7 @@ export function ListTab({ section, people, lang, onOpenPerson }: ListTabProps) {
           </tr>
         </thead>
         <tbody>
-          {people.map((p) => {
+          {filtered.map((p) => {
             const assignText = formatPersonAssignment(
               p,
               section && p.tm ? section.teams[p.tm] : undefined,
@@ -60,9 +93,12 @@ export function ListTab({ section, people, lang, onOpenPerson }: ListTabProps) {
           })}
         </tbody>
       </table>
-      <div className="m">
-        {tr(lang, 'cl')} / {tr(lang, 'ml')} = {tr(lang, 'left')}
-      </div>
+
+      {!filtered.length ? (
+        <div className="m" style={{ padding: '18px 0', textAlign: 'center' }}>
+          {tr(lang, 'empty')}
+        </div>
+      ) : null}
     </div>
   );
 }

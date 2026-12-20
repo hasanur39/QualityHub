@@ -21,12 +21,12 @@ const STATIONS_LAYOUT: Array<{
   no: number;
   slots: string[];
 }> = [
-  { id: 'in', x: 6, y: 34, col: '#5b9dff', no: 1, slots: ['in', 'in'] },
-  { id: 'out', x: 126, y: 34, col: '#2fc4b2', no: 2, slots: ['out'] },
-  { id: 'mea', x: 246, y: 34, col: '#8b7cf6', no: 3, slots: ['wb', 'hip'] },
-  { id: 'lot', x: 246, y: 196, col: '#f0a45a', no: 4, slots: ['lot'] },
-  { id: 'get', x: 126, y: 196, col: '#38bdf8', no: 5, slots: ['get'] },
-  { id: 'ins', x: 6, y: 196, col: '#46c48a', no: 6, slots: ['ins'] },
+  { id: 'in', x: 6, y: 34, col: '#38bdf8', no: 1, slots: ['in', 'in'] },
+  { id: 'out', x: 126, y: 34, col: '#2dd4bf', no: 2, slots: ['out'] },
+  { id: 'mea', x: 246, y: 34, col: '#818cf8', no: 3, slots: ['wb', 'hip'] },
+  { id: 'lot', x: 246, y: 196, col: '#fbbf24', no: 4, slots: ['lot'] },
+  { id: 'get', x: 126, y: 196, col: '#22d3ee', no: 5, slots: ['get'] },
+  { id: 'ins', x: 6, y: 196, col: '#34d399', no: 6, slots: ['ins'] },
 ];
 
 export function LinesTab({

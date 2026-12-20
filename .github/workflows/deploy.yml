@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -31,9 +33,11 @@ jobs:
         env:
           NODE_ENV: production
         run: |
+          echo "Resolved web version: $(node scripts/app-version.mjs --version)"
           bunx vite build
           rm -rf dist/assets/aistudio
           touch dist/.nojekyll
+          cat dist/version.json
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

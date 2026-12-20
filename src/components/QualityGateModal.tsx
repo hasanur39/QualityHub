@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { ArrowLeft, Globe2, Lock, ShieldCheck, Unlock } from 'lucide-react';
 import type { Lang, QualityHubData } from '../types';
 import { fmtNum, tr } from '../i18n/translations';
 import { floorTitle } from '../utils/qualityLogic';
@@ -14,7 +15,6 @@ import {
   type QualityGateGrant,
   verifyQualityStaffAccess,
 } from '../utils/qualityGate';
-import { PWAInstallButton } from './PWAInstallButton';
 import appLogoUrl from '../assets/app-logo.png';
 
 interface QualityGateModalProps {
@@ -142,11 +142,13 @@ export function QualityGateModal({
       aria-labelledby="gateTitle"
     >
       <div className="c qmodal qmodal-gate">
-        <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-          <div className="row" style={{ gap: 10, alignItems: 'center' }}>
-            <img className="qmodal-logo" src={appLogoUrl} alt="" aria-hidden="true" />
+        <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+          <div className="row" style={{ gap: 12, alignItems: 'center', flexWrap: 'nowrap' }}>
+            <div className="al-ring" style={{ width: 46, height: 46 }}>
+              <img className="al al-img" src={appLogoUrl} alt="" aria-hidden="true" />
+            </div>
             <div>
-              <b id="gateTitle" style={{ fontSize: 16, display: 'block' }}>
+              <b id="gateTitle" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, display: 'block', lineHeight: 1.25 }}>
                 {tr(lang, 'gateTitle')}
               </b>
               <div className="m" style={{ fontSize: 12 }}>
@@ -155,9 +157,9 @@ export function QualityGateModal({
             </div>
           </div>
           <div className="row" style={{ gap: 6, flexWrap: 'nowrap' }}>
-            <PWAInstallButton lang={lang} id="gatePwaInstall" />
             <button type="button" className="sm" onClick={onToggleLang}>
-              {lang === 'bn' ? 'English' : 'বাংলা'}
+              <Globe2 size={14} strokeWidth={2.1} aria-hidden="true" />
+              <span>{lang === 'bn' ? 'English' : 'বাংলা'}</span>
             </button>
           </div>
         </div>
@@ -237,8 +239,9 @@ export function QualityGateModal({
               </div>
             ) : null}
 
-            <button type="submit" id="gateSubmit" className="p">
-              🔓 {tr(lang, 'gateEnter')}
+            <button type="submit" id="gateSubmit" className="p" style={{ minHeight: 46 }}>
+              <Unlock size={16} strokeWidth={2.2} aria-hidden="true" />
+              <span>{tr(lang, 'gateEnter')}</span>
             </button>
 
             <button
@@ -251,7 +254,8 @@ export function QualityGateModal({
                 setErrorMsg('');
               }}
             >
-              👑 {tr(lang, 'gateAdminToggle')}
+              <ShieldCheck size={15} strokeWidth={2.1} aria-hidden="true" />
+              <span>{tr(lang, 'gateAdminToggle')}</span>
             </button>
           </form>
         ) : (
@@ -285,8 +289,9 @@ export function QualityGateModal({
               </div>
             ) : null}
 
-            <button type="submit" id="gateAdminSubmit" className="p" disabled={busy}>
-              👑 {tr(lang, 'login')}
+            <button type="submit" id="gateAdminSubmit" className="p" disabled={busy} style={{ minHeight: 46 }}>
+              <Lock size={16} strokeWidth={2.2} aria-hidden="true" />
+              <span>{tr(lang, 'login')}</span>
             </button>
             <button
               type="button"
@@ -296,7 +301,8 @@ export function QualityGateModal({
                 setErrorMsg('');
               }}
             >
-              ◀ {tr(lang, 'gateBackStaff')}
+              <ArrowLeft size={14} strokeWidth={2.2} aria-hidden="true" />
+              <span>{tr(lang, 'gateBackStaff')}</span>
             </button>
           </form>
         )}

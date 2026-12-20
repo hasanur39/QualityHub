@@ -1,8 +1,9 @@
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import type { Lang, ManagerProfile, ProfileBase, QualityHubData, Section, TeamKey } from '../types';
 import { TEAM_KEYS } from '../data/initialData';
 import { fmtNum, tr } from '../i18n/translations';
-import { avatarGradient, floorTitle, getInitial } from '../utils/qualityLogic';
-import { DetailRows } from './CommonBlocks';
+import { floorTitle } from '../utils/qualityLogic';
+import { ButtonAvatar, DetailRows } from './CommonBlocks';
 
 interface OrgCardProps {
   data: QualityHubData;
@@ -39,9 +40,7 @@ export function OrgCard({
       aria-expanded={Boolean(expanded[id])}
       onClick={() => onToggleExpand(id)}
     >
-      <span className="av s" style={{ background: avatarGradient(o.n) }}>
-        {getInitial(o.n)}
-      </span>
+      <ButtonAvatar name={o.n} size="sm" />
       <span className="ot">
         <b>{o.n || '—'}</b>
         <small>{sub}</small>
@@ -50,7 +49,9 @@ export function OrgCard({
         <b>{fmtNum(cnt, lang)}</b>
         <small>{tr(lang, 'under')}</small>
       </span>
-      <span className="chev">{expanded[id] ? '▴' : '▾'}</span>
+      <span className="chev" aria-hidden="true">
+        {expanded[id] ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+      </span>
     </button>
   );
 

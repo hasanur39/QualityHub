@@ -253,3 +253,23 @@ export function resolveClockSceneEffects(
   };
 }
 
+export type ClockVibe = 'sunny' | 'night' | 'winter' | 'rain';
+
+/**
+ * Resolves a single minimal background vibe for the ClockCard from current
+ * weather and Bangladesh local time/season. Works offline and online.
+ */
+export function resolveClockVibe(
+  now: Date,
+  wx: Pick<ClockAtmosphereDisplay, 'skyPhase' | 'weatherKind'>,
+  weather: BangladeshWeather | null,
+): ClockVibe {
+  if (wx.weatherKind === 'rain' || wx.weatherKind === 'storm') return 'rain';
+  if (wx.skyPhase === 'night') return 'night';
+  const month = now.getMonth();
+  const isWinterSeason = month === 11 || month === 0 || month === 1;
+  const isCoolTemp = weather !== null && weather.tempC <= 21;
+  if (isWinterSeason || isCoolTemp || wx.weatherKind === 'fog') return 'winter';
+  return 'sunny';
+}
+

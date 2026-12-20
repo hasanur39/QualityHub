@@ -1,7 +1,7 @@
 import type { QualityHubData, ThemeId } from '../types';
 
 export const APP_VERSION: string =
-  typeof __APP_VERSION__ !== 'undefined' && __APP_VERSION__ ? __APP_VERSION__ : '1.0.0';
+  typeof __APP_VERSION__ !== 'undefined' && __APP_VERSION__ ? __APP_VERSION__ : '1.1.0';
 export const CL_LIMIT = 10;
 export const ML_LIMIT = 14;
 export const TEAM_KEYS = ['c1', 'c2'] as const;
@@ -31,12 +31,12 @@ export const SUB_STATION_LABELS: Record<string, [string, string]> = {
 };
 
 export const THEMES: ReadonlyArray<[ThemeId, string, string, string, string]> = [
-  ['auto', 'Auto', 'অটো', '#5b9dff', '#f3f5fb'],
-  ['midnight', 'Midnight', 'মিডনাইট', '#4f8bff', '#7c6cf5'],
-  ['aurora', 'Aurora', 'অরোরা', '#9b5cff', '#5b7cff'],
-  ['graphite', 'Graphite', 'গ্রাফাইট', '#2a2a30', '#3b82f6'],
-  ['light', 'Light', 'লাইট', '#ffffff', '#2563eb'],
-  ['emerald', 'Emerald', 'এমারেল্ড', '#10b981', '#06b6d4'],
+  ['auto', 'Auto', 'অটো', '#EDF0F7', '#0A0F2E'],
+  ['matcha', 'Chalk', 'চক', '#EDF0F7', '#2B3BD6'],
+  ['obsidian', 'Indigo Night', 'ইন্ডিগো নাইট', '#0A0F2E', '#FFB224'],
+  ['sage', 'Sage & Sand', 'সেজ ও স্যান্ড', '#E8DCC4', '#A7B89A'],
+  ['navy', 'Navy & Grey', 'নেভি ও গ্রে', '#D1D5DB', '#0D1B2A'],
+  ['terra', 'Terracotta & Ivory', 'টেরাকোটা', '#F5F1E8', '#E07A5F'],
 ];
 
 export const INITIAL_DATA: QualityHubData = {

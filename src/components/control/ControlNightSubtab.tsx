@@ -19,6 +19,7 @@ import {
   workedNightOn,
 } from '../../utils/qualityLogic';
 import { NightPairBoxes } from '../CommonBlocks';
+import { QualitySelect } from '../QualitySelect';
 
 export interface NightDraftHandle {
   hasDirty: () => boolean;
@@ -469,12 +470,13 @@ export function ControlNightSubtab({
                     <label className="m" htmlFor={`nrp_${L}`}>
                       {tr(lang, 'coverPerson')}
                     </label>
-                    <select
+                    <QualitySelect
                       id={`nrp_${L}`}
-                      aria-label={`${tr(lang, 'line')} ${L}`}
+                      ariaLabel={`${tr(lang, 'line')} ${L}`}
                       value={getLineValue(L, 'p')}
-                      onChange={(e) => {
-                        const nextP = e.target.value;
+                      emptyLabel={`— ${tr(lang, 'noNightOpt')}`}
+                      lang={lang}
+                      onChange={(nextP) => {
                         setDraftOverrides((prev) => {
                           const cur = prev[L] || {};
                           const reasonUpdate = !nextP
@@ -488,33 +490,33 @@ export function ControlNightSubtab({
                           };
                         });
                       }}
-                    >
-                      <option value="">— {tr(lang, 'noNightOpt')}</option>
-                      {orderedIds.map((id) => {
-                        const p = team.people.find((q) => q.id === id);
-                        if (!p) return null;
-                        const flag = isOnLeave(team, id, nrDate)
-                          ? ` (${tr(lang, 'rLeave')})`
-                          : workedNightOn(
-                                team.nd.log.filter((z) => z.d !== nrDate),
-                                id,
-                                addDays(nrDate, -1),
-                              ) ||
-                              workedNightOn(
-                                team.nd.log.filter((z) => z.d !== nrDate),
-                                id,
-                                addDays(nrDate, 1),
-                              )
-                            ? ` (😴 ${tr(lang, 'rest')})`
-                            : '';
-                        return (
-                          <option key={id} value={id}>
-                            {p.n}
-                            {flag}
-                          </option>
-                        );
-                      })}
-                    </select>
+                      options={orderedIds
+                        .map((id) => {
+                          const p = team.people.find((q) => q.id === id);
+                          if (!p) return null;
+                          const flag = isOnLeave(team, id, nrDate)
+                            ? `(${tr(lang, 'rLeave')})`
+                            : workedNightOn(
+                                  team.nd.log.filter((z) => z.d !== nrDate),
+                                  id,
+                                  addDays(nrDate, -1),
+                                ) ||
+                                workedNightOn(
+                                  team.nd.log.filter((z) => z.d !== nrDate),
+                                  id,
+                                  addDays(nrDate, 1),
+                                )
+                              ? `(😴 ${tr(lang, 'rest')})`
+                              : undefined;
+                          return {
+                            value: id,
+                            label: p.n,
+                            sub: flag || (p.c ? `(${p.c})` : undefined),
+                            searchText: `${p.c || ''} ${p.m || ''} ${p.m2 || ''} ${p.line || ''} ${flag || ''}`,
+                          };
+                        })
+                        .filter((opt): opt is NonNullable<typeof opt> => opt !== null)}
+                    />
 
                     <div className="f2">
                       <div>
@@ -638,19 +640,21 @@ export function ControlNightSubtab({
         </div>
         <div className="f">
           <div className="row">
-            <select
+            <QualitySelect
               id="sadd"
-              style={{ flex: 1 }}
+              ariaLabel={tr(lang, 'addSer')}
+              style={{ flex: 1, minWidth: 0 }}
               value={addSerialId}
-              onChange={(e) => setAddSerialId(e.target.value)}
-            >
-              <option value="">{tr(lang, 'addSer')}</option>
-              {restForSerial.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.n}
-                </option>
-              ))}
-            </select>
+              emptyLabel={tr(lang, 'addSer')}
+              lang={lang}
+              onChange={(nextId) => setAddSerialId(nextId)}
+              options={restForSerial.map((p) => ({
+                value: p.id,
+                label: p.n,
+                sub: p.c ? `(${p.c})` : undefined,
+                searchText: `${p.c || ''} ${p.m || ''} ${p.m2 || ''} ${p.line || ''}`,
+              }))}
+            />
             <button
               type="button"
               aria-label={tr(lang, 'addSer')}

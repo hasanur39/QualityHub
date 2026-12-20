@@ -4,12 +4,10 @@ import { CL_LIMIT, ML_LIMIT } from '../data/initialData';
 import { CALENDAR_WEEKDAYS, fmtNum, tr } from '../i18n/translations';
 import { dateToStr, getLocale, todayStr } from '../utils/date';
 import {
-  avatarGradient,
   formatPersonAssignment,
-  getInitial,
   teamDisplayName,
 } from '../utils/qualityLogic';
-import { DetailRows, LEAVE_COLORS, LeaveBar, LeaveEntryCard } from './CommonBlocks';
+import { ButtonAvatar, DetailRows, LEAVE_COLORS, LeaveBar, LeaveEntryCard } from './CommonBlocks';
 
 interface ProfileTabProps {
   section: Section;
@@ -102,9 +100,7 @@ export function ProfileTab({
         <div className="c pr pr-layout">
           <div className="pr-main-col">
           <div className="row" style={{ flexWrap: 'nowrap', gap: 12 }}>
-            <div className="av" style={{ background: avatarGradient(p.n) }}>
-              {getInitial(p.n)}
-            </div>
+            <ButtonAvatar name={p.n} size="lg" />
             <div style={{ flex: 1, minWidth: 0 }}>
               <h2>{p.n}</h2>
               <div className="m">

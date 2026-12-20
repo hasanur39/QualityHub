@@ -4,14 +4,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { resolveAppVersionInfo } from './scripts/app-version.mjs';
 
 const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(() => {
   process.env.NODE_ENV = 'production';
-  const pkgPath = path.resolve(ROOT_DIR, 'package.json');
-  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as { version?: string };
-  const appVersion = pkg.version || '1.0.0';
+  const appVersion = resolveAppVersionInfo(ROOT_DIR).version;
 
   const hdWallpaperPath = path.resolve(ROOT_DIR, 'public/clock-wallpaper-hd.jpg');
   const fallbackWallpaperPath = path.resolve(

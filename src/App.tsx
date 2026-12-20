@@ -1,4 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  CheckCircle2,
+  GitBranch,
+  LayoutGrid,
+  MoonStar,
+  Palette,
+  RefreshCw,
+  Search,
+  SlidersHorizontal,
+  Table2,
+  Target,
+  UserCheck,
+  UserRound,
+} from 'lucide-react';
 import type {
   ClockStyle,
   ControlSubTab,
@@ -11,7 +25,7 @@ import type {
   TeamKey,
   ThemeId,
 } from './types';
-import { APP_VERSION, TEAM_KEYS } from './data/initialData';
+import { APP_VERSION, TEAM_KEYS, THEMES } from './data/initialData';
 import { BUILTIN_QUIZ_BANK } from './data/quizBank';
 import { fmtNum, tr } from './i18n/translations';
 import { getLocale, todayStr } from './utils/date';
@@ -61,6 +75,7 @@ import {
   nextMonotonicTimestamp,
   planCloudSyncReconciliation,
   postCloudData,
+  resolveCloudPollIntervalMs,
 } from './utils/cloudSync';
 import { decideVersionUpdate, type UpdateCheckState } from './utils/updater';
 import { BrandCard } from './components/BrandCard';
@@ -74,6 +89,8 @@ import { ListTab } from './components/ListTab';
 import { ControlTab } from './components/control/ControlTab';
 import { QualityGateModal } from './components/QualityGateModal';
 import { QuizModal } from './components/QuizModal';
+import { QuickSearchModal } from './components/QuickSearchModal';
+import appLogoUrl from './assets/app-logo.png';
 import { registerSW } from 'virtual:pwa-register';
 
 const DEFAULT_PALETTE: PaletteVars = {
@@ -119,9 +136,12 @@ export default function App() {
     syncFinishingRosterOnce(loadStoredData(), FINISHING_ROSTER_SYNC_KEY, true),
   );
   const [lang, setLang] = useState<Lang>(() => (lsGet('qlt-lang') === 'bn' ? 'bn' : 'en'));
-  const [theme, setTheme] = useState<ThemeId>(
-    () => (lsGet('qlt-theme') as ThemeId) || 'midnight',
-  );
+  const [theme, setTheme] = useState<ThemeId>(() => {
+    const saved = lsGet('qlt-theme') as ThemeId;
+    if (saved === 'velvetLight') return 'matcha';
+    if (saved === 'velour' || saved === 'velvetDark') return 'obsidian';
+    return THEMES.some(([id]) => id === saved) ? saved : 'matcha';
+  });
   const [themeOpen, setThemeOpen] = useState(false);
   const [clockStyle, setClockStyle] = useState<ClockStyle>(() =>
     lsGet('qlt-clk') === 'ana' ? 'ana' : 'dig',
@@ -165,6 +185,10 @@ export default function App() {
   const [quizModalMode, setQuizModalMode] = useState<null | 'greeting' | 'quiz'>(null);
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : false,
+  );
   const [profIdx, setProfIdx] = useState(0);
   const [calMonth, setCalMonth] = useState(() => new Date().getMonth());
   const [calYear, setCalYear] = useState(() => new Date().getFullYear());
@@ -231,16 +255,21 @@ export default function App() {
         } catch {
           isLight = false;
         }
-        resolved = isLight ? 'light' : 'midnight';
+        resolved = isLight ? 'matcha' : 'obsidian';
       }
       document.documentElement.setAttribute('data-qh', resolved);
       const cs = getComputedStyle(document.documentElement);
+      const bgHex = cs.getPropertyValue('--bg').trim();
+      if (bgHex) {
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', bgHex);
+      }
       setPalette({
         mut: cs.getPropertyValue('--mut').trim() || DEFAULT_PALETTE.mut,
         tx: cs.getPropertyValue('--tx').trim() || DEFAULT_PALETTE.tx,
-        o2: cs.getPropertyValue('--o2').trim() || DEFAULT_PALETTE.o2,
-        o3: cs.getPropertyValue('--o3').trim() || DEFAULT_PALETTE.o3,
-        acc: cs.getPropertyValue('--accx').trim() || DEFAULT_PALETTE.acc,
+        o2: cs.getPropertyValue('--bd').trim() || DEFAULT_PALETTE.o2,
+        o3: cs.getPropertyValue('--bd-2').trim() || DEFAULT_PALETTE.o3,
+        acc: cs.getPropertyValue('--acc-tx').trim() || DEFAULT_PALETTE.acc,
       });
     };
 
@@ -252,6 +281,35 @@ export default function App() {
     mq?.addEventListener?.('change', onChange);
     return () => mq?.removeEventListener?.('change', onChange);
   }, [theme]);
+
+  // Track desktop split-rail breakpoint so ClockCard mounts only once
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
+
+  // Global Quick-Jump Search shortcut (Cmd+K / Ctrl+K / '/')
+  useEffect(() => {
+    if (!gateGrant) return;
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((v) => !v);
+        return;
+      }
+      if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [gateGrant]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -429,7 +487,6 @@ export default function App() {
             window.location.origin + '/',
             window.location.origin + '/index.html',
             window.location.origin + '/manifest.webmanifest',
-            window.location.origin + '/clock-wallpaper-hd.jpg',
             window.location.origin + '/pwa-192x192.png',
             window.location.origin + '/pwa-512x512.png',
             window.location.origin + '/apple-touch-icon.png',
@@ -531,19 +588,32 @@ export default function App() {
     window.addEventListener('offline', onOffline);
     document.addEventListener('visibilitychange', onVisibilityChange);
 
-    const cloudPollId = window.setInterval(() => {
-      if (!document.hidden && navigator.onLine) {
-        void pullLatestFromCloud().catch(() => {});
-      }
-    }, 10000);
+    let cancelled = false;
+    let cloudPollTimer: number | undefined;
+    const scheduleCloudPoll = () => {
+      if (cancelled) return;
+      const hasPending = Boolean(lsGet(CLOUD_PENDING_KEY));
+      const delay = resolveCloudPollIntervalMs(Boolean(roleRef.current), hasPending);
+      cloudPollTimer = window.setTimeout(() => {
+        if (!document.hidden && navigator.onLine) {
+          void pullLatestFromCloud()
+            .catch(() => {})
+            .finally(scheduleCloudPoll);
+        } else {
+          scheduleCloudPoll();
+        }
+      }, delay);
+    };
+    scheduleCloudPoll();
 
     const periodicSyncId = window.setInterval(() => {
       if (!document.hidden) void syncUpdates(false);
-    }, 180000);
+    }, 300000);
 
     void syncUpdates(false);
 
     return () => {
+      cancelled = true;
       window.removeEventListener('online', onOnline);
       window.removeEventListener('offline', onOffline);
       document.removeEventListener('visibilitychange', onVisibilityChange);
@@ -551,7 +621,7 @@ export default function App() {
       if (onControllerChange && 'serviceWorker' in navigator) {
         navigator.serviceWorker.removeEventListener('controllerchange', onControllerChange);
       }
-      window.clearInterval(cloudPollId);
+      if (cloudPollTimer) window.clearTimeout(cloudPollTimer);
       window.clearInterval(periodicSyncId);
       if (swIntervalId) window.clearInterval(swIntervalId);
     };
@@ -968,69 +1038,177 @@ export default function App() {
 
       {hasUnlockedOnce || gateGrant ? (
       <div className="w" hidden={!gateGrant} aria-hidden={!gateGrant}>
-        <div className="top">
-          {navStack.length ? (
-            <button id="bkb" type="button" className="sm" onClick={handleBack}>
-              ◀ {tr(lang, 'back')}
-            </button>
-          ) : null}
-          <h1 id="ttl" style={{ display: 'none' }}>
-            {tr(lang, 'title')}
-          </h1>
-        </div>
+        <h1 id="ttl" style={{ display: 'none' }}>
+          {tr(lang, 'title')}
+        </h1>
 
-        <BrandCard
-          brand={data.brand}
-          lang={lang}
-          online={online}
-          theme={theme}
-          themeOpen={themeOpen}
-          activeFactory={
-            selectedFactory && (data.brand.factories || ['Unit 1']).includes(selectedFactory)
-              ? selectedFactory
-              : data.brand.activeFactory || ''
-          }
-          sectionFactory={activeSection.factory}
-          canSwitchFactory={!gateGrant || gateGrant.scope === 'all' || role === 'master' || role === 'qm'}
-          staffLabel={gateGrant ? `${gateGrant.name} (${gateGrant.card})` : undefined}
-          onSelectFactory={(facName) => {
-            setSelectedFactory(facName);
-            lsSet('qlt-fac', facName);
-            const matchSec = data.sections.find((s) => s.factory === facName);
-            if (matchSec && matchSec.id !== activeSection.id) {
-              setSecId(matchSec.id);
-              lsSet('qlt-sec', matchSec.id);
+        {!isDesktop ? (
+          <BrandCard
+            brand={data.brand}
+            lang={lang}
+            online={online}
+            theme={theme}
+            themeOpen={themeOpen}
+            activeFactory={
+              selectedFactory && (data.brand.factories || ['Unit 1']).includes(selectedFactory)
+                ? selectedFactory
+                : data.brand.activeFactory || ''
+            }
+            sectionFactory={activeSection.factory}
+            canSwitchFactory={!gateGrant || gateGrant.scope === 'all' || role === 'master' || role === 'qm'}
+            staffLabel={gateGrant ? `${gateGrant.name} (${gateGrant.card})` : undefined}
+            activeSection={activeSection}
+            availableSections={availableSections}
+            availableFloors={availableFloors}
+            tf={tab === 'lines' ? activeLinesTeamKey : tf}
+            isControllerRole={isControllerRole}
+            role={role}
+            onSelectFactory={(facName) => {
+              setSelectedFactory(facName);
+              lsSet('qlt-fac', facName);
+              const matchSec = data.sections.find((s) => s.factory === facName);
+              if (matchSec && matchSec.id !== activeSection.id) {
+                setSecId(matchSec.id);
+                lsSet('qlt-sec', matchSec.id);
+                setTf('all');
+                lsSet('qlt-tf', 'all');
+                setProfIdx(0);
+                setSelectedPersonId('');
+              }
+            }}
+            onSelectSection={(nextSec) => {
+              setSecId(nextSec);
+              lsSet('qlt-sec', nextSec);
               setTf('all');
               lsSet('qlt-tf', 'all');
               setProfIdx(0);
               setSelectedPersonId('');
-            }
-          }}
-          onSwitchStaffGate={() => {
-            saveGateSession(null);
-            setGateGrant(null);
-            setScreenLocked(false);
-            setQuizModalMode(null);
-          }}
-          onToggleThemeOpen={() => setThemeOpen((v) => !v)}
-          onSelectTheme={(id) => {
-            setTheme(id);
-            lsSet('qlt-theme', id);
-            setThemeOpen(false);
-          }}
-          onToggleLang={() => {
-            const nextLang: Lang = lang === 'bn' ? 'en' : 'bn';
-            setLang(nextLang);
-            lsSet('qlt-lang', nextLang);
-          }}
-        />
+              setLt('c1');
+              setLn(0);
+              setSearchQuery('');
+            }}
+            onSelectFloor={(flNum) => {
+              const targetSec = data.sections.find((x) => x.floor === flNum);
+              if (targetSec) {
+                setSecId(targetSec.id);
+                lsSet('qlt-sec', targetSec.id);
+                setTf('all');
+                lsSet('qlt-tf', 'all');
+                setProfIdx(0);
+                setSelectedPersonId('');
+                setLt('c1');
+                setLn(0);
+                setSearchQuery('');
+              }
+            }}
+            onSelectTeam={(v) => {
+              if (tab === 'lines' && tf === 'all' && (v === 'c1' || v === 'c2')) {
+                setLt(v);
+              } else {
+                setTf(v);
+                lsSet('qlt-tf', v);
+              }
+              setProfIdx(0);
+              setLn(0);
+            }}
+            onSwitchStaffGate={() => {
+              saveGateSession(null);
+              setGateGrant(null);
+              setScreenLocked(false);
+              setQuizModalMode(null);
+            }}
+            onToggleThemeOpen={() => setThemeOpen((v) => !v)}
+            onSelectTheme={(id) => {
+              setTheme(id);
+              lsSet('qlt-theme', id);
+              setThemeOpen(false);
+            }}
+            onToggleLang={() => {
+              const nextLang: Lang = lang === 'bn' ? 'en' : 'bn';
+              setLang(nextLang);
+              lsSet('qlt-lang', nextLang);
+            }}
+            onOpenSearch={() => setSearchOpen(true)}
+          />
+        ) : (
+          <aside className="sidebar" aria-label="Workspace navigation">
+            <div className="rail-brand">
+              <div className="brand-mark woven-label">
+                <img className="brand-logo-img" src={appLogoUrl} alt="" aria-hidden="true" />
+                <span className="brand-wordmark" aria-label={tr(lang, 'title')}>
+                  <span className="bw-a">Quality</span>
+                  <span className="bw-b">Hub</span>
+                </span>
+              </div>
+              {!online ? (
+                <span
+                  id="net"
+                  className="offline-dot"
+                  title={tr(lang, 'off')}
+                  aria-label={tr(lang, 'off')}
+                />
+              ) : (
+                <span id="net" hidden aria-hidden="true" />
+              )}
+            </div>
 
-        <div className="hrow">
-          <div className="hl">
-            <div className="c secbox" id="secbox">
-              <label htmlFor="secsel">{tr(lang, 'section')}</label>
+            <button
+              type="button"
+              className="rail-search"
+              onClick={() => setSearchOpen(true)}
+            >
+              <span className="row" style={{ gap: 7, flexWrap: 'nowrap' }}>
+                <Search size={14} strokeWidth={2} aria-hidden="true" />
+                <span>{lang === 'bn' ? 'খুঁজুন…' : 'Search staff…'}</span>
+              </span>
+              <span className="rail-kbd">⌘K</span>
+            </button>
+
+            <nav className="rail-nav" aria-label="Main navigation">
+              {mainTabs.map(([k, label]) => {
+                const TabIcon =
+                  k === 'dash'
+                    ? LayoutGrid
+                    : k === 'lines'
+                      ? GitBranch
+                      : k === 'night'
+                        ? MoonStar
+                        : k === 'prof'
+                          ? UserRound
+                          : k === 'list'
+                            ? Table2
+                            : SlidersHorizontal;
+                return (
+                  <button
+                    key={k}
+                    type="button"
+                    className={tab === k ? 'on' : ''}
+                    onClick={() => handleTabChange(k)}
+                  >
+                    <TabIcon size={17} strokeWidth={tab === k ? 2.2 : 1.9} aria-hidden="true" />
+                    <span>{label.replace(/^🔒\s*/, '')}</span>
+                  </button>
+                );
+              })}
+            </nav>
+
+            <div className="rail-clock-wrap">
+              <ClockCard
+                lang={lang}
+                online={online}
+                clockStyle={clockStyle}
+                onToggleClockStyle={() => {
+                  const next = clockStyle === 'dig' ? 'ana' : 'dig';
+                  setClockStyle(next);
+                  lsSet('qlt-clk', next);
+                }}
+              />
+            </div>
+
+            <div className="rail-ctx">
               <select
                 id="secsel"
+                aria-label={tr(lang, 'section')}
                 value={activeSection.id}
                 onChange={(e) => {
                   const nextSec = e.target.value;
@@ -1051,12 +1229,10 @@ export default function App() {
                   </option>
                 ))}
               </select>
-            </div>
 
-            <div className="c secbox" id="flbox">
-              <label htmlFor="flsel">{tr(lang, 'floor')}</label>
               <select
                 id="flsel"
+                aria-label={tr(lang, 'floor')}
                 value={activeSection.floor}
                 onChange={(e) => {
                   const flNum = +e.target.value;
@@ -1080,64 +1256,7 @@ export default function App() {
                   </option>
                 ))}
               </select>
-            </div>
 
-            <button
-              type="button"
-              id="quizbox"
-              className={`c secbox quizbox ${quizCompleted ? 'done' : ''}`}
-              onClick={() => setQuizModalMode('quiz')}
-            >
-              <div className="qz-btn-row">
-                <span className="qz-btn-ico" aria-hidden="true">
-                  🎯
-                </span>
-                <div className="qz-btn-txt">
-                  <strong>{tr(lang, 'quizBtnTitle')}</strong>
-                  <small>
-                    {quizVanished
-                      ? tr(lang, 'quizVanished')
-                      : quizCompleted
-                        ? tr(lang, 'quizDone')
-                        : tr(lang, 'quizReady')}
-                  </small>
-                </div>
-                <span className="qz-btn-go" aria-hidden="true">
-                  ▶
-                </span>
-              </div>
-            </button>
-          </div>
-
-          <ClockCard
-            lang={lang}
-            online={online}
-            clockStyle={clockStyle}
-            onToggleClockStyle={() => {
-              const next = clockStyle === 'dig' ? 'ana' : 'dig';
-              setClockStyle(next);
-              lsSet('qlt-clk', next);
-            }}
-          />
-        </div>
-
-        <nav className="tabs" id="tabs" aria-label="Main navigation">
-          {mainTabs.map(([k, label]) => (
-            <button
-              key={k}
-              type="button"
-              className={tab === k ? 'on' : ''}
-              onClick={() => handleTabChange(k)}
-            >
-              {label}
-            </button>
-          ))}
-        </nav>
-
-        {tab !== 'ctrl' ? (
-          <div className="chips tf" id="tf">
-            <div className="c tfb">
-              <span className="tl">{tr(lang, 'team')}</span>
               <select
                 id="tfsel"
                 aria-label={tr(lang, 'team')}
@@ -1166,32 +1285,134 @@ export default function App() {
                   </option>
                 ))}
               </select>
+
+              <button
+                type="button"
+                id="quizbox"
+                className="sm"
+                style={{ justifyContent: 'flex-start', width: '100%' }}
+                onClick={() => setQuizModalMode('quiz')}
+              >
+                {quizCompleted ? (
+                  <CheckCircle2 size={14} style={{ color: 'var(--ok)' }} aria-hidden="true" />
+                ) : (
+                  <Target size={14} style={{ color: 'var(--acc-tx)' }} aria-hidden="true" />
+                )}
+                <span>{tr(lang, 'quizBtnTitle')}</span>
+              </button>
             </div>
 
-            {tab === 'lines' && activeLinesTeam ? (
-              <div className="seg">
-                {activeLinesTeam.lines.map((lineNo, i) => {
-                  const assignedCount = activeLinesTeam.people.filter(
-                    (p) => p.line === lineNo && p.post,
-                  ).length;
-                  return (
+            <div className="rail-footer">
+              {themeOpen ? (
+                <div className="thm-row" style={{ gap: 4 }}>
+                  {THEMES.map(([id, enName, bnName, c1, c2]) => (
                     <button
-                      key={lineNo}
+                      key={id}
                       type="button"
-                      className={`chip ${ln === i ? 'on' : ''}`}
-                      onClick={() => setLn(i)}
+                      className={`sw-dot ${theme === id ? 'on' : ''}`}
+                      style={{ padding: '4px 7px', fontSize: 11 }}
+                      onClick={() => {
+                        setTheme(id);
+                        lsSet('qlt-theme', id);
+                        setThemeOpen(false);
+                      }}
                     >
-                      {tr(lang, 'line')} {fmtNum(lineNo, lang)} · {fmtNum(assignedCount, lang)}/
-                      {fmtNum(8, lang)}
+                      <i style={{ background: `linear-gradient(135deg,${c1},${c2})`, width: 10, height: 10 }} />
+                      <span>{lang === 'bn' ? bnName : enName}</span>
                     </button>
-                  );
-                })}
-              </div>
-            ) : null}
-          </div>
-        ) : null}
+                  ))}
+                </div>
+              ) : null}
 
-        <main id="app">
+              <div className="rail-util-row">
+                <button
+                  type="button"
+                  className={`icon-ghost ${themeOpen ? 'active' : ''}`}
+                  onClick={() => setThemeOpen((v) => !v)}
+                  aria-label={tr(lang, 'themeAria')}
+                  aria-expanded={themeOpen}
+                >
+                  <Palette size={16} />
+                </button>
+                <button
+                  id="lg"
+                  type="button"
+                  className="lang-btn"
+                  onClick={() => {
+                    const nextLang: Lang = lang === 'bn' ? 'en' : 'bn';
+                    setLang(nextLang);
+                    lsSet('qlt-lang', nextLang);
+                  }}
+                >
+                  {lang === 'bn' ? 'EN' : 'বাং'}
+                </button>
+                {gateGrant ? (
+                  <button
+                    type="button"
+                    id="gateSwitchBtn"
+                    className="icon-ghost"
+                    title={`${gateGrant.name} (${gateGrant.card})`}
+                    aria-label={tr(lang, 'switchUser')}
+                    onClick={() => {
+                      saveGateSession(null);
+                      setGateGrant(null);
+                      setScreenLocked(false);
+                      setQuizModalMode(null);
+                    }}
+                  >
+                    <UserCheck size={16} />
+                  </button>
+                ) : null}
+              </div>
+            </div>
+          </aside>
+        )}
+
+        <main className="workspace" id="app">
+          {navStack.length ? (
+            <div style={{ marginBottom: 12 }}>
+              <button id="bkb" type="button" className="sm" onClick={handleBack}>
+                ◀ {tr(lang, 'back')}
+              </button>
+            </div>
+          ) : null}
+
+          {!isDesktop && tab === 'dash' ? (
+            <div className="mobile-clock-banner">
+              <ClockCard
+                lang={lang}
+                online={online}
+                clockStyle={clockStyle}
+                onToggleClockStyle={() => {
+                  const next = clockStyle === 'dig' ? 'ana' : 'dig';
+                  setClockStyle(next);
+                  lsSet('qlt-clk', next);
+                }}
+              />
+            </div>
+          ) : null}
+
+          {tab === 'lines' && activeLinesTeam ? (
+            <div className="seg">
+              {activeLinesTeam.lines.map((lineNo, i) => {
+                const assignedCount = activeLinesTeam.people.filter(
+                  (p) => p.line === lineNo && p.post,
+                ).length;
+                return (
+                  <button
+                    key={lineNo}
+                    type="button"
+                    className={`chip ${ln === i ? 'on' : ''}`}
+                    onClick={() => setLn(i)}
+                  >
+                    {tr(lang, 'line')} {fmtNum(lineNo, lang)} · {fmtNum(assignedCount, lang)}/
+                    {fmtNum(8, lang)}
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+
           {tab === 'dash' ? (
             <DashboardTab
               data={data}
@@ -1204,6 +1425,9 @@ export default function App() {
               lang={lang}
               palette={palette}
               expandedOrg={expanded}
+              quizCompleted={quizCompleted}
+              quizVanished={quizVanished}
+              onOpenQuiz={() => setQuizModalMode('quiz')}
               onToggleOrg={(id) => setExpanded((prev) => ({ ...prev, [id]: !prev[id] }))}
               onOpenPerson={handleOpenPerson}
               onOpenNightTab={() => handleTabChange('night')}
@@ -1363,38 +1587,83 @@ export default function App() {
               onImportFullData={handleImportFullData}
             />
           ) : null}
+          {tab === 'dash' ? (
+            <footer className="footer-line" id="dev">
+              <div className="footer-right">
+                <div className="footer-actions">
+                  <button
+                    type="button"
+                    className="sm"
+                    data-chk=""
+                    onClick={() => {
+                      void syncUpdates(true);
+                    }}
+                  >
+                    <RefreshCw size={12} strokeWidth={2.2} aria-hidden="true" />
+                    <span>{tr(lang, 'chkNow')}</span>
+                  </button>
+                </div>
+                <span className="footer-status">
+                  {checkStatus.s === 'ok'
+                    ? `${tr(lang, 'chkOk')} · ${new Date(checkStatus.t).toLocaleTimeString(getLocale(lang), { hour: '2-digit', minute: '2-digit' })}`
+                    : checkStatus.s === 'offline'
+                      ? tr(lang, 'chkOffline')
+                      : checkStatus.s === 'fail'
+                        ? tr(lang, 'chkFail')
+                        : `${tr(lang, 'dev')} ${tr(lang, 'devN')}`}
+                </span>
+              </div>
+
+              <div className="footer-meta">
+                <div>
+                  <span style={{ color: 'var(--tx-2)', fontWeight: 600 }}>{tr(lang, 'title')}</span> · v
+                  {APP_VERSION}
+                  {data.upd ? (
+                    <span id="upd">
+                      {' '}
+                      · {new Date(data.upd).toLocaleString(getLocale(lang))}
+                    </span>
+                  ) : (
+                    <span id="upd" />
+                  )}
+                </div>
+                <div className="footer-copy">
+                  All Rights Reserved by <span>Hasanur R.</span>
+                </div>
+              </div>
+            </footer>
+          ) : null}
         </main>
 
-        <div className="m" id="upd" style={{ textAlign: 'center', margin: '10px 0' }}>
-          {data.upd ? `${tr(lang, 'upd')}: ${new Date(data.upd).toLocaleString(getLocale(lang))}` : ''}
-        </div>
-
-        <div className="c m" id="dev" style={{ textAlign: 'center', marginBottom: 24 }}>
-          {tr(lang, 'title')} · v{APP_VERSION}
-          <br />
-          {tr(lang, 'dev')} <b style={{ color: 'var(--tx)' }}>{tr(lang, 'devN')}</b>
-          <div style={{ marginTop: 8 }}>
-            <button
-              type="button"
-              className="sm"
-              data-chk=""
-              onClick={() => {
-                void syncUpdates(true);
-              }}
-            >
-              {tr(lang, 'chkNow')}
-            </button>{' '}
-            <span>
-              {checkStatus.s === 'ok'
-                ? `✔ ${tr(lang, 'chkOk')} ${new Date(checkStatus.t).toLocaleTimeString(getLocale(lang), { hour: '2-digit', minute: '2-digit' })}`
-                : checkStatus.s === 'offline'
-                  ? `● ${tr(lang, 'chkOffline')}`
-                  : checkStatus.s === 'fail'
-                    ? `⚠ ${tr(lang, 'chkFail')}`
-                    : tr(lang, 'never')}
-            </span>
-          </div>
-        </div>
+        {!isDesktop ? (
+          <nav className="tabs" id="tabs" aria-label="Main navigation">
+            {mainTabs.map(([k, label]) => {
+              const TabIcon =
+                k === 'dash'
+                  ? LayoutGrid
+                  : k === 'lines'
+                    ? GitBranch
+                    : k === 'night'
+                      ? MoonStar
+                      : k === 'prof'
+                        ? UserRound
+                        : k === 'list'
+                          ? Table2
+                          : SlidersHorizontal;
+              return (
+                <button
+                  key={k}
+                  type="button"
+                  className={tab === k ? 'on' : ''}
+                  onClick={() => handleTabChange(k)}
+                >
+                  <TabIcon className="tab-ico" aria-hidden="true" />
+                  <span className="tab-lbl">{label.replace(/^🔒\s*/, '')}</span>
+                </button>
+              );
+            })}
+          </nav>
+        ) : null}
       </div>
       ) : null}
 
@@ -1475,6 +1744,15 @@ export default function App() {
           onClose={() => setQuizModalMode(null)}
         />
       ) : null}
+
+      <QuickSearchModal
+        open={Boolean(gateGrant && searchOpen)}
+        people={allPeople}
+        section={activeSection}
+        lang={lang}
+        onClose={() => setSearchOpen(false)}
+        onSelectPerson={(personId) => handleOpenPerson(personId)}
+      />
     </>
   );
 }

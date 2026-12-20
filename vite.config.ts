@@ -5,14 +5,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { resolveAppVersionInfo } from './scripts/app-version.mjs';
 
 const ROOT_DIR = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(({ command }) => {
   const isServe = command === 'serve';
-  const pkgPath = path.resolve(ROOT_DIR, 'package.json');
-  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8')) as { version?: string };
-  const appVersion = pkg.version || '1.0.0';
+  const versionInfo = resolveAppVersionInfo(ROOT_DIR);
+  const appVersion = versionInfo.version;
 
   const runtimeCaching: Array<Record<string, unknown>> = [
     {
@@ -104,8 +104,8 @@ export default defineConfig(({ command }) => {
           short_name: 'QualityHub',
           description:
             'Finishing Quality leave tracking, line layout, night-duty roster, daily quiz, and live weather for Standard Stitches Ltd.',
-          theme_color: '#0b1428',
-          background_color: '#0b1428',
+          theme_color: '#131A3E',
+          background_color: '#131A3E',
           display: 'standalone',
           display_override: ['window-controls-overlay', 'standalone'],
           orientation: 'any',
@@ -177,7 +177,15 @@ export default defineConfig(({ command }) => {
           if (fs.existsSync(distDir)) {
             fs.writeFileSync(
               path.join(distDir, 'version.json'),
-              JSON.stringify({ version: appVersion }, null, 2) + '\n',
+              JSON.stringify(
+                {
+                  version: versionInfo.version,
+                  build: versionInfo.build,
+                  updatedAt: versionInfo.updatedAt,
+                },
+                null,
+                2,
+              ) + '\n',
               'utf8',
             );
           }

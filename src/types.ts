@@ -4,7 +4,16 @@ export type TeamKey = 'c1' | 'c2';
 export type Role = '' | 'master' | 'qm' | 'mgr' | 'c1' | 'c2';
 export type ControlSubTab = 'leave' | 'q' | 'post' | 'night' | 'notice' | 'team' | 'acc' | 'backup';
 export type LeaveType = 'cl' | 'ml' | 'ab';
-export type ThemeId = 'auto' | 'midnight' | 'aurora' | 'graphite' | 'light' | 'emerald';
+export type ThemeId =
+  | 'auto'
+  | 'matcha'
+  | 'obsidian'
+  | 'sage'
+  | 'navy'
+  | 'terra'
+  | 'velour'
+  | 'velvetLight'
+  | 'velvetDark';
 export type ClockStyle = 'dig' | 'ana';
 
 export interface Notice {

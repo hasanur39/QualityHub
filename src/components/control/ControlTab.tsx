@@ -17,6 +17,7 @@ import type {
 import { GAS_CODE_TEMPLATE } from '../../data/gasOtpTemplate';
 import { POST_OPTIONS, TEAM_KEYS } from '../../data/initialData';
 import { fmtNum, tr } from '../../i18n/translations';
+import { QualitySelect } from '../QualitySelect';
 import { hashPinSecure, needsHashUpgrade, verifyPin } from '../../utils/crypto';
 import {
   authScopeKey,
@@ -873,24 +874,24 @@ export function ControlTab({
         </b>
         <div className="m">{tr(lang, 'leaveHint')}</div>
         <div className="f">
-          <select
+          <QualitySelect
             id="sp"
-            aria-label={tr(lang, 'sel')}
+            ariaLabel={tr(lang, 'sel')}
             value={selectedPersonId}
-            onChange={(e) => {
-              onSelectPersonId(e.target.value);
+            emptyLabel={tr(lang, 'sel')}
+            lang={lang}
+            onChange={(nextId) => {
+              onSelectPersonId(nextId);
               setConfirmDeletePersonId('');
               setLeaveMsg('');
             }}
-          >
-            <option value="">{tr(lang, 'sel')}</option>
-            {activeTeam.people.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.n}
-                {p.c ? ` (${p.c})` : ''}
-              </option>
-            ))}
-          </select>
+            options={activeTeam.people.map((p) => ({
+              value: p.id,
+              label: p.n,
+              sub: p.c ? `(${p.c})` : undefined,
+              searchText: `${p.c || ''} ${p.m || ''} ${p.m2 || ''} ${p.line || ''}`,
+            }))}
+          />
         </div>
       </div>
 
@@ -1318,24 +1319,24 @@ export function ControlTab({
           </b>
           <div className="m">{tr(lang, 'qualityHint')}</div>
           <div className="f">
-            <select
+            <QualitySelect
               id="sp_q"
-              aria-label={tr(lang, 'sel')}
+              ariaLabel={tr(lang, 'sel')}
               value={selectedPersonId}
-              onChange={(e) => {
-                onSelectPersonId(e.target.value);
+              emptyLabel={tr(lang, 'sel')}
+              lang={lang}
+              onChange={(nextId) => {
+                onSelectPersonId(nextId);
                 setConfirmDeletePersonId('');
                 setLeaveMsg('');
               }}
-            >
-              <option value="">{tr(lang, 'sel')}</option>
-              {activeTeam.people.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.n}
-                  {formatLineOptionSuffix(p)}
-                </option>
-              ))}
-            </select>
+              options={activeTeam.people.map((p) => ({
+                value: p.id,
+                label: p.n,
+                sub: formatLineOptionSuffix(p).trim() || undefined,
+                searchText: `${p.c || ''} ${p.m || ''} ${p.m2 || ''} ${p.line || ''}`,
+              }))}
+            />
           </div>
         </div>
 

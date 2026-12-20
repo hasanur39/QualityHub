@@ -2,7 +2,7 @@ import type { CSSProperties } from 'react';
 import type { Lang, LeaveLog, LeaveType, Person, ProfileBase, Team } from '../types';
 import { fmtNum, tr } from '../i18n/translations';
 import { daysUntilText, formatFullDate, formatShortDate, tenureText, todayStr } from '../utils/date';
-import { expandDesignation, floorTitle, PlannedLineSlot, shortName } from '../utils/qualityLogic';
+import { expandDesignation, floorTitle, getInitial, PlannedLineSlot, shortName } from '../utils/qualityLogic';
 
 export const LEAVE_COLORS: Record<LeaveType, string> = {
   cl: 'var(--cl)',
@@ -11,16 +11,53 @@ export const LEAVE_COLORS: Record<LeaveType, string> = {
 };
 
 export const LEAVE_GRADIENTS: Record<'cl' | 'ml' | 'ab', string> = {
-  cl: 'linear-gradient(90deg,#4f8cff,#8b7cf6)',
-  ml: 'linear-gradient(90deg,#2fc4b2,#46c48a)',
-  ab: 'linear-gradient(90deg,#f0a45a,#f4c56a)',
+  cl: 'var(--cl)',
+  ml: 'var(--ml)',
+  ab: 'var(--ab)',
 };
 
 export const TOP3_GRADIENTS = [
-  'linear-gradient(180deg,#9cc4ff,#4f8cff)',
-  'linear-gradient(180deg,#5eead4,#2fc4b2)',
-  'linear-gradient(180deg,#c4b5fd,#8b7cf6)',
+  'var(--ab)',
+  'var(--cl)',
+  'var(--ml)',
 ];
+
+// 7 authentic garment thread spool colours for button avatars
+export const THREAD_COLORS = [
+  '#2E45C2', // Indigo spool
+  '#D05F42', // Terracotta spool
+  '#3A7D56', // Sage forest spool
+  '#C98A12', // Marigold spool
+  '#BD384A', // Crimson spool
+  '#1C7C8C', // Teal spool
+  '#6E4B94', // Plum spool
+];
+
+export function threadColorFor(name: string): string {
+  const sum = [...String(name || '')].reduce((a, c) => a + c.charCodeAt(0), 0);
+  return THREAD_COLORS[sum % THREAD_COLORS.length];
+}
+
+export function ButtonAvatar({
+  name,
+  size = 'md',
+}: {
+  name: string;
+  size?: 'sm' | 'md' | 'lg';
+}) {
+  const color = threadColorFor(name);
+  const szClass = size === 'sm' ? 'btn-av sm' : size === 'lg' ? 'btn-av lg' : 'btn-av';
+  return (
+    <span
+      className={szClass}
+      style={{ '--btn-c': color } as CSSProperties}
+      aria-hidden="true"
+    >
+      <span className="btn-av-holes" />
+      <span className="btn-av-init">{getInitial(name)}</span>
+    </span>
+  );
+}
 
 export interface PaletteVars {
   mut: string;
@@ -74,6 +111,11 @@ export function DetailRows({
   );
 }
 
+/**
+ * Stitched-block leave quota bar:
+ * Casual (10) and Medical (14) rendered as discrete stitched blocks.
+ * Used blocks fill with leave colour; remaining stay dashed; full quota turns red.
+ */
 export function LeaveBar({
   label,
   used,
@@ -87,27 +129,38 @@ export function LeaveBar({
   type: 'cl' | 'ml';
   lang: Lang;
 }) {
-  const pct = Math.min(100, (used / max) * 100);
   const full = used >= max;
+  const fillColor = full ? 'var(--ab)' : LEAVE_COLORS[type];
+  const filledCount = Math.max(0, Math.min(max, Math.round(used)));
   return (
     <div className="lv">
       <div className="h">
         <span>{label}</span>
         <span>
-          {tr(lang, 'used')} <b>{fmtNum(used, lang)}</b> · {tr(lang, 'left')}{' '}
-          <b style={{ color: full ? 'var(--bad)' : 'var(--tx)' }}>
+          {tr(lang, 'used')} <b style={{ color: full ? 'var(--ab)' : 'var(--tx)' }}>{fmtNum(used, lang)}</b> ·{' '}
+          {tr(lang, 'left')}{' '}
+          <b style={{ color: full ? 'var(--ab)' : 'var(--tx)' }}>
             {fmtNum(Math.max(0, max - used), lang)}
           </b>{' '}
           / {fmtNum(max, lang)}
         </span>
       </div>
-      <div className="bar">
-        <i
-          style={{
-            width: `${pct}%`,
-            background: full ? 'var(--bad)' : LEAVE_GRADIENTS[type],
-          }}
-        />
+      <div
+        className={`stitch-quota${full ? ' is-full' : ''}`}
+        style={{ gridTemplateColumns: `repeat(${max}, minmax(0, 1fr))` }}
+        role="img"
+        aria-label={`${label}: ${used} / ${max}`}
+      >
+        {Array.from({ length: max }, (_, idx) => {
+          const isUsed = idx < filledCount;
+          return (
+            <span
+              key={idx}
+              className={`sq-blk${isUsed ? ' used' : ' left'}`}
+              style={isUsed ? ({ background: fillColor, borderColor: fillColor } as CSSProperties) : undefined}
+            />
+          );
+        })}
       </div>
     </div>
   );

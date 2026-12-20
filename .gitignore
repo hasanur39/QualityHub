@@ -6,3 +6,10 @@ coverage/
 *.log
 .env*
 !.env.example
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/release.keystore
+android/app/src/main/assets/www/
+QualityHub.apk

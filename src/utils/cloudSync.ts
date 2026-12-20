@@ -5,6 +5,15 @@ export const CLOUD_SYNC_URL =
   'https://script.google.com/macros/s/AKfycbzkYBj-FrJcJu2mMyH1YAhep1BgmGMbZqRIEdcejAvwzWdxup_-x0woyhEc-MAZqx6xXQ/exec';
 
 export const CLOUD_PENDING_KEY = 'qlt-cloud-pending';
+export const CLOUD_VIEWER_POLL_MS = 120_000;
+export const CLOUD_EDITOR_POLL_MS = 30_000;
+
+export function resolveCloudPollIntervalMs(
+  isEditor: boolean,
+  hasPending: boolean = false,
+): number {
+  return isEditor || hasPending ? CLOUD_EDITOR_POLL_MS : CLOUD_VIEWER_POLL_MS;
+}
 
 export function isOfflineNetwork(): boolean {
   return typeof navigator !== 'undefined' && navigator.onLine === false;

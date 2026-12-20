@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="qh_navy">#131A3E</color>
+    <color name="qh_surface">#FFFFFF</color>
+    <color name="qh_accent">#FFB224</color>
+    <color name="qh_icon_bg">#5E53F7</color>
+</resources>

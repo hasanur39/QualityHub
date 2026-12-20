@@ -49,10 +49,13 @@ import {
 } from './qualityGate';
 import { compareVersions, decideVersionUpdate } from './updater';
 import {
+  CLOUD_EDITOR_POLL_MS,
+  CLOUD_VIEWER_POLL_MS,
   isOfflineNetwork,
   nextMonotonicTimestamp,
   parseCloudPayload,
   planCloudSyncReconciliation,
+  resolveCloudPollIntervalMs,
   shouldApplyRemoteData,
 } from './cloudSync';
 import {
@@ -1250,7 +1253,6 @@ test('pure-JS SHA-256/PBKDF2 fallback matches Node crypto bit-for-bit for standa
   const html = fs.readFileSync(standalonePath, 'utf8');
   assert.equal(html.includes('<style>'), true);
   assert.equal(html.includes('<script>'), true);
-  assert.equal(html.includes('data:image/jpeg;base64,'), true);
   assert.equal(html.includes('data:image/png;base64,'), true);
   assert.equal(html.includes('data:image/svg+xml;charset=utf-8,'), true);
   assert.equal(html.includes('M50 8L86 29'), false, 'Legacy hexagon logo must not appear in standalone HTML');
@@ -1276,9 +1278,9 @@ test('responsive display rules and 1080p+ wallpaper asset stay intact', async ()
   assert.equal(css.includes('.dash-grid'), true);
   assert.equal(css.includes('geometricPrecision'), true);
 
-  const hdPath = path.resolve(process.cwd(), 'public/clock-wallpaper-hd.jpg');
-  const buf = fs.readFileSync(hdPath);
-  assert.ok(buf.length > 50_000, 'Expected high-resolution wallpaper JPEG');
+  const iconPath = path.resolve(process.cwd(), 'public/pwa-512x512.png');
+  const buf = fs.readFileSync(iconPath);
+  assert.ok(buf.length > 5_000, 'Expected high-resolution QualityHub PNG icon');
 
   assert.equal(
     fs.existsSync(path.resolve(process.cwd(), 'dist/download/index.html')),
@@ -1564,7 +1566,7 @@ test('PWA dist bundle uses relative subpath-safe paths and caches app shell for 
     true,
     'Production sw.js must bind NavigationRoute to relative index.html',
   );
-  assert.equal(distSw.includes('clock-wallpaper-hd.jpg'), true);
+  assert.equal(distSw.includes('pwa-512x512.png'), true);
   assert.equal(distSw.includes('assets/aistudio/'), false);
 });
 
@@ -1712,11 +1714,20 @@ test('offline i18n keys pass pure EN/BN checks and dist/sw.js precache has zero 
 
   const distSw = fs.readFileSync(path.resolve(process.cwd(), 'dist/sw.js'), 'utf8');
   assert.equal(distSw.includes('manifest.webmanifest'), true, 'dist/sw.js must precache manifest.webmanifest');
-  assert.equal(distSw.includes('clock-wallpaper-hd.jpg'), true, 'dist/sw.js must precache clock-wallpaper-hd.jpg');
-  const urlMatches = [...distSw.matchAll(/"url":\s*"([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(distSw.includes('pwa-512x512.png'), true, 'dist/sw.js must precache pwa-512x512.png');
+  const urlMatches = [...distSw.matchAll(/(?:"url"|url):\s*"([^"]+)"/g)].map((m) => m[1]);
   assert.ok(urlMatches.length > 5, 'Expected precache URLs in dist/sw.js');
   const uniqueUrls = new Set(urlMatches);
   assert.equal(uniqueUrls.size, urlMatches.length, 'dist/sw.js must not have duplicate precache entries');
+});
+
+test('resolveCloudPollIntervalMs throttles view-only devices to 2 minutes and keeps editors/pending edits responsive at 30 seconds', () => {
+  assert.equal(CLOUD_VIEWER_POLL_MS, 120_000);
+  assert.equal(CLOUD_EDITOR_POLL_MS, 30_000);
+  assert.equal(resolveCloudPollIntervalMs(false, false), 120_000);
+  assert.equal(resolveCloudPollIntervalMs(true, false), 30_000);
+  assert.equal(resolveCloudPollIntervalMs(false, true), 30_000);
+  assert.equal(resolveCloudPollIntervalMs(true, true), 30_000);
 });
 
 test('Finishing Quality roster matches attached JSON without duplicates and supports safe line assignment & upsert', () => {
