@@ -1864,3 +1864,131 @@ test('Finishing Quality roster matches attached JSON without duplicates and supp
     assert.equal(latinRegex.test(T.bn[k]), false, `Latin leaked into T.bn.${k}`);
   }
 });
+
+test('dataVault AES-256-GCM local encryption and password-protected backups prevent reading and tampering', async () => {
+  const {
+    decryptBackupPayload,
+    decryptWithKey,
+    encryptBackupPayload,
+    encryptWithKey,
+    isEncryptedBackupEnvelope,
+    isEncryptedVaultEnvelope,
+  } = await import('./dataVault');
+
+  const key = await globalThis.crypto.subtle.generateKey(
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt'],
+  );
+  const sample = JSON.stringify({ staff: 'Md. Shahinur Islam', card: '137880' });
+  const env1 = await encryptWithKey(sample, key, 'qh-local-data-v1');
+  const env2 = await encryptWithKey(sample, key, 'qh-local-data-v1');
+
+  assert.equal(isEncryptedVaultEnvelope(env1), true);
+  assert.notEqual(env1, env2, 'Each encryption must use a fresh random 96-bit IV');
+  assert.equal(env1.includes('Shahinur'), false, 'Ciphertext must never expose plaintext');
+  assert.equal(await decryptWithKey(env1, key, 'qh-local-data-v1'), sample);
+  assert.equal(await decryptWithKey(env1, key, 'wrong-aad'), null, 'Wrong AAD must fail decryption');
+
+  // Tamper with ciphertext tail
+  const tamperedVault = env1.slice(0, -2) + (env1.endsWith('AA') ? 'BB' : 'AA');
+  assert.equal(await decryptWithKey(tamperedVault, key, 'qh-local-data-v1'), null);
+
+  // Password-protected backup round-trip
+  await assert.rejects(() => encryptBackupPayload(sample, '12345'), /at least 6/i);
+  const backupEnvelope = await encryptBackupPayload(sample, 'QualityHub#2026');
+  assert.equal(isEncryptedBackupEnvelope(backupEnvelope), true);
+  assert.equal(isEncryptedBackupEnvelope(sample), false);
+  assert.equal(backupEnvelope.includes('137880'), false, 'Encrypted backup must hide staff IDs');
+  assert.equal(await decryptBackupPayload(backupEnvelope, 'QualityHub#2026'), sample);
+  await assert.rejects(() => decryptBackupPayload(backupEnvelope, 'WrongPass!'), /Wrong backup password/i);
+
+  // Tamper with encrypted backup payload
+  const parsed = JSON.parse(backupEnvelope) as { ct: string; [k: string]: unknown };
+  const ctBytes = Buffer.from(parsed.ct, 'base64');
+  ctBytes[0] = ctBytes[0] ^ 0xff;
+  parsed.ct = ctBytes.toString('base64');
+  await assert.rejects(
+    () => decryptBackupPayload(JSON.stringify(parsed), 'QualityHub#2026'),
+    /Wrong backup password|modified/i,
+  );
+});
+
+test('server enforces CSP/security headers, avoids /tmp key files, and rate-limits OTP verify by IP', async () => {
+  const serverSource = fs.readFileSync(path.resolve(process.cwd(), 'server.ts'), 'utf8');
+  assert.equal(serverSource.includes('qualityhub-runtime-'), false, 'Server must not persist fallback keys to /tmp');
+  assert.equal(serverSource.includes('os.tmpdir'), false, 'Server must not use os.tmpdir for secrets');
+
+  const { createApp } = await import('../../server');
+  const http = await import('node:http');
+  const app = createApp();
+  const server = http.createServer(app);
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', () => resolve()));
+
+  try {
+    const addr = server.address() as { port: number };
+    const base = `http://127.0.0.1:${addr.port}`;
+
+    const statusRes = await fetch(`${base}/api/auth/mail-status`);
+    assert.equal(statusRes.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(statusRes.headers.get('cross-origin-resource-policy'), 'same-origin');
+    assert.ok(statusRes.headers.get('permissions-policy')?.includes('camera=()'));
+    assert.ok(statusRes.headers.get('cache-control')?.includes('no-store'));
+    const csp = statusRes.headers.get('content-security-policy') || '';
+    assert.ok(csp.includes("object-src 'none'"));
+    assert.ok(csp.includes("base-uri 'self'"));
+    assert.ok(csp.includes('https://script.google.com'));
+    assert.equal(csp.includes('frame-ancestors'), false, 'Must keep preview iframe embedding working');
+    assert.equal(statusRes.headers.get('x-frame-options'), null, 'Must keep preview iframe embedding working');
+
+    // 5 invalid OTP attempts from the same IP should trigger 429 lockout
+    for (let i = 0; i < 4; i++) {
+      const r = await fetch(`${base}/api/auth/otp/verify`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role: 'c1', rsec: 'fin', rfl: 4, otp: '000000', newPin: '4321' }),
+      });
+      assert.equal(r.status, 401);
+    }
+    const fifth = await fetch(`${base}/api/auth/otp/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ role: 'c1', rsec: 'fin', rfl: 4, otp: '000000', newPin: '4321' }),
+    });
+    assert.equal(fifth.status, 401);
+    const locked = await fetch(`${base}/api/auth/otp/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ role: 'c1', rsec: 'fin', rfl: 4, otp: '000000', newPin: '4321' }),
+    });
+    assert.equal(locked.status, 429);
+    assert.ok(locked.headers.get('retry-after'));
+  } finally {
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+  }
+});
+
+test('Android manifest, extraction rules, and MainActivity enforce backup lockdown and safe WebView bridge', () => {
+  const manifest = fs.readFileSync(path.resolve(process.cwd(), 'android/app/src/main/AndroidManifest.xml'), 'utf8');
+  assert.ok(manifest.includes('android:allowBackup="false"'));
+  assert.ok(manifest.includes('android:fullBackupContent="false"'));
+  assert.ok(manifest.includes('android:dataExtractionRules="@xml/data_extraction_rules"'));
+
+  const rules = fs.readFileSync(
+    path.resolve(process.cwd(), 'android/app/src/main/res/xml/data_extraction_rules.xml'),
+    'utf8',
+  );
+  assert.ok(rules.includes('<cloud-backup>'));
+  assert.ok(rules.includes('<device-transfer>'));
+  assert.ok(rules.includes('domain="sharedpref"'));
+  assert.ok(rules.includes('domain="database"'));
+
+  const mainActivity = fs.readFileSync(
+    path.resolve(process.cwd(), 'android/app/src/main/java/com/standardstitches/qualityhub/MainActivity.java'),
+    'utf8',
+  );
+  assert.ok(mainActivity.includes('WebView.setWebContentsDebuggingEnabled(false)'));
+  assert.ok(mainActivity.includes('currentPageTrusted'));
+  assert.ok(mainActivity.includes('sanitizeAllowedMime'));
+});
+

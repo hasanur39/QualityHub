@@ -131,6 +131,7 @@ public class MainActivity extends Activity {
     private long lastUpdateCheckMs = 0L;
     private long lastBackPressMs = 0L;
     private volatile boolean updateReadyPendingReload = false;
+    private volatile boolean currentPageTrusted = false;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -232,6 +233,9 @@ public class MainActivity extends Activity {
         s.setJavaScriptCanOpenWindowsAutomatically(false);
         s.setTextZoom(100);
 
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+            WebView.setWebContentsDebuggingEnabled(false);
+        }
         CookieManager.getInstance().setAcceptCookie(true);
         CookieManager.getInstance().setAcceptThirdPartyCookies(wv, false);
 
@@ -400,6 +404,16 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
+                try {
+                    Uri u = url == null ? null : Uri.parse(url);
+                    currentPageTrusted = u != null
+                            && "https".equalsIgnoreCase(u.getScheme())
+                            && SITE_HOST.equalsIgnoreCase(u.getHost())
+                            && u.getPath() != null
+                            && (u.getPath().equals("/QualityHub") || u.getPath().startsWith(BASE_PATH));
+                } catch (Exception e) {
+                    currentPageTrusted = false;
+                }
                 if (updateReadyPendingReload && updateBanner != null) {
                     updateBanner.setVisibility(View.VISIBLE);
                 }
@@ -820,6 +834,19 @@ public class MainActivity extends Activity {
         return cleaned.length() > 100 ? cleaned.substring(0, 100) : cleaned;
     }
 
+    private static String sanitizeAllowedMime(String raw) {
+        if (raw == null) return "application/octet-stream";
+        String clean = raw.toLowerCase(Locale.US).split(";")[0].trim();
+        if ("application/json".equals(clean)
+                || "text/plain".equals(clean)
+                || "text/html".equals(clean)
+                || "image/png".equals(clean)
+                || "application/octet-stream".equals(clean)) {
+            return clean;
+        }
+        return "application/octet-stream";
+    }
+
     private static Map<String, String> noCacheHeaders() {
         Map<String, String> headers = new HashMap<>();
         headers.put("Cache-Control", "no-store, no-cache, must-revalidate");
@@ -884,6 +911,9 @@ public class MainActivity extends Activity {
     private class DownloadBridge {
         @JavascriptInterface
         public void saveDataUrl(String dataUrl, String rawFileName, String mimeType) {
+            if (!currentPageTrusted) {
+                return;
+            }
             if (dataUrl == null || !dataUrl.startsWith("data:") || dataUrl.length() > MAX_DOWNLOAD_BYTES * 2) {
                 return;
             }
@@ -905,7 +935,7 @@ public class MainActivity extends Activity {
                 return;
             }
             String fileName = sanitizeFileName(rawFileName);
-            String safeMime = (mimeType == null || mimeType.isEmpty()) ? "application/octet-stream" : mimeType;
+            String safeMime = sanitizeAllowedMime(mimeType);
 
             boolean saved = false;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {

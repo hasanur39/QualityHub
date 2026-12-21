@@ -40,7 +40,15 @@ import {
   FINISHING_ROSTER_SYNC_KEY,
   upsertStaffRoster,
 } from './utils/rosterImport';
-import { loadStoredData, lsGet, lsSet, saveStoredData, ssGet, ssSet } from './utils/storage';
+import {
+  hydrateEncryptedStorage,
+  loadStoredData,
+  lsGet,
+  lsSet,
+  saveStoredData,
+  ssGet,
+  ssSet,
+} from './utils/storage';
 import {
   buildSignedSession,
   loadRawSignedSession,
@@ -161,6 +169,33 @@ export default function App() {
     Boolean(lsGet(CLOUD_PENDING_KEY)),
   );
   const lastUnlockedKeyRef = useRef<string>(gateGrant ? gateUserKey(gateGrant) : '');
+  const [vaultHydrated, setVaultHydrated] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    void hydrateEncryptedStorage()
+      .then((decrypted) => {
+        if (!active) return;
+        if (decrypted) {
+          const synced = syncFinishingRosterOnce(decrypted, FINISHING_ROSTER_SYNC_KEY, true);
+          dataRef.current = synced;
+          setData(synced);
+          const revalidated = revalidateGateSession(loadRawGateSession(), synced);
+          if (revalidated) {
+            setGateGrant(revalidated);
+            setHasUnlockedOnce(true);
+            lastUnlockedKeyRef.current = gateUserKey(revalidated);
+          }
+        }
+      })
+      .finally(() => {
+        if (active) setVaultHydrated(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+  void vaultHydrated;
   const [tab, setTab] = useState<TabId>('dash');
   const [tf, setTf] = useState<'all' | TeamKey>(() => {
     const v = lsGet('qlt-tf');

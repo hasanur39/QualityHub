@@ -20,6 +20,11 @@ import { fmtNum, tr } from '../../i18n/translations';
 import { QualitySelect } from '../QualitySelect';
 import { hashPinSecure, needsHashUpgrade, verifyPin } from '../../utils/crypto';
 import {
+  decryptBackupPayload,
+  encryptBackupPayload,
+  isEncryptedBackupEnvelope,
+} from '../../utils/dataVault';
+import {
   authScopeKey,
   canEditTeamData,
   canManageAccountTarget,
@@ -215,6 +220,9 @@ export function ControlTab({
 
   // Master-only Backup state
   const [backupTextOpen, setBackupTextOpen] = useState(false);
+  const [backupEncryptPass, setBackupEncryptPass] = useState('');
+  const [importDecryptPass, setImportDecryptPass] = useState('');
+  const [importBusy, setImportBusy] = useState(false);
   const [importPasteText, setImportPasteText] = useState('');
   const [importFileText, setImportFileText] = useState('');
   const [importArmed, setImportArmed] = useState(false);
@@ -795,10 +803,37 @@ export function ControlTab({
     }
   };
 
-  const handleExportBackup = () => {
+  const handleExportBackup = async () => {
     if (!isMaster) return;
-    const txt = serializeData(data);
-    const name = `QualityHub-backup-${todayStr()}.json`;
+    const plainJson = serializeData(data);
+    const pass = backupEncryptPass.trim();
+    if (pass && pass.length < 6) {
+      setImportMsg(
+        lang === 'bn'
+          ? 'এনক্রিপশন পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।'
+          : 'Backup password must be at least 6 characters.',
+      );
+      return;
+    }
+
+    let txt = plainJson;
+    let name = `QualityHub-backup-${todayStr()}.json`;
+    if (pass) {
+      try {
+        txt = await encryptBackupPayload(plainJson, pass);
+        name = `QualityHub-backup-${todayStr()}.encrypted.json`;
+        setBackupEncryptPass('');
+        setImportMsg(
+          lang === 'bn'
+            ? '✔ এনক্রিপ্টেড ব্যাকআপ তৈরি হয়েছে (AES-256-GCM)।'
+            : '✔ Encrypted backup created (AES-256-GCM).',
+        );
+      } catch (err) {
+        setImportMsg(err instanceof Error ? err.message : tr(lang, 'impBad'));
+        return;
+      }
+    }
+
     try {
       const file = new File([txt], name, { type: 'application/json' });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -822,15 +857,21 @@ export function ControlTab({
     if (!f) return;
     const reader = new FileReader();
     reader.onload = () => {
-      setImportFileText(String(reader.result || ''));
-      setImportMsg(`${f.name} ✔`);
+      const text = String(reader.result || '');
+      setImportFileText(text);
+      const isEnc = isEncryptedBackupEnvelope(text);
+      setImportMsg(
+        isEnc
+          ? `${f.name} · ${lang === 'bn' ? 'এনক্রিপ্টেড — পাসওয়ার্ড দিন' : 'Encrypted — enter password below'}`
+          : `${f.name} ✔`,
+      );
       setImportArmed(false);
     };
     reader.readAsText(f);
   };
 
-  const handleImportBackup = () => {
-    if (!isMaster) return;
+  const handleImportBackup = async () => {
+    if (!isMaster || importBusy) return;
     const raw = importPasteText.trim() || importFileText.trim();
     if (!raw) {
       setImportMsg(tr(lang, 'impBad'));
@@ -842,14 +883,25 @@ export function ControlTab({
       return;
     }
     setImportArmed(false);
+    setImportBusy(true);
     try {
-      const parsed = parseAndValidateBackup(raw);
+      let jsonText = raw;
+      if (isEncryptedBackupEnvelope(raw)) {
+        jsonText = await decryptBackupPayload(raw, importDecryptPass);
+      }
+      const parsed = parseAndValidateBackup(jsonText);
       onImportFullData(parsed);
       setImportFileText('');
       setImportPasteText('');
+      setImportDecryptPass('');
       setImportMsg('✔ ' + tr(lang, 'impOk'));
-    } catch {
-      setImportMsg(tr(lang, 'impBad'));
+    } catch (err) {
+      const msg = err instanceof Error && isEncryptedBackupEnvelope(raw)
+        ? err.message
+        : tr(lang, 'impBad');
+      setImportMsg(msg);
+    } finally {
+      setImportBusy(false);
     }
   };
 
@@ -3586,8 +3638,32 @@ export function ControlTab({
             {tr(lang, 'backupH')}
           </div>
           <div className="f">
-            <button type="button" className="p" onClick={handleExportBackup}>
-              {tr(lang, 'expFile')}
+            <label className="m" htmlFor="bkEncPass">
+              {lang === 'bn'
+                ? 'ব্যাকআপ এনক্রিপশন পাসওয়ার্ড (AES-256-GCM, প্রস্তাবিত)'
+                : 'Encrypt backup with password (AES-256-GCM, recommended)'}
+            </label>
+            <input
+              id="bkEncPass"
+              type="password"
+              autoComplete="new-password"
+              placeholder={
+                lang === 'bn'
+                  ? 'কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন'
+                  : 'Password (min 6 chars) to lock backup file'
+              }
+              value={backupEncryptPass}
+              onChange={(e) => {
+                setBackupEncryptPass(e.target.value);
+                if (importMsg) setImportMsg('');
+              }}
+            />
+            <button type="button" className="p" onClick={() => void handleExportBackup()}>
+              {backupEncryptPass.trim()
+                ? lang === 'bn'
+                  ? 'এনক্রিপ্টেড ব্যাকআপ ডাউনলোড'
+                  : 'Export encrypted backup'
+                : tr(lang, 'expFile')}
             </button>
             {isStandaloneRuntimeEnvironment() || (serverToken && !serverToken.startsWith('gas:')) ? (
               <button
@@ -3727,8 +3803,31 @@ export function ControlTab({
                 if (importMsg) setImportMsg('');
               }}
             />
-            <button type="button" className="d" onClick={handleImportBackup}>
-              {importArmed ? tr(lang, 'delA') : tr(lang, 'impBtn')}
+            {isEncryptedBackupEnvelope(importPasteText.trim() || importFileText.trim()) ? (
+              <input
+                id="impDecPass"
+                type="password"
+                autoComplete="off"
+                placeholder={
+                  lang === 'bn'
+                    ? 'এনক্রিপ্টেড ব্যাকআপ খোলার পাসওয়ার্ড দিন'
+                    : 'Enter password to decrypt backup'
+                }
+                value={importDecryptPass}
+                onChange={(e) => {
+                  setImportDecryptPass(e.target.value);
+                  if (importMsg) setImportMsg('');
+                }}
+              />
+            ) : null}
+            <button type="button" className="d" disabled={importBusy} onClick={() => void handleImportBackup()}>
+              {importBusy
+                ? lang === 'bn'
+                  ? 'ডিক্রিপ্ট হচ্ছে…'
+                  : 'Decrypting…'
+                : importArmed
+                  ? tr(lang, 'delA')
+                  : tr(lang, 'impBtn')}
             </button>
             {importMsg ? (
               <div className={importMsg.startsWith('✔') ? '' : 'bad'} style={{ color: importMsg.startsWith('✔') ? 'var(--ok)' : undefined }}>

@@ -3,7 +3,6 @@ import { execFile } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
-import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
@@ -83,49 +82,14 @@ interface RuntimeKeyStore {
 let cachedRuntimeKeys: RuntimeKeyStore | null = null;
 
 function getRuntimeFallbackKeys(): RuntimeKeyStore {
-  if (cachedRuntimeKeys) return cachedRuntimeKeys;
-  try {
-    const scopeHash = crypto.createHash('sha256').update(__dirname, 'utf8').digest('hex').slice(0, 12);
-    const keyFile = path.join(os.tmpdir(), `qualityhub-runtime-${scopeHash}.json`);
-    if (fs.existsSync(keyFile)) {
-      const parsed = JSON.parse(fs.readFileSync(keyFile, 'utf8')) as {
-        encHex?: string;
-        authHex?: string;
-      };
-      if (
-        typeof parsed.encHex === 'string' &&
-        /^[0-9a-f]{64}$/i.test(parsed.encHex) &&
-        typeof parsed.authHex === 'string' &&
-        /^[0-9a-f]{64}$/i.test(parsed.authHex)
-      ) {
-        cachedRuntimeKeys = {
-          encKey: Buffer.from(parsed.encHex, 'hex'),
-          authKey: Buffer.from(parsed.authHex, 'hex'),
-        };
-        return cachedRuntimeKeys;
-      }
-    }
-    const fresh: RuntimeKeyStore = {
-      encKey: crypto.randomBytes(32),
-      authKey: crypto.randomBytes(32),
-    };
-    fs.writeFileSync(
-      keyFile,
-      JSON.stringify({
-        encHex: fresh.encKey.toString('hex'),
-        authHex: fresh.authKey.toString('hex'),
-      }),
-      { encoding: 'utf8', mode: 0o600 },
-    );
-    cachedRuntimeKeys = fresh;
-    return cachedRuntimeKeys;
-  } catch {
+  if (!cachedRuntimeKeys) {
+    // Strictly in-memory fallback keys — never write secret key material to /tmp or disk
     cachedRuntimeKeys = {
       encKey: EPHEMERAL_ENC_FALLBACK,
       authKey: EPHEMERAL_AUTH_FALLBACK,
     };
-    return cachedRuntimeKeys;
   }
+  return cachedRuntimeKeys;
 }
 
 function getEmailEncKey(): Buffer {
@@ -152,6 +116,7 @@ export function getAuthSigningKey(): Buffer {
 
 const otpStore = new OtpStore(crypto.createHmac('sha256', getAuthSigningKey()).update('otp-store').digest());
 const sessionRateLimiter = new SessionRateLimiter();
+const otpIpRateLimiter = new SessionRateLimiter();
 let cachedCloudData: QualityHubData | null = null;
 
 function isValidRole(r: unknown): r is Exclude<Role, ''> {
@@ -378,9 +343,35 @@ export function createApp() {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '512kb' }));
-  app.use((_req, res, next) => {
+  app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Cross-Origin-Resource-Policy', 'same-origin');
+    res.setHeader(
+      'Permissions-Policy',
+      'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+    );
+    res.setHeader(
+      'Content-Security-Policy',
+      [
+        "default-src 'self' data: blob:",
+        "script-src 'self' 'unsafe-inline'",
+        "style-src 'self' 'unsafe-inline'",
+        "img-src 'self' data: blob: https:",
+        "font-src 'self' data:",
+        "connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://hasanur39.github.io",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ].join('; '),
+    );
+    if (req.secure || req.headers['x-forwarded-proto'] === 'https') {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+    if (req.path.startsWith('/api/')) {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+    }
     next();
   });
 
@@ -554,9 +545,21 @@ export function createApp() {
       return;
     }
 
+    const clientIp = (req.ip || req.socket?.remoteAddress || 'unknown').trim();
+    const ipWaitSec = otpIpRateLimiter.checkLockout(`otp-req:${clientIp}`);
+    if (ipWaitSec > 0) {
+      res.setHeader('Retry-After', String(ipWaitSec));
+      res.status(429).json({
+        error: `Too many OTP requests. Please wait ${ipWaitSec}s.`,
+        waitSec: ipWaitSec,
+      });
+      return;
+    }
+
     const scopeKey = scopeKeyForRole(role, rsec, rfl);
     const quota = otpStore.checkSendQuota(scopeKey);
     if (!quota.ok) {
+      otpIpRateLimiter.recordFailure(`otp-req:${clientIp}`);
       res.status(429).json({
         error: `Please wait ${quota.waitSec}s before requesting another OTP.`,
         waitSec: quota.waitSec,
@@ -636,9 +639,21 @@ export function createApp() {
       return;
     }
 
+    const clientIp = (req.ip || req.socket?.remoteAddress || 'unknown').trim();
+    const ipVerifyWait = otpIpRateLimiter.checkLockout(`otp-ver:${clientIp}`);
+    if (ipVerifyWait > 0) {
+      res.setHeader('Retry-After', String(ipVerifyWait));
+      res.status(429).json({
+        error: `Too many invalid OTP attempts. Wait ${ipVerifyWait}s.`,
+        waitSec: ipVerifyWait,
+      });
+      return;
+    }
+
     const scopeKey = scopeKeyForRole(role, rsec, rfl);
     const check = otpStore.verifyChallenge(scopeKey, otp);
     if (!check.ok) {
+      otpIpRateLimiter.recordFailure(`otp-ver:${clientIp}`);
       const msg =
         check.reason === 'expired'
           ? 'OTP expired. Request a new code.'
@@ -648,6 +663,7 @@ export function createApp() {
       res.status(401).json({ error: msg, reason: check.reason });
       return;
     }
+    otpIpRateLimiter.clear(`otp-ver:${clientIp}`);
 
     const newPinHash = await hashPinNode(cleanPin);
 
