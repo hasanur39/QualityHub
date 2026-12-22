@@ -394,6 +394,13 @@ export function lineQueue(team: Team, lineNo: number): string[] {
   return team.nd.order.filter((i) => ids.has(i));
 }
 
+export function teamNightQueue(team: Team): string[] {
+  const eligibleIds = new Set(
+    team.people.filter((p) => isNightEligiblePerson(p)).map((p) => p.id),
+  );
+  return team.nd.order.filter((id) => eligibleIds.has(id));
+}
+
 export function isOnLeave(team: Team, pid: string, dateStr: string): boolean {
   return team.log.some((r) => r.pid === pid && r.f <= dateStr && dateStr <= r.to);
 }
@@ -443,10 +450,10 @@ export function effectiveLastTurn(
   return max;
 }
 
-export function pickNextNightPerson(
+function pickBestFromQueue(
+  queue: string[],
   team: Team,
   records: NightLogRecord[],
-  lineNo: number,
   dateStr: string,
   taken: Set<string>,
   skipLeave: boolean,
@@ -455,7 +462,7 @@ export function pickNextNightPerson(
   const prevDay = addDays(dateStr, -1);
   const nextDay = addDays(dateStr, 1);
 
-  lineQueue(team, lineNo).forEach((pid, i) => {
+  queue.forEach((pid, i) => {
     if (
       taken.has(pid) ||
       workedNightOn(records, pid, prevDay) ||
@@ -482,6 +489,27 @@ export function pickNextNightPerson(
   return best ? (best as { pid: string }).pid : '';
 }
 
+export function pickNextNightPerson(
+  team: Team,
+  records: NightLogRecord[],
+  lineNo: number,
+  dateStr: string,
+  taken: Set<string>,
+  skipLeave: boolean,
+): string {
+  return pickBestFromQueue(lineQueue(team, lineNo), team, records, dateStr, taken, skipLeave);
+}
+
+export function pickNextNightPersonFromTeam(
+  team: Team,
+  records: NightLogRecord[],
+  dateStr: string,
+  taken: Set<string>,
+  skipLeave: boolean,
+): string {
+  return pickBestFromQueue(teamNightQueue(team), team, records, dateStr, taken, skipLeave);
+}
+
 export interface PlannedLineSlot {
   rec: string;
   p: string;
@@ -490,6 +518,13 @@ export interface PlannedLineSlot {
   n: string;
   nom?: string;
 }
+
+export interface CombinedNightSlot extends PlannedLineSlot {
+  teamKey: TeamKey;
+  ln: number;
+}
+
+export type CombinedNightPlan = Record<TeamKey, CombinedNightSlot>;
 
 export function planNightDuty(
   team: Team,
@@ -519,6 +554,80 @@ export function planNightDuty(
     if (act) taken.add(act);
   });
   return out;
+}
+
+/**
+ * Plans one combined night duty slot for a single controller team (e.g. 401/402 combined pool).
+ */
+export function planNightTeamSlot(
+  team: Team,
+  teamKey: TeamKey,
+  records: NightLogRecord[],
+  dateStr: string,
+  taken: Set<string> = new Set<string>(),
+): CombinedNightSlot {
+  const matching = records.filter((r) => r.d === dateStr);
+  const rc = matching.find((r) => Boolean(r.p)) || matching[0];
+  if (rc) {
+    const person = rc.p ? team.people.find((q) => q.id === rc.p) : undefined;
+    const ln = rc.ln > 0 ? rc.ln : person && person.line > 0 ? person.line : 0;
+    if (rc.p) taken.add(rc.p);
+    return {
+      teamKey,
+      ln,
+      rec: rc.id,
+      p: rc.p,
+      o: rc.o,
+      w: rc.w,
+      n: rc.n,
+    };
+  }
+  const nom = pickNextNightPersonFromTeam(team, records, dateStr, taken, false);
+  const act = pickNextNightPersonFromTeam(team, records, dateStr, taken, true);
+  const nomOnLeave = Boolean(nom && nom !== act && isOnLeave(team, nom, dateStr));
+  const actPerson = act ? team.people.find((q) => q.id === act) : undefined;
+  if (act) taken.add(act);
+  return {
+    teamKey,
+    ln: actPerson && actPerson.line > 0 ? actPerson.line : 0,
+    rec: '',
+    p: act,
+    o: nomOnLeave ? nom : '',
+    w: nomOnLeave ? 'leave' : '',
+    n: '',
+    nom,
+  };
+}
+
+/**
+ * Detects historical records created under the old single-team rule (2 distinct lines
+ * logged on one controller team with 0 records on the other controller team).
+ */
+export function detectLegacySingleTeamNight(
+  recordsByTeam: Record<TeamKey, NightLogRecord[]>,
+  dateStr: string,
+): TeamKey | null {
+  const c1Recs = recordsByTeam.c1.filter((r) => r.d === dateStr);
+  const c2Recs = recordsByTeam.c2.filter((r) => r.d === dateStr);
+  if (c1Recs.length > 1 && c2Recs.length === 0) return 'c1';
+  if (c2Recs.length > 1 && c1Recs.length === 0) return 'c2';
+  return null;
+}
+
+/**
+ * Current Night Duty rule: selects 2 people per night —
+ * 1 from controller 1's lines (e.g. 401/402) and 1 from controller 2's lines (e.g. 403/404).
+ */
+export function planCombinedNightDuty(
+  sc: Section,
+  recordsByTeam: Record<TeamKey, NightLogRecord[]>,
+  dateStr: string,
+): CombinedNightPlan {
+  const taken = new Set<string>();
+  return {
+    c1: planNightTeamSlot(sc.teams.c1, 'c1', recordsByTeam.c1, dateStr, taken),
+    c2: planNightTeamSlot(sc.teams.c2, 'c2', recordsByTeam.c2, dateStr, taken),
+  };
 }
 
 export interface NightSeqEntry {
@@ -564,6 +673,75 @@ export function generateNightSequence(
   return out;
 }
 
+export interface CombinedNightSeqEntry {
+  d: string;
+  slots: CombinedNightPlan;
+  status: 'off' | 'recorded' | 'planned';
+  legacyTeam?: TeamKey;
+  pl?: Record<number, PlannedLineSlot>;
+}
+
+export function generateCombinedNightSequence(
+  sc: Section,
+  fromDate: string,
+  count: number,
+): CombinedNightSeqEntry[] {
+  const out: CombinedNightSeqEntry[] = [];
+  const R: Record<TeamKey, NightLogRecord[]> = {
+    c1: sc.teams.c1.nd.log.slice(),
+    c2: sc.teams.c2.nd.log.slice(),
+  };
+  let d = fromDate;
+  let guard = 0;
+  while (out.length < count && guard++ < 150) {
+    const hasRec = TEAM_KEYS.some((k) => R[k].some((r) => r.d === d));
+    if (hasRec || isNightDay(sc, d)) {
+      const legacyTeam = detectLegacySingleTeamNight(R, d);
+      const slots = planCombinedNightDuty(sc, R, d);
+      if (legacyTeam) {
+        const T = sc.teams[legacyTeam];
+        const pl = planNightDuty(T, R[legacyTeam], d);
+        const allCancelled =
+          T.lines.length > 0 && T.lines.every((L) => Boolean(pl[L]?.rec) && (!pl[L]?.p || pl[L]?.w === 'off'));
+        out.push({
+          d,
+          slots,
+          status: allCancelled ? 'off' : 'recorded',
+          legacyTeam,
+          pl,
+        });
+      } else {
+        const allCancelled = TEAM_KEYS.every(
+          (k) => Boolean(slots[k].rec) && (!slots[k].p || slots[k].w === 'off'),
+        );
+        const allRecorded = TEAM_KEYS.every((k) => Boolean(slots[k].rec));
+        out.push({
+          d,
+          slots,
+          status: allCancelled ? 'off' : allRecorded ? 'recorded' : 'planned',
+        });
+        if (!allCancelled) {
+          TEAM_KEYS.forEach((k) => {
+            if (!slots[k].rec && slots[k].p) {
+              R[k].push({
+                id: 'v',
+                d,
+                ln: slots[k].ln,
+                p: slots[k].p,
+                o: slots[k].o,
+                w: slots[k].w,
+                n: '',
+              });
+            }
+          });
+        }
+      }
+    }
+    d = addDays(d, 1);
+  }
+  return out;
+}
+
 export function findPreviousNight(sc: Section, beforeDate: string): NightSeqEntry | null {
   let best: { d: string; k: TeamKey } | null = null;
   TEAM_KEYS.forEach((k) => {
@@ -587,11 +765,14 @@ export interface NightDayStatus {
   status: 'off' | 'recorded' | 'planned';
   k?: TeamKey;
   pl?: Record<number, PlannedLineSlot>;
+  combined?: CombinedNightPlan;
+  legacyTeam?: TeamKey;
 }
 
 /**
  * Computes Night Duty status strictly for Yesterday, Today, and Tomorrow
- * while simulating unrecorded planned nights forward so rest-gap rotation stays accurate.
+ * using the combined rule (1 from each controller's lines), while keeping
+ * historical legacy single-team recorded dates intact and simulating forward.
  */
 export function getThreeDayNightStatuses(
   sc: Section,
@@ -604,33 +785,47 @@ export function getThreeDayNightStatuses(
   };
 
   const results = dates.map((d): NightDayStatus => {
-    const recTeam = TEAM_KEYS.find((k) => R[k].some((r) => r.d === d));
+    const anyRec = TEAM_KEYS.some((k) => R[k].some((r) => r.d === d));
     const scheduled = isNightDay(sc, d);
-    if (!recTeam && !scheduled) {
+    if (!anyRec && !scheduled) {
       return { d, status: 'off' };
     }
-    const k = recTeam || teamForDate(sc, d);
-    const T = sc.teams[k];
-    const pl = planNightDuty(T, R[k], d);
-    const allCancelled = T.lines.length > 0 && T.lines.every((L) => Boolean(pl[L]?.rec) && !pl[L]?.p);
-    if (allCancelled) {
-      return { d, status: 'off', k, pl };
+
+    const legacyTeam = detectLegacySingleTeamNight(R, d);
+    if (legacyTeam) {
+      const T = sc.teams[legacyTeam];
+      const pl = planNightDuty(T, R[legacyTeam], d);
+      const allCancelled =
+        T.lines.length > 0 && T.lines.every((L) => Boolean(pl[L]?.rec) && (!pl[L]?.p || pl[L]?.w === 'off'));
+      if (allCancelled) {
+        return { d, status: 'off', k: legacyTeam, pl, legacyTeam };
+      }
+      const allRecorded = T.lines.length > 0 && T.lines.every((L) => Boolean(pl[L]?.rec));
+      return { d, status: allRecorded ? 'recorded' : 'planned', k: legacyTeam, pl, legacyTeam };
     }
-    const allRecorded = T.lines.length > 0 && T.lines.every((L) => Boolean(pl[L]?.rec));
-    T.lines.forEach((L) => {
-      if (!pl[L]?.rec && pl[L]?.p) {
+
+    const combined = planCombinedNightDuty(sc, R, d);
+    const allCancelled = TEAM_KEYS.every(
+      (k) => Boolean(combined[k].rec) && (!combined[k].p || combined[k].w === 'off'),
+    );
+    if (allCancelled) {
+      return { d, status: 'off', combined };
+    }
+    const allRecorded = TEAM_KEYS.every((k) => Boolean(combined[k].rec));
+    TEAM_KEYS.forEach((k) => {
+      if (!combined[k].rec && combined[k].p) {
         R[k].push({
           id: 'v',
           d,
-          ln: L,
-          p: pl[L].p,
-          o: pl[L].o,
-          w: pl[L].w,
+          ln: combined[k].ln,
+          p: combined[k].p,
+          o: combined[k].o,
+          w: combined[k].w,
           n: '',
         });
       }
     });
-    return { d, status: allRecorded ? 'recorded' : 'planned', k, pl };
+    return { d, status: allRecorded ? 'recorded' : 'planned', combined };
   });
 
   return [results[0], results[1], results[2]];

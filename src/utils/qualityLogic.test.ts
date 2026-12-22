@@ -17,6 +17,8 @@ import {
   CONTROLLER_POST,
   expandDesignation,
   formatPersonAssignment,
+  detectLegacySingleTeamNight,
+  generateCombinedNightSequence,
   generateNightSequence,
   getOwedMakeupList,
   getThreeDayNightStatuses,
@@ -26,9 +28,11 @@ import {
   lineQueue,
   normalizeData,
   parseAndValidateBackup,
+  planCombinedNightDuty,
   planNightDuty,
   removeLeaveEntry,
   teamForDate,
+  teamNightQueue,
   updateLeaveEntry,
 } from './qualityLogic';
 import { dateToStr } from './date';
@@ -835,7 +839,90 @@ test('getThreeDayNightStatuses returns exact Yesterday, Today, Tomorrow night st
   assert.equal(today.status, 'off');
   assert.equal(tomorrow.d, '2026-12-02');
   assert.equal(tomorrow.status, 'planned');
-  assert.ok(tomorrow.pl?.[401]?.p);
+  assert.ok(tomorrow.combined?.c1.p);
+});
+
+test('combined night duty selects 1 from controller 1 (401/402) and 1 from controller 2 (403/404) with fair rotation and rest gaps', () => {
+  const sc = structuredClone(normalizeData(INITIAL_DATA).sections[0]);
+  const c1 = sc.teams.c1;
+  const c2 = sc.teams.c2;
+
+  // Put people from BOTH lines of c1 (401 + 402) into c1 serial, plus exclude Lot/Controller
+  const p401a = c1.people.find((p) => p.line === 401 && isNightEligiblePerson(p))!;
+  const p402a = c1.people.find((p) => p.line === 402 && isNightEligiblePerson(p))!;
+  const p401b = c1.people.find((p) => p.line === 401 && isNightEligiblePerson(p) && p.id !== p401a.id)!;
+  const lotP = c1.people.find((p) => p.post === 'lot')!;
+  const ctrlP = c1.people.find((p) => isControllerPerson(p))!;
+  c1.nd.order = [p401a.id, p402a.id, p401b.id, lotP.id, ctrlP.id];
+  c1.nd.log = [];
+  c1.log = [];
+
+  // Put people from BOTH lines of c2 (403 + 404) into c2 serial
+  const p403a = c2.people.find((p) => p.line === 403 && isNightEligiblePerson(p))!;
+  const p404a = c2.people.find((p) => p.line === 404 && isNightEligiblePerson(p))!;
+  const p403b = c2.people.find((p) => p.line === 403 && isNightEligiblePerson(p) && p.id !== p403a.id)!;
+  c2.nd.order = [p403a.id, p404a.id, p403b.id];
+  c2.nd.log = [];
+  c2.log = [];
+
+  // teamNightQueue combines both lines of each controller and excludes Lot/Controller
+  assert.deepEqual(teamNightQueue(c1), [p401a.id, p402a.id, p401b.id]);
+  assert.deepEqual(teamNightQueue(c2), [p403a.id, p404a.id, p403b.id]);
+
+  // Sequence of 3 consecutive nights picks 1 from c1 (401/402) + 1 from c2 (403/404) every night
+  const seq = generateCombinedNightSequence(sc, '2026-12-10', 3);
+  assert.equal(seq.length, 3);
+  assert.equal(seq[0].slots.c1.p, p401a.id);
+  assert.equal(seq[0].slots.c1.ln, 401);
+  assert.equal(seq[0].slots.c2.p, p403a.id);
+  assert.equal(seq[0].slots.c2.ln, 403);
+
+  assert.equal(seq[1].slots.c1.p, p402a.id);
+  assert.equal(seq[1].slots.c1.ln, 402);
+  assert.equal(seq[1].slots.c2.p, p404a.id);
+  assert.equal(seq[1].slots.c2.ln, 404);
+
+  assert.equal(seq[2].slots.c1.p, p401b.id);
+  assert.equal(seq[2].slots.c2.p, p403b.id);
+
+  // Leave on p401a skips him and records owed make-up nominee
+  c1.log.push({ id: 'lv1', pid: p401a.id, t: 'cl', f: '2026-12-10', to: '2026-12-10', d: 1 });
+  const withLeave = planCombinedNightDuty(sc, { c1: c1.nd.log, c2: c2.nd.log }, '2026-12-10');
+  assert.equal(withLeave.c1.p, p402a.id);
+  assert.equal(withLeave.c1.o, p401a.id);
+  assert.equal(withLeave.c1.w, 'leave');
+  assert.equal(withLeave.c2.p, p403a.id);
+
+  // Recording only c1 keeps day status as 'planned'; recording both marks 'recorded'
+  c1.nd.log.push({ id: 'r1', d: '2026-12-10', ln: 402, p: p402a.id, o: '', w: '', n: '' });
+  assert.equal(getThreeDayNightStatuses(sc, '2026-12-10')[1].status, 'planned');
+  c2.nd.log.push({ id: 'r2', d: '2026-12-10', ln: 403, p: p403a.id, o: '', w: '', n: '' });
+  assert.equal(getThreeDayNightStatuses(sc, '2026-12-10')[1].status, 'recorded');
+  assert.equal(detectLegacySingleTeamNight({ c1: c1.nd.log, c2: c2.nd.log }, '2026-12-10'), null);
+
+  // Legacy single-team date (2 records on c1, 0 on c2) is still detected cleanly
+  c1.nd.log.push(
+    { id: 'leg1', d: '2026-12-09', ln: 401, p: p401a.id, o: '', w: '', n: '' },
+    { id: 'leg2', d: '2026-12-09', ln: 402, p: p402a.id, o: '', w: '', n: '' },
+  );
+  assert.equal(detectLegacySingleTeamNight({ c1: c1.nd.log, c2: c2.nd.log }, '2026-12-09'), 'c1');
+  const legacyCheck = getThreeDayNightStatuses(sc, '2026-12-10')[0];
+  assert.equal(legacyCheck.legacyTeam, 'c1');
+  assert.equal(legacyCheck.status, 'recorded');
+
+  // Both-cancelled night marks 'off'
+  c1.nd.log.push({ id: 'off1', d: '2026-12-11', ln: 0, p: '', o: '', w: 'off', n: '' });
+  c2.nd.log.push({ id: 'off2', d: '2026-12-11', ln: 0, p: '', o: '', w: 'off', n: '' });
+  assert.equal(getThreeDayNightStatuses(sc, '2026-12-10')[2].status, 'off');
+
+  // EN/BN purity check on new night rule translation keys
+  const bnRegex = /[\u0980-\u09FF]/;
+  const latinRegex = /[A-Za-z]/;
+  for (const k of ['nightHint', 'sameBoth', 'nightRuleSummary', 'bothControllers', 'partnerSlotNote', 'noSerialYet', 'linesPoolLabel'] as const) {
+    assert.equal(bnRegex.test(T.en[k]), false, `Bengali leaked into T.en.${k}`);
+    assert.equal(bnRegex.test(T.bn[k]), true, `T.bn.${k} missing Bangla`);
+    assert.equal(latinRegex.test(T.bn[k]), false, `Latin leaked into T.bn.${k}`);
+  }
 });
 
 test('jsPbkdf2Sha256Hex used inside Code.gs matches Node crypto.pbkdf2Sync bit-for-bit', () => {

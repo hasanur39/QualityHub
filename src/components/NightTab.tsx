@@ -1,15 +1,19 @@
 import type { Lang, Section, TeamKey } from '../types';
-import { fmtNum, tr } from '../i18n/translations';
-import { addDays, formatFullDate, formatShortDate, todayStr, weekStart } from '../utils/date';
+import { TEAM_KEYS } from '../data/initialData';
+import { fmtNum, tr, WEEKDAYS_SHORT } from '../i18n/translations';
+import { formatFullDate, formatShortDate, todayStr } from '../utils/date';
 import {
-  generateNightSequence,
+  CombinedNightPlan,
+  detectLegacySingleTeamNight,
+  generateCombinedNightSequence,
   getOwedMakeupList,
+  isNightEligiblePerson,
+  planCombinedNightDuty,
   planNightDuty,
   shortName,
   teamDisplayName,
-  teamForDate,
 } from '../utils/qualityLogic';
-import { NightPairBoxes } from './CommonBlocks';
+import { NightCombinedBoxes, NightPairBoxes } from './CommonBlocks';
 
 interface NightTabProps {
   section: Section;
@@ -27,31 +31,49 @@ export function NightTab({
   onManageInControl,
 }: NightTabProps) {
   const today = todayStr();
-  const wsToday = weekStart(today, section.rot.wd);
-  const weekTeam = teamForDate(section, today);
+  const wl = WEEKDAYS_SHORT[lang];
+  const upcomingSeq = generateCombinedNightSequence(section, today, 18);
 
-  const upcomingSeq = generateNightSequence(section, today, 18).filter((e) =>
-    teamList.includes(e.k),
-  );
+  // Merge recorded night log dates across both controller teams
+  const allDates = [
+    ...new Set([
+      ...section.teams.c1.nd.log.map((r) => r.d),
+      ...section.teams.c2.nd.log.map((r) => r.d),
+    ]),
+  ]
+    .sort()
+    .reverse()
+    .slice(0, 14);
 
-  // Recent recorded night log dates across visible teams
-  const recordedEntries: Array<{ d: string; k: TeamKey; pl: ReturnType<typeof planNightDuty> }> = [];
-  const seenKeys = new Set<string>();
-  teamList.forEach((k) => {
-    const T = section.teams[k];
-    const uniqueDates = [...new Set(T.nd.log.map((r) => r.d))].sort().reverse().slice(0, 14);
-    uniqueDates.forEach((d) => {
-      const key = `${k}:${d}`;
-      if (seenKeys.has(key)) return;
-      seenKeys.add(key);
-      recordedEntries.push({
-        d,
-        k,
-        pl: planNightDuty(T, T.nd.log, d),
-      });
-    });
+  const recordsByTeam = {
+    c1: section.teams.c1.nd.log,
+    c2: section.teams.c2.nd.log,
+  };
+
+  const recordedEntries: Array<{
+    d: string;
+    legacyTeam: TeamKey | null;
+    pl?: ReturnType<typeof planNightDuty>;
+    slots: CombinedNightPlan;
+    allCancelled: boolean;
+  }> = allDates.map((d) => {
+    const legacyTeam = detectLegacySingleTeamNight(recordsByTeam, d);
+    const slots = planCombinedNightDuty(section, recordsByTeam, d);
+    if (legacyTeam) {
+      const T = section.teams[legacyTeam];
+      const pl = planNightDuty(T, T.nd.log, d);
+      const allCancelled =
+        T.lines.length > 0 &&
+        T.lines.every((ln) => Boolean(pl[ln]?.rec) && (!pl[ln]?.p || pl[ln]?.w === 'off'));
+      return { d, legacyTeam, pl, slots, allCancelled };
+    }
+    const allCancelled = TEAM_KEYS.every(
+      (k) => Boolean(slots[k].rec) && (!slots[k].p || slots[k].w === 'off'),
+    );
+    return { d, legacyTeam: null, slots, allCancelled };
   });
-  recordedEntries.sort((a, b) => b.d.localeCompare(a.d));
+
+  const activeDays = wl.filter((_, i) => Boolean(section.rot.days[i]));
 
   return (
     <>
@@ -61,31 +83,36 @@ export function NightTab({
           <button
             type="button"
             className="sm"
-            onClick={() => onManageInControl(teamList[0] || weekTeam)}
+            onClick={() => onManageInControl(teamList[0] || 'c1')}
           >
             🔒 {tr(lang, 'manageNightCtrl')}
           </button>
         </div>
 
-        <div className="m" style={{ marginTop: 6 }}>
-          {tr(lang, 'thisWeekTeam')}:{' '}
-          <b style={{ color: 'var(--tx)' }}>{teamDisplayName(section, weekTeam, lang)}</b> (
-          {formatShortDate(wsToday, lang)} – {formatShortDate(addDays(wsToday, 6), lang)})
+        <div className="m" style={{ marginTop: 8 }}>
+          <b style={{ color: 'var(--tx)' }}>{tr(lang, 'nightRuleSummary')}</b>
         </div>
 
-        <div style={{ marginTop: 8 }}>
-          <div className="m">{tr(lang, 'nextWeeks')}</div>
-          {[0, 1, 2, 3].map((i) => {
-            const s = addDays(wsToday, 7 * i);
+        <div className="pair" style={{ marginTop: 8 }}>
+          {TEAM_KEYS.map((k) => {
+            const team = section.teams[k];
+            const linesStr = team.lines.map((l) => fmtNum(l, lang)).join('/');
             return (
-              <div key={i} className="m">
-                {formatShortDate(s, lang)} – {formatShortDate(addDays(s, 6), lang)} ·{' '}
-                <b style={{ color: 'var(--tx)' }}>
-                  {teamDisplayName(section, teamForDate(section, s), lang)}
-                </b>
+              <div key={k} className="pbx">
+                <small>
+                  {tr(lang, 'linesPoolLabel')} {linesStr}
+                </small>
+                <b>{team.ctrl.n ? shortName(team.ctrl.n) : `${tr(lang, 'controller')} ${fmtNum(k === 'c1' ? 1 : 2, lang)}`}</b>
               </div>
             );
           })}
+        </div>
+
+        <div className="m" style={{ marginTop: 8 }}>
+          {tr(lang, 'nightDays')}:{' '}
+          <b style={{ color: 'var(--tx)' }}>
+            {activeDays.length ? activeDays.join(' · ') : '—'}
+          </b>
         </div>
       </div>
 
@@ -98,90 +125,106 @@ export function NightTab({
         ) : (
           <div className="night-seq-grid">
             {upcomingSeq.map((e) => {
-            const team = section.teams[e.k];
-            const allCancelled =
-              team.lines.length > 0 && team.lines.every((ln) => e.pl[ln]?.rec && !e.pl[ln]?.p);
-            const allRecorded =
-              team.lines.length > 0 && team.lines.every((ln) => Boolean(e.pl[ln]?.rec));
-            return (
-              <div key={`${e.k}_${e.d}`} className="ndb">
-                <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="m">
-                    <b style={{ color: 'var(--tx)' }}>{formatFullDate(e.d, lang)}</b> ·{' '}
-                    {teamDisplayName(section, e.k, lang)}
-                  </span>
-                  {allCancelled ? (
-                    <span className="sc dn">✔ {tr(lang, 'noNightOpt')}</span>
-                  ) : allRecorded ? (
-                    <span className="sc dn">✔ {tr(lang, 'recorded')}</span>
-                  ) : (
-                    <span className="sc">{tr(lang, 'planned')}</span>
-                  )}
+              const isLegacy = Boolean(e.legacyTeam && e.pl);
+              return (
+                <div key={e.d} className="ndb">
+                  <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span className="m">
+                      <b style={{ color: 'var(--tx)' }}>{formatFullDate(e.d, lang)}</b> ·{' '}
+                      {e.legacyTeam
+                        ? teamDisplayName(section, e.legacyTeam, lang)
+                        : tr(lang, 'bothControllers')}
+                    </span>
+                    {e.status === 'off' ? (
+                      <span className="sc dn">✔ {tr(lang, 'noNightOpt')}</span>
+                    ) : e.status === 'recorded' ? (
+                      <span className="sc dn">✔ {tr(lang, 'recorded')}</span>
+                    ) : (
+                      <span className="sc">{tr(lang, 'planned')}</span>
+                    )}
+                  </div>
+                  {e.status !== 'off' ? (
+                    isLegacy && e.legacyTeam && e.pl ? (
+                      <NightPairBoxes
+                        team={section.teams[e.legacyTeam]}
+                        plan={e.pl}
+                        lang={lang}
+                        floor={section.floor}
+                      />
+                    ) : (
+                      <NightCombinedBoxes
+                        section={section}
+                        plan={e.slots}
+                        lang={lang}
+                        floor={section.floor}
+                      />
+                    )
+                  ) : null}
                 </div>
-                {!allCancelled ? (
-                  <NightPairBoxes team={team} plan={e.pl} lang={lang} floor={section.floor} />
-                ) : null}
-              </div>
-            );
-          })}
+              );
+            })}
           </div>
         )}
       </div>
 
       <div className="night-serial-grid">
-      {teamList.map((k) => {
-        const team = section.teams[k];
-        const owed = getOwedMakeupList(team);
-        return (
-          <div key={`serial_${k}`} className="c">
-            <b>
-              {tr(lang, 'serial')} — {teamDisplayName(section, k, lang)}
-            </b>
-            {owed.length ? (
-              <div className="nt" style={{ marginTop: 8 }}>
-                <b>{tr(lang, 'makeup')}</b>
-                <div className="m" style={{ marginTop: 4 }}>
-                  {owed.map((o, idx) => (
-                    <span key={o.p.id}>
-                      {idx > 0 ? ', ' : ''}
-                      <b style={{ color: 'var(--tx)' }}>{shortName(o.p.n)}</b> ({tr(lang, 'missed')}{' '}
-                      {o.miss.map((d) => formatShortDate(d, lang)).join(', ')})
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-            <div style={{ marginTop: 8 }}>
-              {!team.nd.order.length ? (
-                <div className="m">{tr(lang, 'serEmpty')}</div>
-              ) : (
-                team.nd.order.map((pid, idx) => {
-                  const p = team.people.find((q) => q.id === pid);
-                  if (!p) return null;
-                  return (
-                    <div
-                      key={pid}
-                      className="srow"
-                      style={{ cursor: 'pointer' }}
-                      onClick={() => onOpenPerson(p.id)}
-                    >
-                      <span className="m" style={{ width: 22 }}>
-                        {fmtNum(idx + 1, lang)}
+        {teamList.map((k) => {
+          const team = section.teams[k];
+          const owed = getOwedMakeupList(team);
+          const serialIds = team.nd.order.filter((pid) => {
+            const p = team.people.find((q) => q.id === pid);
+            return Boolean(p && isNightEligiblePerson(p));
+          });
+          return (
+            <div key={`serial_${k}`} className="c">
+              <b>
+                {tr(lang, 'serial')} — {teamDisplayName(section, k, lang)}
+              </b>
+              {owed.length ? (
+                <div className="nt" style={{ marginTop: 8 }}>
+                  <b>{tr(lang, 'makeup')}</b>
+                  <div className="m" style={{ marginTop: 4 }}>
+                    {owed.map((o, idx) => (
+                      <span key={o.p.id}>
+                        {idx > 0 ? ', ' : ''}
+                        <b style={{ color: 'var(--tx)' }}>{shortName(o.p.n)}</b> ({tr(lang, 'missed')}{' '}
+                        {o.miss.map((d) => formatShortDate(d, lang)).join(', ')})
                       </span>
-                      <div className="nm">
-                        <b>{p.n}</b>
-                        <div className="m">
-                          {p.line > 0 ? `${tr(lang, 'line')} ${fmtNum(p.line, lang)}` : tr(lang, 'noLine')}
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+              <div style={{ marginTop: 8 }}>
+                {!serialIds.length ? (
+                  <div className="m">{tr(lang, 'serEmpty')}</div>
+                ) : (
+                  serialIds.map((pid, idx) => {
+                    const p = team.people.find((q) => q.id === pid);
+                    if (!p) return null;
+                    return (
+                      <div
+                        key={pid}
+                        className="srow"
+                        style={{ cursor: 'pointer' }}
+                        onClick={() => onOpenPerson(p.id)}
+                      >
+                        <span className="m" style={{ width: 22 }}>
+                          {fmtNum(idx + 1, lang)}
+                        </span>
+                        <div className="nm">
+                          <b>{p.n}</b>
+                          <div className="m">
+                            {p.line > 0 ? `${tr(lang, 'line')} ${fmtNum(p.line, lang)}` : tr(lang, 'noLine')}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  );
-                })
-              )}
+                    );
+                  })
+                )}
+              </div>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
       </div>
 
       <div className="c">
@@ -192,29 +235,40 @@ export function NightTab({
           </div>
         ) : (
           <div className="night-seq-grid">
-            {recordedEntries.slice(0, 14).map((e) => {
-            const team = section.teams[e.k];
-            const allCancelled =
-              team.lines.length > 0 && team.lines.every((ln) => e.pl[ln]?.rec && !e.pl[ln]?.p);
-            return (
-              <div key={`hist_${e.k}_${e.d}`} className="ndb">
+            {recordedEntries.map((e) => (
+              <div key={`hist_${e.d}`} className="ndb">
                 <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
                   <span className="m">
                     <b style={{ color: 'var(--tx)' }}>{formatFullDate(e.d, lang)}</b> ·{' '}
-                    {teamDisplayName(section, e.k, lang)}
+                    {e.legacyTeam
+                      ? teamDisplayName(section, e.legacyTeam, lang)
+                      : tr(lang, 'bothControllers')}
                   </span>
-                  {allCancelled ? (
+                  {e.allCancelled ? (
                     <span className="sc dn">✔ {tr(lang, 'noNightOpt')}</span>
                   ) : (
                     <span className="sc dn">✔ {tr(lang, 'recorded')}</span>
                   )}
                 </div>
-                {!allCancelled ? (
-                  <NightPairBoxes team={team} plan={e.pl} lang={lang} floor={section.floor} />
+                {!e.allCancelled ? (
+                  e.legacyTeam && e.pl ? (
+                    <NightPairBoxes
+                      team={section.teams[e.legacyTeam]}
+                      plan={e.pl}
+                      lang={lang}
+                      floor={section.floor}
+                    />
+                  ) : (
+                    <NightCombinedBoxes
+                      section={section}
+                      plan={e.slots}
+                      lang={lang}
+                      floor={section.floor}
+                    />
+                  )
                 ) : null}
               </div>
-            );
-          })}
+            ))}
           </div>
         )}
       </div>

@@ -4,21 +4,22 @@ import { TEAM_KEYS } from '../../data/initialData';
 import { fmtNum, tr, WEEKDAYS_SHORT } from '../../i18n/translations';
 import { addDays, formatFullDate, formatShortDate, getDayOfWeek, todayStr, weekStart } from '../../utils/date';
 import {
-  generateNightSequence,
+  detectLegacySingleTeamNight,
+  generateCombinedNightSequence,
   getOwedMakeupList,
   isNightDay,
   isNightEligiblePerson,
   isOnLeave,
   lastNightDuty,
-  lineQueue,
   makeId,
+  planCombinedNightDuty,
   planNightDuty,
   shortName,
   teamDisplayName,
-  teamForDate,
+  teamNightQueue,
   workedNightOn,
 } from '../../utils/qualityLogic';
-import { NightPairBoxes } from '../CommonBlocks';
+import { NightCombinedBoxes, NightPairBoxes } from '../CommonBlocks';
 import { QualitySelect } from '../QualitySelect';
 
 export interface NightDraftHandle {
@@ -47,10 +48,9 @@ export function ControlNightSubtab({
   const [nrDate, setNrDate] = useState(() => todayStr());
   const [nrMsg, setNrMsg] = useState('');
   const [editingLogDate, setEditingLogDate] = useState('');
-  const [rotTeamChoice, setRotTeamChoice] = useState<TeamKey>(() => teamForDate(section, todayStr()));
   const [addSerialId, setAddSerialId] = useState('');
   const [draftOverrides, setDraftOverrides] = useState<
-    Record<number, { p?: string; w?: string; n?: string }>
+    Partial<Record<TeamKey, { p?: string; w?: string; n?: string }>>
   >({});
   const rosterCardRef = useRef<HTMLDivElement | null>(null);
   const prevTodayRef = useRef(todayStr());
@@ -58,7 +58,7 @@ export function ControlNightSubtab({
   const team = section.teams[ct];
   const today = todayStr();
   const wl = WEEKDAYS_SHORT[lang];
-  const wsToday = weekStart(today, section.rot.wd);
+  const editableTeamKeys: TeamKey[] = isMgr ? [...TEAM_KEYS] : [ct];
 
   // Reset Duty date to today when switching team or section
   useEffect(() => {
@@ -69,11 +69,6 @@ export function ControlNightSubtab({
     setEditingLogDate('');
     setDraftOverrides({});
   }, [section.id, ct]);
-
-  // Keep rotation selector aligned with active rotation config
-  useEffect(() => {
-    setRotTeamChoice(teamForDate(section, todayStr()));
-  }, [section.id, section.rot.start, section.rot.first, section.rot.wd]);
 
   // Roll nrDate forward across midnight if user was viewing today's date
   useEffect(() => {
@@ -88,12 +83,14 @@ export function ControlNightSubtab({
     return () => window.clearInterval(id);
   }, []);
 
-  // Roster calculations for nrDate
-  const dutyTeamForDate = teamForDate(section, nrDate);
-  const plan = planNightDuty(team, team.nd.log, nrDate);
-  const hasRecorded = team.lines.some((L) => Boolean(plan[L]?.rec));
-  const canEditRoster = hasRecorded || (dutyTeamForDate === ct && isNightDay(section, nrDate));
-  const wsDate = weekStart(nrDate, section.rot.wd);
+  const recordsByTeam = {
+    c1: section.teams.c1.nd.log,
+    c2: section.teams.c2.nd.log,
+  };
+  const combinedPlan = planCombinedNightDuty(section, recordsByTeam, nrDate);
+  const hasRecorded = editableTeamKeys.some((k) => Boolean(combinedPlan[k]?.rec));
+  const anyRecorded = TEAM_KEYS.some((k) => Boolean(combinedPlan[k]?.rec));
+  const canEditRoster = hasRecorded || anyRecorded || isNightDay(section, nrDate);
 
   const jumpToRosterDate = (targetDate: string, isLogEdit: boolean) => {
     setNrDate(targetDate);
@@ -105,48 +102,61 @@ export function ControlNightSubtab({
     });
   };
 
-  const getLineValue = (lineNo: number, field: 'p' | 'w' | 'n'): string => {
-    const ov = draftOverrides[lineNo]?.[field];
+  const getSlotValue = (k: TeamKey, field: 'p' | 'w' | 'n'): string => {
+    const ov = draftOverrides[k]?.[field];
     if (ov !== undefined) return ov;
-    return plan[lineNo]?.[field] || '';
+    return combinedPlan[k]?.[field] || '';
   };
 
-  const setLineValue = (lineNo: number, field: 'p' | 'w' | 'n', val: string) => {
+  const setSlotValue = (k: TeamKey, field: 'p' | 'w' | 'n', val: string) => {
     setDraftOverrides((prev) => ({
       ...prev,
-      [lineNo]: { ...(prev[lineNo] || {}), [field]: val },
+      [k]: { ...(prev[k] || {}), [field]: val },
     }));
   };
 
   const handleConfirmNight = async (): Promise<boolean> => {
-    if (!hasRecorded && (teamForDate(section, nrDate) !== ct || !isNightDay(section, nrDate))) {
-      setNrMsg(tr(lang, 'notThisTeam'));
+    if (!hasRecorded && !anyRecorded && !isNightDay(section, nrDate)) {
+      setNrMsg(tr(lang, 'noNightDay'));
       return false;
     }
-    const rx = team.nd.log.filter((r) => r.d !== nrDate);
-    const chosen = team.lines.map((L) => getLineValue(L, 'p'));
-    const seen = new Set<string>();
+
+    const filteredLogs = {
+      c1: section.teams.c1.nd.log.filter((r) => r.d !== nrDate),
+      c2: section.teams.c2.nd.log.filter((r) => r.d !== nrDate),
+    };
+    const seenAcrossSlots = new Set<string>();
     let err = '';
 
-    chosen.forEach((pid) => {
+    TEAM_KEYS.forEach((k) => {
+      const slotTeam = section.teams[k];
+      const pid = editableTeamKeys.includes(k) ? getSlotValue(k, 'p') : combinedPlan[k]?.p || '';
       if (!pid || err) return;
-      const p = team.people.find((q) => q.id === pid);
+      const p = slotTeam.people.find((q) => q.id === pid);
       if (!p) {
-        err = tr(lang, 'chk');
+        if (editableTeamKeys.includes(k)) err = tr(lang, 'chk');
         return;
       }
-      if (!isNightEligiblePerson(p)) {
+      if (editableTeamKeys.includes(k) && !isNightEligiblePerson(p)) {
         err = `${shortName(p.n)} — ${tr(lang, 'lotNoNightNote')}`;
         return;
       }
-      if (seen.has(pid)) err = tr(lang, 'sameBoth');
-      seen.add(pid);
-      if (isOnLeave(team, pid, nrDate)) err = `${shortName(p.n)} ${tr(lang, 'onLeaveBlock')}`;
-      if (
-        workedNightOn(rx, pid, addDays(nrDate, -1)) ||
-        workedNightOn(rx, pid, addDays(nrDate, 1))
-      ) {
-        err = `${shortName(p.n)} ${tr(lang, 'restRule')}`;
+      if (seenAcrossSlots.has(pid)) {
+        err = tr(lang, 'sameBoth');
+        return;
+      }
+      seenAcrossSlots.add(pid);
+      if (editableTeamKeys.includes(k)) {
+        if (isOnLeave(slotTeam, pid, nrDate)) {
+          err = `${shortName(p.n)} ${tr(lang, 'onLeaveBlock')}`;
+          return;
+        }
+        if (
+          workedNightOn(filteredLogs[k], pid, addDays(nrDate, -1)) ||
+          workedNightOn(filteredLogs[k], pid, addDays(nrDate, 1))
+        ) {
+          err = `${shortName(p.n)} ${tr(lang, 'restRule')}`;
+        }
       }
     });
 
@@ -155,41 +165,48 @@ export function ControlNightSubtab({
       return false;
     }
 
-    const basePlan = planNightDuty(team, rx, nrDate);
-    const recs = team.lines.map((L, i) => {
-      const slot = basePlan[L];
+    const basePlan = planCombinedNightDuty(section, filteredLogs, nrDate);
+    const updatesByTeam: Partial<
+      Record<TeamKey, { id: string; d: string; ln: number; p: string; o: string; w: string; n: string }>
+    > = {};
+
+    editableTeamKeys.forEach((k) => {
+      const slotTeam = section.teams[k];
+      const slot = basePlan[k];
       const expectedP = slot?.p || '';
-      const p = chosen[i];
+      const p = getSlotValue(k, 'p');
       if (!p) {
-        const wRaw = getLineValue(L, 'w');
-        const note = getLineValue(L, 'n').trim();
-        return {
+        const wRaw = getSlotValue(k, 'w');
+        const note = getSlotValue(k, 'n').trim();
+        updatesByTeam[k] = {
           id: makeId(),
           d: nrDate,
-          ln: L,
+          ln: 0,
           p: '',
           o: '',
           w: wRaw === 'off' || !wRaw ? 'off' : wRaw,
           n: note,
         };
+        return;
       }
+      const chosenPerson = slotTeam.people.find((q) => q.id === p);
       let o = '';
       if (slot?.o && p !== slot.o) {
         o = slot.o;
       } else if (expectedP && p !== expectedP) {
         o = expectedP;
       }
-      const wRaw = getLineValue(L, 'w');
+      const wRaw = getSlotValue(k, 'w');
       const cleanedW = wRaw === 'off' ? '' : wRaw;
       const w =
-        !o && cleanedW === 'leave' && draftOverrides[L]?.w === undefined
+        !o && cleanedW === 'leave' && draftOverrides[k]?.w === undefined
           ? ''
-          : cleanedW || (o && isOnLeave(team, o, nrDate) ? 'leave' : '');
-      const note = getLineValue(L, 'n').trim();
-      return {
+          : cleanedW || (o && isOnLeave(slotTeam, o, nrDate) ? 'leave' : '');
+      const note = getSlotValue(k, 'n').trim();
+      updatesByTeam[k] = {
         id: makeId(),
         d: nrDate,
-        ln: L,
+        ln: chosenPerson && chosenPerson.line > 0 ? chosenPerson.line : 0,
         p,
         o,
         w,
@@ -200,7 +217,12 @@ export function ControlNightSubtab({
     setNrMsg(tr(lang, 'publishing'));
     const ok = await onUpdateSection((sc) => {
       const next = structuredClone(sc);
-      next.teams[ct].nd.log = rx.concat(recs).slice(-800);
+      editableTeamKeys.forEach((k) => {
+        const rec = updatesByTeam[k];
+        if (!rec) return;
+        const rx = next.teams[k].nd.log.filter((r) => r.d !== nrDate);
+        next.teams[k].nd.log = rx.concat([rec]).slice(-800);
+      });
       return next;
     });
     setDraftOverrides({});
@@ -210,24 +232,29 @@ export function ControlNightSubtab({
   };
 
   const handleMarkNoNightDate = async (): Promise<boolean> => {
-    if (!hasRecorded && (teamForDate(section, nrDate) !== ct || !isNightDay(section, nrDate))) {
-      setNrMsg(tr(lang, 'notThisTeam'));
+    if (!hasRecorded && !anyRecorded && !isNightDay(section, nrDate)) {
+      setNrMsg(tr(lang, 'noNightDay'));
       return false;
     }
-    const rx = team.nd.log.filter((r) => r.d !== nrDate);
-    const recs = team.lines.map((L) => ({
-      id: makeId(),
-      d: nrDate,
-      ln: L,
-      p: '',
-      o: '',
-      w: 'off',
-      n: getLineValue(L, 'n').trim(),
-    }));
     setNrMsg(tr(lang, 'publishing'));
     const ok = await onUpdateSection((sc) => {
       const next = structuredClone(sc);
-      next.teams[ct].nd.log = rx.concat(recs).slice(-800);
+      editableTeamKeys.forEach((k) => {
+        const rx = next.teams[k].nd.log.filter((r) => r.d !== nrDate);
+        next.teams[k].nd.log = rx
+          .concat([
+            {
+              id: makeId(),
+              d: nrDate,
+              ln: 0,
+              p: '',
+              o: '',
+              w: 'off',
+              n: getSlotValue(k, 'n').trim(),
+            },
+          ])
+          .slice(-800);
+      });
       return next;
     });
     setDraftOverrides({});
@@ -252,7 +279,9 @@ export function ControlNightSubtab({
   const handleDeleteNight = async () => {
     const ok = await onUpdateSection((sc) => {
       const next = structuredClone(sc);
-      next.teams[ct].nd.log = next.teams[ct].nd.log.filter((r) => r.d !== nrDate);
+      editableTeamKeys.forEach((k) => {
+        next.teams[k].nd.log = next.teams[k].nd.log.filter((r) => r.d !== nrDate);
+      });
       return next;
     });
     setDraftOverrides({});
@@ -260,14 +289,19 @@ export function ControlNightSubtab({
     setNrMsg(ok ? '✔ ' + tr(lang, 'removed') : '⚠ ' + tr(lang, 'savedOffline'));
   };
 
-  const planList = generateNightSequence(section, today, 16)
-    .filter((e) => e.k === ct)
-    .slice(0, 7);
+  const planList = generateCombinedNightSequence(section, today, 7);
   const owedList = getOwedMakeupList(team);
   const restForSerial = team.people.filter(
     (p) => !team.nd.order.includes(p.id) && isNightEligiblePerson(p),
   );
-  const logDates = [...new Set(team.nd.log.map((r) => r.d))].sort().reverse().slice(0, 14);
+  const logDates = [
+    ...new Set(
+      editableTeamKeys.flatMap((k) => section.teams[k].nd.log.map((r) => r.d)),
+    ),
+  ]
+    .sort()
+    .reverse()
+    .slice(0, 14);
 
   return (
     <>
@@ -284,12 +318,10 @@ export function ControlNightSubtab({
               onChange={(e) => {
                 if (!isMgr) return;
                 const wd = +e.target.value;
-                const cur = teamForDate(section, today);
                 onUpdateSection((sc) => {
                   const next = structuredClone(sc);
                   next.rot.wd = wd;
                   next.rot.start = weekStart(today, wd);
-                  next.rot.first = cur;
                   return next;
                 });
               }}
@@ -321,51 +353,20 @@ export function ControlNightSubtab({
                 </button>
               ))}
             </div>
-
-            <label className="m" htmlFor="rft">
-              {tr(lang, 'thisWeekTeam')}
-            </label>
-            <div className="row">
-              <select
-                id="rft"
-                style={{ flex: 1 }}
-                value={rotTeamChoice}
-                onChange={(e) => setRotTeamChoice(e.target.value as TeamKey)}
-              >
-                {TEAM_KEYS.map((k) => (
-                  <option key={k} value={k}>
-                    {teamDisplayName(section, k, lang)}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="button"
-                className="p"
-                onClick={() => {
-                  if (!isMgr) return;
-                  onUpdateSection((sc) => {
-                    const next = structuredClone(sc);
-                    next.rot.start = weekStart(today, next.rot.wd);
-                    next.rot.first = rotTeamChoice;
-                    return next;
-                  });
-                }}
-              >
-                {tr(lang, 'apply')}
-              </button>
-            </div>
           </div>
 
-          <div style={{ marginTop: 8 }}>
-            <div className="m">{tr(lang, 'nextWeeks')}</div>
-            {[0, 1, 2, 3].map((i) => {
-              const s = addDays(wsToday, 7 * i);
+          <div className="m" style={{ marginTop: 10 }}>
+            <b style={{ color: 'var(--tx)' }}>{tr(lang, 'nightRuleSummary')}</b>
+          </div>
+          <div className="pair" style={{ marginTop: 8 }}>
+            {TEAM_KEYS.map((k) => {
+              const t = section.teams[k];
               return (
-                <div key={i} className="m">
-                  {formatShortDate(s, lang)} – {formatShortDate(addDays(s, 6), lang)} ·{' '}
-                  <b style={{ color: 'var(--tx)' }}>
-                    {teamDisplayName(section, teamForDate(section, s), lang)}
-                  </b>
+                <div key={k} className="pbx">
+                  <small>
+                    {tr(lang, 'linesPoolLabel')} {t.lines.map((l) => fmtNum(l, lang)).join('/')}
+                  </small>
+                  <b>{teamDisplayName(section, k, lang)}</b>
                 </div>
               );
             })}
@@ -380,7 +381,8 @@ export function ControlNightSubtab({
       >
         <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
           <b>
-            {tr(lang, 'nightRoster')} — {teamDisplayName(section, ct, lang)}
+            {tr(lang, 'nightRoster')} —{' '}
+            {isMgr ? tr(lang, 'bothControllers') : teamDisplayName(section, ct, lang)}
           </b>
           {editingLogDate === nrDate && hasRecorded ? (
             <span className="sc" style={{ borderColor: 'var(--acc)', color: 'var(--acc-tx)' }}>
@@ -426,13 +428,7 @@ export function ControlNightSubtab({
           </div>
         </div>
 
-        {dutyTeamForDate !== ct ? (
-          <div className="m" style={{ marginTop: 8 }}>
-            ⚠ {tr(lang, 'notThisTeam')}{' '}
-            <b style={{ color: 'var(--tx)' }}>{teamDisplayName(section, dutyTeamForDate, lang)}</b>{' '}
-            ({formatShortDate(wsDate, lang)} – {formatShortDate(addDays(wsDate, 6), lang)})
-          </div>
-        ) : !isNightDay(section, nrDate) ? (
+        {!isNightDay(section, nrDate) && !anyRecorded ? (
           <div className="m" style={{ marginTop: 8 }}>
             {tr(lang, 'noNightDay')}
           </div>
@@ -440,45 +436,79 @@ export function ControlNightSubtab({
 
         {canEditRoster ? (
           <>
-            {team.lines.map((L) => {
-              const x = plan[L] || { rec: '', p: '', o: '', w: '', n: '' };
+            {TEAM_KEYS.map((k) => {
+              const slotTeam = section.teams[k];
+              const isEditable = editableTeamKeys.includes(k);
+              const x = combinedPlan[k];
               const nom = x.rec ? x.o : x.nom || '';
-              const np = nom ? team.people.find((q) => q.id === nom) : undefined;
-              const lq = lineQueue(team, L);
-              const orderedIds = lq.concat(
-                team.people
+              const np = nom ? slotTeam.people.find((q) => q.id === nom) : undefined;
+              const linesLabel = slotTeam.lines.map((l) => fmtNum(l, lang)).join('/');
+
+              if (!isEditable) {
+                const partnerP = x.p ? slotTeam.people.find((q) => q.id === x.p) : undefined;
+                const partnerLine = x.ln > 0 ? x.ln : partnerP && partnerP.line > 0 ? partnerP.line : 0;
+                const isCancelled = Boolean((x.rec && !x.p) || x.w === 'off');
+                return (
+                  <div key={k} className="nrl">
+                    <b>
+                      {tr(lang, 'linesPoolLabel')} {linesLabel} — {teamDisplayName(section, k, lang)}
+                    </b>
+                    <div className="m" style={{ marginTop: 2 }}>
+                      {tr(lang, 'partnerSlotNote')}
+                    </div>
+                    <div style={{ marginTop: 8 }}>
+                      {isCancelled ? (
+                        <span className="m">{tr(lang, 'noNightOpt')}</span>
+                      ) : partnerP ? (
+                        <>
+                          <b style={{ color: 'var(--tx)' }}>{shortName(partnerP.n)}</b>
+                          {partnerLine > 0 ? (
+                            <span className="m"> · {tr(lang, 'line')} {fmtNum(partnerLine, lang)}</span>
+                          ) : null}
+                        </>
+                      ) : (
+                        <span className="m">{slotTeam.nd.order.length ? '—' : tr(lang, 'serEmpty')}</span>
+                      )}
+                    </div>
+                  </div>
+                );
+              }
+
+              const tq = teamNightQueue(slotTeam);
+              const orderedIds = tq.concat(
+                slotTeam.people
                   .filter(
                     (p) =>
-                      !lq.includes(p.id) &&
-                      (isNightEligiblePerson(p) || p.id === getLineValue(L, 'p')),
+                      !tq.includes(p.id) &&
+                      (isNightEligiblePerson(p) || p.id === getSlotValue(k, 'p')),
                   )
                   .map((p) => p.id),
               );
 
               return (
-                <div key={L} className="nrl">
+                <div key={k} className="nrl">
                   <b>
-                    {tr(lang, 'line')} {fmtNum(L, lang)}
+                    {tr(lang, 'linesPoolLabel')} {linesLabel} — {teamDisplayName(section, k, lang)}
                   </b>
                   {x.o ? (
                     <div className="m" style={{ color: 'var(--ab)' }}>
                       ⚠ {tr(lang, 'scheduled')}: {np ? shortName(np.n) : '—'}
-                      {isOnLeave(team, x.o, nrDate) ? ` (${tr(lang, 'rLeave')})` : ''}
+                      {isOnLeave(slotTeam, x.o, nrDate) ? ` (${tr(lang, 'rLeave')})` : ''}
                     </div>
                   ) : null}
                   <div className="f">
-                    <label className="m" htmlFor={`nrp_${L}`}>
+                    <label className="m" htmlFor={`nrp_${k}`}>
                       {tr(lang, 'coverPerson')}
                     </label>
                     <QualitySelect
-                      id={`nrp_${L}`}
-                      ariaLabel={`${tr(lang, 'line')} ${L}`}
-                      value={getLineValue(L, 'p')}
+                      id={`nrp_${k}`}
+                      ariaLabel={`${tr(lang, 'linesPoolLabel')} ${linesLabel}`}
+                      value={getSlotValue(k, 'p')}
                       emptyLabel={`— ${tr(lang, 'noNightOpt')}`}
                       lang={lang}
                       onChange={(nextP) => {
                         setDraftOverrides((prev) => {
-                          const cur = prev[L] || {};
+                          const cur = prev[k] || {};
                           const reasonUpdate = !nextP
                             ? { w: 'off' }
                             : cur.w === 'off' || (x.o && nextP === x.o && cur.w === undefined)
@@ -486,32 +516,30 @@ export function ControlNightSubtab({
                               : {};
                           return {
                             ...prev,
-                            [L]: { ...cur, ...reasonUpdate, p: nextP },
+                            [k]: { ...cur, ...reasonUpdate, p: nextP },
                           };
                         });
                       }}
                       options={orderedIds
                         .map((id) => {
-                          const p = team.people.find((q) => q.id === id);
+                          const p = slotTeam.people.find((q) => q.id === id);
                           if (!p) return null;
-                          const flag = isOnLeave(team, id, nrDate)
+                          const otherLogs = slotTeam.nd.log.filter((z) => z.d !== nrDate);
+                          const flag = isOnLeave(slotTeam, id, nrDate)
                             ? `(${tr(lang, 'rLeave')})`
-                            : workedNightOn(
-                                  team.nd.log.filter((z) => z.d !== nrDate),
-                                  id,
-                                  addDays(nrDate, -1),
-                                ) ||
-                                workedNightOn(
-                                  team.nd.log.filter((z) => z.d !== nrDate),
-                                  id,
-                                  addDays(nrDate, 1),
-                                )
+                            : workedNightOn(otherLogs, id, addDays(nrDate, -1)) ||
+                                workedNightOn(otherLogs, id, addDays(nrDate, 1))
                               ? `(😴 ${tr(lang, 'rest')})`
                               : undefined;
+                          const lineHint =
+                            p.line > 0 ? `${tr(lang, 'line')} ${fmtNum(p.line, lang)}` : '';
+                          const sub = [lineHint, flag || (p.c ? `(${p.c})` : '')]
+                            .filter(Boolean)
+                            .join(' · ');
                           return {
                             value: id,
                             label: p.n,
-                            sub: flag || (p.c ? `(${p.c})` : undefined),
+                            sub: sub || undefined,
                             searchText: `${p.c || ''} ${p.m || ''} ${p.m2 || ''} ${p.line || ''} ${flag || ''}`,
                           };
                         })
@@ -520,14 +548,14 @@ export function ControlNightSubtab({
 
                     <div className="f2">
                       <div>
-                        <label className="m" htmlFor={`nrw_${L}`}>
+                        <label className="m" htmlFor={`nrw_${k}`}>
                           {tr(lang, 'reasonLbl')}
                         </label>
                         <select
-                          id={`nrw_${L}`}
+                          id={`nrw_${k}`}
                           aria-label={tr(lang, 'reasonL')}
-                          value={getLineValue(L, 'w')}
-                          onChange={(e) => setLineValue(L, 'w', e.target.value)}
+                          value={getSlotValue(k, 'w')}
+                          onChange={(e) => setSlotValue(k, 'w', e.target.value)}
                         >
                           <option value="">—</option>
                           <option value="off">{tr(lang, 'noNightOpt')}</option>
@@ -537,14 +565,14 @@ export function ControlNightSubtab({
                         </select>
                       </div>
                       <div>
-                        <label className="m" htmlFor={`nrn_${L}`}>
+                        <label className="m" htmlFor={`nrn_${k}`}>
                           {tr(lang, 'noteLbl')}
                         </label>
                         <input
-                          id={`nrn_${L}`}
+                          id={`nrn_${k}`}
                           placeholder={tr(lang, 'noteL')}
-                          value={getLineValue(L, 'n')}
-                          onChange={(e) => setLineValue(L, 'n', e.target.value)}
+                          value={getSlotValue(k, 'n')}
+                          onChange={(e) => setSlotValue(k, 'n', e.target.value)}
                         />
                       </div>
                     </div>
@@ -583,9 +611,7 @@ export function ControlNightSubtab({
       </div>
 
       <div className="c">
-        <b>
-          {tr(lang, 'planNext')} — {teamDisplayName(section, ct, lang)}
-        </b>
+        <b>{tr(lang, 'planNext')}</b>
         {planList.length ? (
           planList.map((e) => (
             <div key={e.d} className="ndb">
@@ -601,7 +627,21 @@ export function ControlNightSubtab({
                   {tr(lang, 'openN')}
                 </button>
               </div>
-              <NightPairBoxes team={team} plan={e.pl} lang={lang} floor={section.floor} />
+              {e.legacyTeam && e.pl ? (
+                <NightPairBoxes
+                  team={section.teams[e.legacyTeam]}
+                  plan={e.pl}
+                  lang={lang}
+                  floor={section.floor}
+                />
+              ) : (
+                <NightCombinedBoxes
+                  section={section}
+                  plan={e.slots}
+                  lang={lang}
+                  floor={section.floor}
+                />
+              )}
             </div>
           ))
         ) : (
@@ -636,7 +676,7 @@ export function ControlNightSubtab({
           {tr(lang, 'serial')} — {teamDisplayName(section, ct, lang)}
         </b>
         <div className="m" style={{ marginTop: 4 }}>
-          {tr(lang, 'lotNoNightNote')}
+          {tr(lang, 'nightRuleSummary')} · {tr(lang, 'lotNoNightNote')}
         </div>
         <div className="f">
           <div className="row">
@@ -798,29 +838,42 @@ export function ControlNightSubtab({
       <div className="c">
         <b>{tr(lang, 'dutyLogN')}</b>
         {logDates.length ? (
-          logDates.map((d) => (
-            <div key={d} className="ndb">
-              <div className="row" style={{ justifyContent: 'space-between' }}>
-                <span className="m">
-                  {formatFullDate(d, lang)} · {wl[getDayOfWeek(d)]}
-                </span>
-                <button
-                  type="button"
-                  className="sm"
-                  data-edit-night={d}
-                  onClick={() => jumpToRosterDate(d, true)}
-                >
-                  ✏ {tr(lang, 'editS')}
-                </button>
+          logDates.map((d) => {
+            const legacyTeam = detectLegacySingleTeamNight(recordsByTeam, d);
+            const slots = planCombinedNightDuty(section, recordsByTeam, d);
+            return (
+              <div key={d} className="ndb">
+                <div className="row" style={{ justifyContent: 'space-between' }}>
+                  <span className="m">
+                    {formatFullDate(d, lang)} · {wl[getDayOfWeek(d)]}
+                  </span>
+                  <button
+                    type="button"
+                    className="sm"
+                    data-edit-night={d}
+                    onClick={() => jumpToRosterDate(d, true)}
+                  >
+                    ✏ {tr(lang, 'editS')}
+                  </button>
+                </div>
+                {legacyTeam ? (
+                  <NightPairBoxes
+                    team={section.teams[legacyTeam]}
+                    plan={planNightDuty(section.teams[legacyTeam], section.teams[legacyTeam].nd.log, d)}
+                    lang={lang}
+                    floor={section.floor}
+                  />
+                ) : (
+                  <NightCombinedBoxes
+                    section={section}
+                    plan={slots}
+                    lang={lang}
+                    floor={section.floor}
+                  />
+                )}
               </div>
-              <NightPairBoxes
-                team={team}
-                plan={planNightDuty(team, team.nd.log, d)}
-                lang={lang}
-                floor={section.floor}
-              />
-            </div>
-          ))
+            );
+          })
         ) : (
           <div className="m" style={{ marginTop: 8 }}>
             {tr(lang, 'noDuty')}

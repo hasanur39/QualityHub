@@ -1,8 +1,16 @@
 import type { CSSProperties } from 'react';
-import type { Lang, LeaveLog, LeaveType, Person, ProfileBase, Team } from '../types';
+import type { Lang, LeaveLog, LeaveType, Person, ProfileBase, Section, Team } from '../types';
+import { TEAM_KEYS } from '../data/initialData';
 import { fmtNum, tr } from '../i18n/translations';
 import { daysUntilText, formatFullDate, formatShortDate, tenureText, todayStr } from '../utils/date';
-import { expandDesignation, floorTitle, getInitial, PlannedLineSlot, shortName } from '../utils/qualityLogic';
+import {
+  CombinedNightPlan,
+  expandDesignation,
+  floorTitle,
+  getInitial,
+  PlannedLineSlot,
+  shortName,
+} from '../utils/qualityLogic';
 
 export const LEAVE_COLORS: Record<LeaveType, string> = {
   cl: 'var(--cl)',
@@ -229,6 +237,68 @@ export function NightPairBoxes({
             ) : (
               <b>{p ? shortName(p.n) : '—'}</b>
             )}
+            {o ? (
+              <span className="m">
+                ⚠ {tr(lang, 'inplace')} {shortName(o.n)}
+                {rText ? ` (${rText})` : ''}
+              </span>
+            ) : !isCancelled && rText ? (
+              <span className="m">⚠ {rText}</span>
+            ) : null}
+            {slot.n ? (
+              <span className="m" style={{ color: 'var(--mut)', marginTop: 2 }}>
+                📝 {slot.n}
+              </span>
+            ) : null}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function NightCombinedBoxes({
+  section,
+  plan,
+  lang,
+  floor,
+}: {
+  section: Section;
+  plan: CombinedNightPlan;
+  lang: Lang;
+  floor?: number;
+}) {
+  return (
+    <div className="pair">
+      {TEAM_KEYS.map((k) => {
+        const team = section.teams[k];
+        const slot = plan[k];
+        const p: Person | undefined = team.people.find((q) => q.id === slot.p);
+        const o: Person | undefined = slot.o ? team.people.find((q) => q.id === slot.o) : undefined;
+        const isCancelled = Boolean((slot.rec && !slot.p) || slot.w === 'off');
+        const rText = reasonLabel(slot.w, lang);
+        const linesLabel = team.lines.map((l) => fmtNum(l, lang)).join('/');
+        const personLine = slot.ln > 0 ? slot.ln : p && p.line > 0 ? p.line : 0;
+        return (
+          <div key={k} className={`pbx${!isCancelled && (slot.o || slot.w) ? ' alt' : ''}`}>
+            <small>
+              {floor !== undefined ? `${floorTitle(floor, lang)} · ` : ''}
+              {tr(lang, 'linesPoolLabel')} {linesLabel}
+            </small>
+            {isCancelled ? (
+              <b style={{ color: 'var(--mut)', fontWeight: 600 }}>{tr(lang, 'noNightOpt')}</b>
+            ) : (
+              <b>{p ? shortName(p.n) : '—'}</b>
+            )}
+            {!isCancelled && p && personLine > 0 ? (
+              <span className="m" style={{ color: 'var(--mut)' }}>
+                {tr(lang, 'line')} {fmtNum(personLine, lang)}
+              </span>
+            ) : !isCancelled && !p && !team.nd.order.length ? (
+              <span className="m" style={{ color: 'var(--mut)' }}>
+                {tr(lang, 'serEmpty')}
+              </span>
+            ) : null}
             {o ? (
               <span className="m">
                 ⚠ {tr(lang, 'inplace')} {shortName(o.n)}

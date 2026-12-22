@@ -37,7 +37,7 @@ import {
   teamDisplayName,
   totalLeaveTaken,
 } from '../utils/qualityLogic';
-import { ButtonAvatar, LEAVE_COLORS, NightPairBoxes, PaletteVars } from './CommonBlocks';
+import { ButtonAvatar, LEAVE_COLORS, NightCombinedBoxes, NightPairBoxes, PaletteVars } from './CommonBlocks';
 import { OrgCard } from './OrgCard';
 import { QualitySelect } from './QualitySelect';
 
@@ -406,7 +406,11 @@ export function DashboardTab({
                     <span className="m" style={{ fontSize: 12.5 }}>
                       <b style={{ color: 'var(--tx)' }}>{tr(lang, lblKey)}</b> ·{' '}
                       {formatShortDate(item.d, lang)}
-                      {item.k ? ` · ${teamDisplayName(section, item.k, lang)}` : ''}
+                      {item.legacyTeam && item.k
+                        ? ` · ${teamDisplayName(section, item.k, lang)}`
+                        : item.combined
+                          ? ` · ${tr(lang, 'bothControllers')}`
+                          : ''}
                     </span>
                     {item.status === 'off' ? (
                       <span className="sc dn">{tr(lang, 'noNightOpt')}</span>
@@ -416,10 +420,17 @@ export function DashboardTab({
                       <span className="sc">{tr(lang, 'planned')}</span>
                     )}
                   </div>
-                  {item.status !== 'off' && item.k && item.pl ? (
+                  {item.status !== 'off' && item.legacyTeam && item.k && item.pl ? (
                     <NightPairBoxes
                       team={section.teams[item.k]}
                       plan={item.pl}
+                      lang={lang}
+                      floor={section.floor}
+                    />
+                  ) : item.status !== 'off' && item.combined ? (
+                    <NightCombinedBoxes
+                      section={section}
+                      plan={item.combined}
                       lang={lang}
                       floor={section.floor}
                     />
