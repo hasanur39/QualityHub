@@ -12,8 +12,16 @@ export const DATA_STORAGE_KEY = 'qlt-data';
 export const CACHE_STORAGE_KEY = 'qlt-cache';
 
 let memoryStoredData: QualityHubData | null = null;
+let memoryDirty = false;
 let vaultReady = false;
 let pendingWriteChain: Promise<void> = Promise.resolve();
+
+export function hasEncryptedVaultEnvelope(): boolean {
+  return (
+    isEncryptedVaultEnvelope(lsGet(DATA_STORAGE_KEY)) ||
+    isEncryptedVaultEnvelope(lsGet(CACHE_STORAGE_KEY))
+  );
+}
 
 export function lsGet(key: string): string | null {
   try {
@@ -95,6 +103,7 @@ function enqueueEncryptedWrite(json: string): void {
 export function saveStoredData(data: QualityHubData): void {
   const json = serializeData(data);
   memoryStoredData = data;
+  memoryDirty = true;
 
   const canUseAsyncVault =
     typeof globalThis.crypto?.subtle !== 'undefined' &&
@@ -124,8 +133,8 @@ export async function hydrateEncryptedStorage(): Promise<QualityHubData | null> 
   if (!key) return null;
   vaultReady = true;
 
-  // If a write already happened in this session, ensure it gets encrypted immediately
-  if (memoryStoredData) {
+  // Only flush in-memory state over persisted storage when an explicit write happened this session
+  if (memoryDirty && memoryStoredData) {
     enqueueEncryptedWrite(serializeData(memoryStoredData));
     await pendingWriteChain;
     return memoryStoredData;
@@ -191,5 +200,6 @@ export async function hydrateEncryptedStorage(): Promise<QualityHubData | null> 
 
 export function clearMemoryStoredDataForTest(): void {
   memoryStoredData = null;
+  memoryDirty = false;
   vaultReady = false;
 }

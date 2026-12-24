@@ -2,10 +2,8 @@ import { type MutableRefObject, useEffect, useImperativeHandle, useRef, useState
 import type { Lang, Section, TeamKey } from '../../types';
 import { TEAM_KEYS } from '../../data/initialData';
 import { fmtNum, tr, WEEKDAYS_SHORT } from '../../i18n/translations';
-import { addDays, formatFullDate, formatShortDate, getDayOfWeek, todayStr, weekStart } from '../../utils/date';
+import { addDays, formatFullDate, formatShortDate, todayStr, weekStart } from '../../utils/date';
 import {
-  detectLegacySingleTeamNight,
-  generateCombinedNightSequence,
   getOwedMakeupList,
   isNightDay,
   isNightEligiblePerson,
@@ -13,13 +11,13 @@ import {
   lastNightDuty,
   makeId,
   planCombinedNightDuty,
-  planNightDuty,
   shortName,
   teamDisplayName,
   teamNightQueue,
   workedNightOn,
 } from '../../utils/qualityLogic';
-import { NightCombinedBoxes, NightPairBoxes } from '../CommonBlocks';
+import { DmyDateInput } from '../DmyDateInput';
+import { NightLogCalendar } from '../NightLogCalendar';
 import { QualitySelect } from '../QualitySelect';
 
 export interface NightDraftHandle {
@@ -289,19 +287,10 @@ export function ControlNightSubtab({
     setNrMsg(ok ? '✔ ' + tr(lang, 'removed') : '⚠ ' + tr(lang, 'savedOffline'));
   };
 
-  const planList = generateCombinedNightSequence(section, today, 7);
   const owedList = getOwedMakeupList(team);
   const restForSerial = team.people.filter(
     (p) => !team.nd.order.includes(p.id) && isNightEligiblePerson(p),
   );
-  const logDates = [
-    ...new Set(
-      editableTeamKeys.flatMap((k) => section.teams[k].nd.log.map((r) => r.d)),
-    ),
-  ]
-    .sort()
-    .reverse()
-    .slice(0, 14);
 
   return (
     <>
@@ -398,13 +387,14 @@ export function ControlNightSubtab({
             {tr(lang, 'dutyDate')}
           </label>
           <div className="row" style={{ flexWrap: 'nowrap', gap: 6 }}>
-            <input
+            <DmyDateInput
               id="nrd"
-              type="date"
+              lang={lang}
+              ariaLabel={tr(lang, 'dutyDate')}
               style={{ flex: 1, minWidth: 0 }}
               value={nrDate}
-              onChange={(e) => {
-                setNrDate(e.target.value || today);
+              onChange={(val) => {
+                setNrDate(val || today);
                 setNrMsg('');
                 setEditingLogDate('');
                 setDraftOverrides({});
@@ -610,46 +600,15 @@ export function ControlNightSubtab({
         ) : null}
       </div>
 
-      <div className="c">
-        <b>{tr(lang, 'planNext')}</b>
-        {planList.length ? (
-          planList.map((e) => (
-            <div key={e.d} className="ndb">
-              <div className="row" style={{ justifyContent: 'space-between' }}>
-                <span className="m">
-                  {formatShortDate(e.d, lang)} · {wl[getDayOfWeek(e.d)]}
-                </span>
-                <button
-                  type="button"
-                  className="sm"
-                  onClick={() => jumpToRosterDate(e.d, false)}
-                >
-                  {tr(lang, 'openN')}
-                </button>
-              </div>
-              {e.legacyTeam && e.pl ? (
-                <NightPairBoxes
-                  team={section.teams[e.legacyTeam]}
-                  plan={e.pl}
-                  lang={lang}
-                  floor={section.floor}
-                />
-              ) : (
-                <NightCombinedBoxes
-                  section={section}
-                  plan={e.slots}
-                  lang={lang}
-                  floor={section.floor}
-                />
-              )}
-            </div>
-          ))
-        ) : (
-          <div className="m" style={{ marginTop: 8 }}>
-            {tr(lang, 'noNightDay')}
-          </div>
-        )}
-      </div>
+      <NightLogCalendar
+        section={section}
+        lang={lang}
+        title={tr(lang, 'planNext')}
+        variant="plan"
+        mode="manage"
+        actionLabel={tr(lang, 'openN')}
+        onEditDate={(d) => jumpToRosterDate(d, false)}
+      />
 
       {owedList.length ? (
         <div className="c">
@@ -732,12 +691,24 @@ export function ControlNightSubtab({
           </button>
         </div>
 
-        {team.nd.order.length ? (
-          team.nd.order.map((id, i) => {
-            const p = team.people.find((q) => q.id === id);
-            if (!p || !isNightEligiblePerson(p)) return null;
+        {(() => {
+          const visibleOrder = team.nd.order
+            .map((id) => ({ id, p: team.people.find((q) => q.id === id) }))
+            .filter((entry): entry is { id: string; p: NonNullable<typeof entry.p> } =>
+              Boolean(entry.p && isNightEligiblePerson(entry.p)),
+            );
+          if (!visibleOrder.length) {
+            return (
+              <div className="m" style={{ marginTop: 8 }}>
+                {tr(lang, 'serEmpty')}
+              </div>
+            );
+          }
+          return visibleOrder.map(({ id, p }, i) => {
             const last = lastNightDuty(team.nd.log, id, '9999');
             const ow = owedList.find((z) => z.p.id === id);
+            const prevId = i > 0 ? visibleOrder[i - 1].id : '';
+            const nextId = i < visibleOrder.length - 1 ? visibleOrder[i + 1].id : '';
             return (
               <div key={id} className="srow">
                 <b>{fmtNum(i + 1, lang)}</b>
@@ -781,12 +752,15 @@ export function ControlNightSubtab({
                   type="button"
                   className="sm"
                   aria-label={`Move ${p.n} up`}
+                  disabled={!prevId}
                   onClick={() => {
+                    if (!prevId) return;
                     onUpdateSection((sc) => {
                       const next = structuredClone(sc);
                       const ord = next.teams[ct].nd.order;
-                      const idx = ord.indexOf(id);
-                      if (idx > 0) [ord[idx], ord[idx - 1]] = [ord[idx - 1], ord[idx]];
+                      const a = ord.indexOf(id);
+                      const b = ord.indexOf(prevId);
+                      if (a >= 0 && b >= 0) [ord[a], ord[b]] = [ord[b], ord[a]];
                       return next;
                     });
                   }}
@@ -797,14 +771,15 @@ export function ControlNightSubtab({
                   type="button"
                   className="sm"
                   aria-label={`Move ${p.n} down`}
+                  disabled={!nextId}
                   onClick={() => {
+                    if (!nextId) return;
                     onUpdateSection((sc) => {
                       const next = structuredClone(sc);
                       const ord = next.teams[ct].nd.order;
-                      const idx = ord.indexOf(id);
-                      if (idx >= 0 && idx < ord.length - 1) {
-                        [ord[idx], ord[idx + 1]] = [ord[idx + 1], ord[idx]];
-                      }
+                      const a = ord.indexOf(id);
+                      const b = ord.indexOf(nextId);
+                      if (a >= 0 && b >= 0) [ord[a], ord[b]] = [ord[b], ord[a]];
                       return next;
                     });
                   }}
@@ -827,59 +802,17 @@ export function ControlNightSubtab({
                 </button>
               </div>
             );
-          })
-        ) : (
-          <div className="m" style={{ marginTop: 8 }}>
-            {tr(lang, 'serEmpty')}
-          </div>
-        )}
+          });
+        })()}
       </div>
 
-      <div className="c">
-        <b>{tr(lang, 'dutyLogN')}</b>
-        {logDates.length ? (
-          logDates.map((d) => {
-            const legacyTeam = detectLegacySingleTeamNight(recordsByTeam, d);
-            const slots = planCombinedNightDuty(section, recordsByTeam, d);
-            return (
-              <div key={d} className="ndb">
-                <div className="row" style={{ justifyContent: 'space-between' }}>
-                  <span className="m">
-                    {formatFullDate(d, lang)} · {wl[getDayOfWeek(d)]}
-                  </span>
-                  <button
-                    type="button"
-                    className="sm"
-                    data-edit-night={d}
-                    onClick={() => jumpToRosterDate(d, true)}
-                  >
-                    ✏ {tr(lang, 'editS')}
-                  </button>
-                </div>
-                {legacyTeam ? (
-                  <NightPairBoxes
-                    team={section.teams[legacyTeam]}
-                    plan={planNightDuty(section.teams[legacyTeam], section.teams[legacyTeam].nd.log, d)}
-                    lang={lang}
-                    floor={section.floor}
-                  />
-                ) : (
-                  <NightCombinedBoxes
-                    section={section}
-                    plan={slots}
-                    lang={lang}
-                    floor={section.floor}
-                  />
-                )}
-              </div>
-            );
-          })
-        ) : (
-          <div className="m" style={{ marginTop: 8 }}>
-            {tr(lang, 'noDuty')}
-          </div>
-        )}
-      </div>
+      <NightLogCalendar
+        section={section}
+        lang={lang}
+        title={tr(lang, 'dutyLogN')}
+        mode="manage"
+        onEditDate={(d) => jumpToRosterDate(d, true)}
+      />
     </>
   );
 }

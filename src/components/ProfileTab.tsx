@@ -1,13 +1,14 @@
-import type { CSSProperties } from 'react';
-import type { Lang, LeaveLog, LeaveType, Person, Section } from '../types';
+import { useEffect, useState, type CSSProperties } from 'react';
+import { Plus } from 'lucide-react';
+import type { Lang, LeaveLog, Person, Section } from '../types';
 import { CL_LIMIT, ML_LIMIT } from '../data/initialData';
 import { CALENDAR_WEEKDAYS, fmtNum, tr } from '../i18n/translations';
-import { dateToStr, getLocale, todayStr } from '../utils/date';
+import { dateToStr, formatShortDate, getLocale, todayStr } from '../utils/date';
 import {
   formatPersonAssignment,
   teamDisplayName,
 } from '../utils/qualityLogic';
-import { ButtonAvatar, DetailRows, LEAVE_COLORS, LeaveBar, LeaveEntryCard } from './CommonBlocks';
+import { AbsentBar, ButtonAvatar, DetailRows, LEAVE_COLORS, LeaveBar } from './CommonBlocks';
 
 interface ProfileTabProps {
   section: Section;
@@ -46,16 +47,22 @@ export function ProfileTab({
   onToggleExpand,
   onAddLeaveShortcut,
 }: ProfileTabProps) {
+  const [selectedDayKey, setSelectedDayKey] = useState<string>('');
   const s = searchQuery.trim().toLowerCase();
   const filtered = people.filter(
     (p) => !s || `${p.n} ${p.c} ${p.m} ${p.m2 || ''}`.toLowerCase().includes(s),
   );
+  const safeIdx = filtered.length ? Math.max(0, Math.min(index, filtered.length - 1)) : 0;
+  const activePersonId = filtered[safeIdx]?.id || '';
+
+  useEffect(() => {
+    setSelectedDayKey('');
+  }, [activePersonId, calYear, calMonth]);
 
   const renderBody = () => {
     if (!people.length) return <div className="c m">{tr(lang, 'empty')}</div>;
     if (!filtered.length) return <div className="c m">{tr(lang, 'none')}</div>;
 
-    const safeIdx = Math.max(0, Math.min(index, filtered.length - 1));
     const p = filtered[safeIdx];
     const personLogs = logs.filter((r) => r.pid === p.id);
     const assignLabel = formatPersonAssignment(p, p.tm ? section.teams[p.tm] : undefined, lang);
@@ -64,17 +71,18 @@ export function ProfileTab({
       [tr(lang, 'post'), assignLabel],
     ];
 
-    // Calendar map
-    const dayMap: Record<string, LeaveType> = {};
+    // Calendar map storing the leave log record per date so days match bar colors and support tap-to-inspect
+    const dayLogMap: Record<string, LeaveLog> = {};
     personLogs.forEach((r) => {
       for (
         let d = new Date(r.f + 'T00:00:00'), e = new Date(r.to + 'T00:00:00');
-        d <= e;
+        d <= e && !Number.isNaN(d.getTime()) && !Number.isNaN(e.getTime());
         d.setDate(d.getDate() + 1)
       ) {
-        dayMap[dateToStr(d)] = r.t;
+        dayLogMap[dateToStr(d)] = r;
       }
     });
+    const selectedLog = selectedDayKey ? dayLogMap[selectedDayKey] : undefined;
 
     const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
     const firstWeekday = new Date(calYear, calMonth, 1).getDay();
@@ -126,33 +134,15 @@ export function ProfileTab({
                 className="sm p"
                 onClick={() => onAddLeaveShortcut(p)}
               >
-                ➕ {tr(lang, 'addL')}
+                <Plus size={14} strokeWidth={2.5} aria-hidden="true" />
+                <span>{tr(lang, 'addL')}</span>
               </button>
             </div>
           ) : null}
 
           <LeaveBar label={tr(lang, 'cl')} used={p.cl} max={CL_LIMIT} type="cl" lang={lang} />
           <LeaveBar label={tr(lang, 'ml')} used={p.ml} max={ML_LIMIT} type="ml" lang={lang} />
-
-          <div className="lv">
-            <div className="h">
-              <span>
-                {tr(lang, 'ab')} {tr(lang, 'days')}
-              </span>
-              <b style={{ color: p.ab ? 'var(--ab)' : 'var(--tx)' }}>{fmtNum(p.ab, lang)}</b>
-            </div>
-          </div>
-
-          <div style={{ marginTop: 14 }}>
-            <b>{tr(lang, 'leaves')}</b>
-            {personLogs.length ? (
-              personLogs.slice(0, 8).map((r) => <LeaveEntryCard key={r.id} log={r} lang={lang} />)
-            ) : (
-              <div className="m" style={{ marginTop: 6 }}>
-                {tr(lang, 'noLeave')}
-              </div>
-            )}
-          </div>
+          <AbsentBar label={tr(lang, 'ab')} count={p.ab} lang={lang} />
           </div>
 
           <div className="pr-cal-col">
@@ -190,18 +180,57 @@ export function ProfileTab({
             {Array.from({ length: daysInMonth }, (_, i) => {
               const d = i + 1;
               const key = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-              const lt = dayMap[key];
+              const rec = dayLogMap[key];
+              const isToday = key === today;
+              const isSel = Boolean(rec && selectedDayKey === key);
+              if (rec) {
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    className={`cal-btn l${isToday ? ' t' : ''}${isSel ? ' sel' : ''}`}
+                    style={{ '--k': LEAVE_COLORS[rec.t] } as CSSProperties}
+                    aria-pressed={isSel}
+                    aria-label={`${formatShortDate(key, lang)} · ${tr(lang, rec.t)}`}
+                    onClick={() => setSelectedDayKey((cur) => (cur === key ? '' : key))}
+                  >
+                    {fmtNum(d, lang)}
+                  </button>
+                );
+              }
               return (
-                <span
-                  key={key}
-                  className={`${lt ? 'l' : ''} ${key === today ? 't' : ''}`}
-                  style={lt ? ({ '--k': LEAVE_COLORS[lt] } as CSSProperties) : undefined}
-                >
+                <span key={key} className={isToday ? 't' : ''}>
                   {fmtNum(d, lang)}
                 </span>
               );
             })}
           </div>
+
+          <div className="cal-legend" aria-label={tr(lang, 'leaves')}>
+            {(['cl', 'ml', 'ab'] as const).map((k) => (
+              <span key={k} className="cal-legend-item">
+                <i
+                  className="cal-swatch"
+                  style={{ '--k': LEAVE_COLORS[k] } as CSSProperties}
+                  aria-hidden="true"
+                />
+                <span>{tr(lang, k)}</span>
+              </span>
+            ))}
+          </div>
+
+          {selectedLog ? (
+            <div
+              className="cal-detail"
+              role="status"
+              style={{ '--k': LEAVE_COLORS[selectedLog.t] } as CSSProperties}
+            >
+              <b>{tr(lang, selectedLog.t)}</b> · {formatShortDate(selectedLog.f, lang)}
+              {selectedLog.to !== selectedLog.f ? ` – ${formatShortDate(selectedLog.to, lang)}` : ''} ·{' '}
+              {fmtNum(selectedLog.d, lang)}{' '}
+              {lang === 'bn' ? tr(lang, 'days') : selectedLog.d === 1 ? 'day' : tr(lang, 'days')}
+            </div>
+          ) : null}
 
           </div>
         </div>

@@ -307,6 +307,8 @@ export function DashboardTab({
               <div className="tape-detail-list">
                 {selectedTapeDay.dayLogs.map((r) => {
                   const pName = nameOf(r.pid);
+                  const dayUnit =
+                    lang === 'bn' ? tr(lang, 'days') : r.d === 1 ? 'day' : tr(lang, 'days');
                   return (
                     <button
                       key={r.id}
@@ -319,12 +321,14 @@ export function DashboardTab({
                         <span className="feed-title">{pName}</span>
                         <span className="feed-sub">
                           {formatShortDate(r.f, lang)}
-                          {r.to !== r.f ? ` – ${formatShortDate(r.to, lang)}` : ''}
+                          {r.to !== r.f ? ` – ${formatShortDate(r.to, lang)}` : ''} ·{' '}
+                          {fmtNum(r.d, lang)} {dayUnit}
                         </span>
                       </div>
                       <span className="feed-right" style={{ color: LEAVE_COLORS[r.t] }}>
                         {tr(lang, r.t)}
                       </span>
+                      <ChevronRight size={14} style={{ color: 'var(--mut)', flex: 'none' }} />
                     </button>
                   );
                 })}
@@ -437,42 +441,6 @@ export function DashboardTab({
                   ) : null}
                 </div>
               ))}
-            </section>
-          ) : null}
-
-          {onLeaveToday.length ? (
-            <section className="ov-section">
-              <div className="sec-head">
-                <h3>{tr(lang, 'kOn')}</h3>
-                <span>{fmtNum(onLeaveToday.length, lang)}</span>
-              </div>
-              <div className="feed-list">
-                {onLeaveToday.map((r) => {
-                  const pName = nameOf(r.pid);
-                  return (
-                    <button
-                      key={r.id}
-                      type="button"
-                      className="feed-row"
-                      onClick={() => onOpenPerson(r.pid)}
-                    >
-                      <ButtonAvatar name={pName} size="sm" />
-                      <div className="feed-main">
-                        <span className="feed-title">{pName}</span>
-                        <span className="feed-sub">
-                          {formatShortDate(r.f, lang)}
-                          {r.to !== r.f ? ` – ${formatShortDate(r.to, lang)}` : ''} ·{' '}
-                          {fmtNum(r.d, lang)} {tr(lang, 'days')}
-                        </span>
-                      </div>
-                      <span className="feed-right" style={{ color: LEAVE_COLORS[r.t] }}>
-                        {tr(lang, r.t)}
-                      </span>
-                      <ChevronRight size={14} style={{ color: 'var(--mut)', flex: 'none' }} />
-                    </button>
-                  );
-                })}
-              </div>
             </section>
           ) : null}
 

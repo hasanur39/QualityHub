@@ -39,8 +39,12 @@ function nextMonotonicTimestamp(prevUpd?: string, nowMs: number = Date.now()): s
   return nowIso;
 }
 
-function parseCloudDataForServer(raw: unknown): QualityHubData | null {
-  if (raw == null) return null;
+function isValidFloorNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 500;
+}
+
+function parseCloudDataForServer(raw: unknown, depth: number = 0): QualityHubData | null {
+  if (raw == null || depth > 6) return null;
   let candidate: unknown = raw;
   if (typeof candidate === 'string') {
     const trimmed = candidate.trim();
@@ -55,7 +59,7 @@ function parseCloudDataForServer(raw: unknown): QualityHubData | null {
   const record = candidate as Record<string, unknown>;
   for (const wrapperKey of ['data', 'state', 'payload', 'result']) {
     if (record[wrapperKey] !== undefined && !record.sections && !record.teams) {
-      return parseCloudDataForServer(record[wrapperKey]);
+      return parseCloudDataForServer(record[wrapperKey], depth + 1);
     }
   }
   const hasSections = Array.isArray(record.sections) && record.sections.length > 0;
@@ -456,7 +460,7 @@ export function createApp() {
   // Issue a short-lived HMAC Bearer session token held strictly in browser JS memory
   app.post('/api/auth/session', async (req, res) => {
     const { role, rsec = '', rfl = 0, pin } = req.body ?? {};
-    if (!isValidRole(role) || typeof rsec !== 'string' || typeof rfl !== 'number' || typeof pin !== 'string') {
+    if (!isValidRole(role) || typeof rsec !== 'string' || !isValidFloorNumber(rfl) || typeof pin !== 'string') {
       res.status(400).json({ error: 'Invalid login payload' });
       return;
     }
@@ -517,7 +521,7 @@ export function createApp() {
     }
 
     const { targetRole, rsec = '', rfl = 0, email } = req.body ?? {};
-    if (!isValidRole(targetRole) || typeof rsec !== 'string' || typeof rfl !== 'number' || typeof email !== 'string') {
+    if (!isValidRole(targetRole) || typeof rsec !== 'string' || !isValidFloorNumber(rfl) || typeof email !== 'string') {
       res.status(400).json({ error: 'Invalid recovery email request.' });
       return;
     }
@@ -540,7 +544,7 @@ export function createApp() {
   // Request a 6-digit OTP sent strictly to the encrypted recovery email (never exposed to browser)
   app.post('/api/auth/otp/request', async (req, res) => {
     const { role, rsec = '', rfl = 0, encEmail: clientEncEmail = '' } = req.body ?? {};
-    if (!isValidRole(role) || typeof rsec !== 'string' || typeof rfl !== 'number') {
+    if (!isValidRole(role) || typeof rsec !== 'string' || !isValidFloorNumber(rfl)) {
       res.status(400).json({ error: 'Invalid role selection.' });
       return;
     }
@@ -581,7 +585,9 @@ export function createApp() {
       ? getRolePinAndEncEmailFromData(cloudData, role, rsec, rfl)
       : null;
 
-    const encToken = cloudRoleInfo?.encEmail || (typeof clientEncEmail === 'string' ? clientEncEmail : '');
+    const safeClientEnc =
+      typeof clientEncEmail === 'string' && clientEncEmail.length <= 2048 ? clientEncEmail : '';
+    const encToken = cloudRoleInfo?.encEmail || safeClientEnc;
     let recipientEmail = encToken ? decryptRecoveryEmail(encToken, scopeKey, getEmailEncKey()) : null;
 
     if (!recipientEmail && role === 'master') {
@@ -625,7 +631,7 @@ export function createApp() {
     if (
       !isValidRole(role) ||
       typeof rsec !== 'string' ||
-      typeof rfl !== 'number' ||
+      !isValidFloorNumber(rfl) ||
       typeof otp !== 'string' ||
       typeof newPin !== 'string'
     ) {

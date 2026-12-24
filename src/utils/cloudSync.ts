@@ -29,8 +29,8 @@ export function nextMonotonicTimestamp(prevUpd?: string, nowMs: number = Date.no
   return nowIso;
 }
 
-export function parseCloudPayload(raw: unknown): QualityHubData | null {
-  if (raw == null) return null;
+export function parseCloudPayload(raw: unknown, depth: number = 0): QualityHubData | null {
+  if (raw == null || depth > 6) return null;
   let candidate: unknown = raw;
 
   if (typeof candidate === 'string') {
@@ -48,7 +48,7 @@ export function parseCloudPayload(raw: unknown): QualityHubData | null {
 
   for (const wrapperKey of ['data', 'state', 'payload', 'result']) {
     if (record[wrapperKey] !== undefined && !record.sections && !record.teams) {
-      return parseCloudPayload(record[wrapperKey]);
+      return parseCloudPayload(record[wrapperKey], depth + 1);
     }
   }
 

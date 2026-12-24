@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Clock } from 'lucide-react';
 import type { ClockStyle, Lang } from '../types';
-import { WEEKDAYS_SHORT, fmtNum, tr } from '../i18n/translations';
-import { getLocale } from '../utils/date';
+import { fmtNum, tr } from '../i18n/translations';
+import { formatDateDMY, getLocale } from '../utils/date';
 import {
   WEATHER_REFRESH_MS,
   buildClockAtmosphereDisplay,
@@ -77,17 +77,10 @@ export function ClockCard({ lang, online, clockStyle, onToggleClockStyle }: Cloc
 
   const hmText = fmtNum(`${h12}:${min}`, lang);
   const secText = fmtNum(sec, lang);
-  const dd = `${fmtNum(
-    `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}`,
-    lang,
-  )} ${WEEKDAYS_SHORT[lang][now.getDay()]}`;
+  const dd = formatDateDMY(now, lang);
 
-  const fullDate = now.toLocaleDateString(loc, {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  });
+  const weekdayLong = now.toLocaleDateString(loc, { weekday: 'long' });
+  const fullDate = `${formatDateDMY(now, lang)} · ${weekdayLong}`;
 
   const wx = buildClockAtmosphereDisplay(now, weather, online, lang);
   const vibe = resolveClockVibe(now, wx, weather);
@@ -194,7 +187,7 @@ export function ClockCard({ lang, online, clockStyle, onToggleClockStyle }: Cloc
                 <text
                   x="60"
                   y="42"
-                  fontSize="8.8"
+                  fontSize="8.2"
                   fontWeight="700"
                   fontFamily="var(--font-body)"
                   fill="var(--hero-mut)"

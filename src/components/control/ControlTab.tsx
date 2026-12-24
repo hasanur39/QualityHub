@@ -1,4 +1,5 @@
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronDown, ChevronUp, Pencil, Trash2 } from 'lucide-react';
 import type {
   ControlSubTab,
   Lang,
@@ -15,7 +16,7 @@ import type {
   TeamKey,
 } from '../../types';
 import { GAS_CODE_TEMPLATE } from '../../data/gasOtpTemplate';
-import { POST_OPTIONS, TEAM_KEYS } from '../../data/initialData';
+import { CL_LIMIT, ML_LIMIT, POST_OPTIONS, TEAM_KEYS } from '../../data/initialData';
 import { fmtNum, tr } from '../../i18n/translations';
 import { QualitySelect } from '../QualitySelect';
 import { hashPinSecure, needsHashUpgrade, verifyPin } from '../../utils/crypto';
@@ -42,6 +43,7 @@ import {
   verifyOtpViaApi,
 } from '../../utils/authSecurity';
 import { formatFullDate, formatShortDate, todayStr } from '../../utils/date';
+import { DmyDateInput } from '../DmyDateInput';
 import {
   applyLeaveEntry,
   autoAllocatePosts,
@@ -69,7 +71,7 @@ import {
   downloadStandaloneHtmlDetailed,
   isStandaloneRuntimeEnvironment,
 } from '../../utils/standaloneDownload';
-import { LEAVE_COLORS, LeaveEntryCard } from '../CommonBlocks';
+import { AbsentBar, LEAVE_COLORS, LeaveBar } from '../CommonBlocks';
 import { ControlNightSubtab, type NightDraftHandle } from './ControlNightSubtab';
 import { ProfileFormFields } from './ProfileFormFields';
 
@@ -159,6 +161,7 @@ export function ControlTab({
   const [editLogType, setEditLogType] = useState<LeaveType>('cl');
   const [editLogFrom, setEditLogFrom] = useState('');
   const [editLogTo, setEditLogTo] = useState('');
+  const [showAllLogs, setShowAllLogs] = useState(false);
   const [confirmDeletePersonId, setConfirmDeletePersonId] = useState('');
   const [addMsg, setAddMsg] = useState('');
   const [addPersonLine, setAddPersonLine] = useState<number>(0);
@@ -305,6 +308,7 @@ export function ControlTab({
     const today = todayStr();
     prevTodayRef.current = today;
     setEditingLogId('');
+    setShowAllLogs(false);
     setLeaveMsg('');
     setPostMsg('');
     setPostLineFilter('all');
@@ -315,6 +319,10 @@ export function ControlTab({
     setLeaveFrom(today);
     setLeaveTo(today);
   }, [section.id, ct]);
+
+  useEffect(() => {
+    setShowAllLogs(false);
+  }, [selectedPersonId]);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -855,6 +863,11 @@ export function ControlTab({
     if (!isMaster) return;
     const f = e.target.files?.[0];
     if (!f) return;
+    if (f.size > 5 * 1024 * 1024) {
+      setImportMsg(lang === 'bn' ? '⚠ ফাইলটি অনেক বড় (সর্বোচ্চ ৫ এমবি)' : '⚠ Backup file is too large (max 5 MB).');
+      setImportArmed(false);
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       const text = String(reader.result || '');
@@ -867,6 +880,10 @@ export function ControlTab({
       );
       setImportArmed(false);
     };
+    reader.onerror = () => {
+      setImportMsg(tr(lang, 'impBad'));
+      setImportArmed(false);
+    };
     reader.readAsText(f);
   };
 
@@ -875,6 +892,15 @@ export function ControlTab({
     const raw = importPasteText.trim() || importFileText.trim();
     if (!raw) {
       setImportMsg(tr(lang, 'impBad'));
+      setImportArmed(false);
+      return;
+    }
+    if (isEncryptedBackupEnvelope(raw) && !importDecryptPass.trim()) {
+      setImportMsg(
+        lang === 'bn'
+          ? '⚠ এনক্রিপ্টেড ব্যাকআপ খুলতে পাসওয়ার্ড দিন'
+          : '⚠ Enter the backup password to decrypt this file.',
+      );
       setImportArmed(false);
       return;
     }
@@ -970,6 +996,11 @@ export function ControlTab({
                 </button>
               ) : null}
             </div>
+            <div style={{ marginBottom: 8 }}>
+              <LeaveBar label={tr(lang, 'cl')} used={selectedPerson.cl} max={CL_LIMIT} type="cl" lang={lang} />
+              <LeaveBar label={tr(lang, 'ml')} used={selectedPerson.ml} max={ML_LIMIT} type="ml" lang={lang} />
+              <AbsentBar label={tr(lang, 'ab')} count={selectedPerson.ab} lang={lang} />
+            </div>
             <div className="f">
               <select
                 id="lt"
@@ -986,12 +1017,11 @@ export function ControlTab({
                   <label className="m" htmlFor="lf">
                     {tr(lang, 'from')}
                   </label>
-                  <input
+                  <DmyDateInput
                     id="lf"
-                    type="date"
+                    lang={lang}
                     value={leaveFrom}
-                    onChange={(e) => {
-                      const val = e.target.value;
+                    onChange={(val) => {
                       setLeaveFrom(val);
                       if (val && (!leaveTo || leaveTo < val)) setLeaveTo(val);
                       if (leaveMsg) setLeaveMsg('');
@@ -1002,12 +1032,13 @@ export function ControlTab({
                   <label className="m" htmlFor="lto">
                     {tr(lang, 'to')}
                   </label>
-                  <input
+                  <DmyDateInput
                     id="lto"
-                    type="date"
+                    lang={lang}
+                    min={leaveFrom || undefined}
                     value={leaveTo}
-                    onChange={(e) => {
-                      setLeaveTo(e.target.value);
+                    onChange={(val) => {
+                      setLeaveTo(val);
                       if (leaveMsg) setLeaveMsg('');
                     }}
                   />
@@ -1037,115 +1068,184 @@ export function ControlTab({
               {leaveMsg ? <div className="bad">{leaveMsg}</div> : null}
             </div>
 
-            {activeTeam.log
-              .filter((r) => r.pid === selectedPerson.id)
-              .slice(0, 8)
-              .map((r) =>
-                editingLogId === r.id ? (
-                  <div
-                    key={r.id}
-                    className="en"
-                    style={{ '--k': LEAVE_COLORS[r.t] } as React.CSSProperties}
-                  >
-                    <div className="f">
-                      <select
-                        value={editLogType}
-                        onChange={(e) => setEditLogType(e.target.value as LeaveType)}
-                      >
-                        {(['cl', 'ml', 'ab'] as const).map((k) => (
-                          <option key={k} value={k}>
-                            {tr(lang, k)}
-                          </option>
-                        ))}
-                      </select>
-                      <div className="f2">
-                        <input
-                          type="date"
-                          value={editLogFrom}
-                          onChange={(e) => {
-                            const val = e.target.value;
-                            setEditLogFrom(val);
-                            if (val && (!editLogTo || editLogTo < val)) setEditLogTo(val);
-                          }}
-                        />
-                        <input
-                          type="date"
-                          value={editLogTo}
-                          onChange={(e) => setEditLogTo(e.target.value)}
-                        />
-                      </div>
-                      <div className="row">
-                        <button
-                          type="button"
-                          className="sm p"
-                          onClick={() => {
-                            const updated = updateLeaveEntry(
-                              activeTeam,
-                              r.id,
-                              editLogType,
-                              editLogFrom,
-                              editLogTo || editLogFrom,
-                            );
-                            if (!updated) {
-                              setLeaveMsg(tr(lang, 'chk'));
-                              return;
-                            }
-                            void publishStatus(updateCurrentTeam(() => updated));
-                            setEditingLogId('');
-                            setLeaveMsg('');
-                          }}
-                        >
-                          {tr(lang, 'save')}
-                        </button>
-                        <button
-                          type="button"
-                          className="sm"
-                          onClick={() => setEditingLogId('')}
-                        >
-                          {tr(lang, 'cancel')}
-                        </button>
-                        <button
-                          type="button"
-                          className="sm d"
-                          onClick={() => {
-                            void publishStatus(updateCurrentTeam((tm) => removeLeaveEntry(tm, r.id)));
-                            setEditingLogId('');
-                          }}
-                        >
-                          ✖ {tr(lang, 'rm')}
-                        </button>
-                      </div>
-                    </div>
+            {(() => {
+              const personLogs = activeTeam.log.filter((r) => r.pid === selectedPerson.id);
+              if (!personLogs.length) return null;
+              const compactLimit = 3;
+              const editingIndex = editingLogId
+                ? personLogs.findIndex((r) => r.id === editingLogId)
+                : -1;
+              const isExpanded = showAllLogs || editingIndex >= compactLimit;
+              const visibleLogs = isExpanded ? personLogs : personLogs.slice(0, compactLimit);
+              return (
+                <div className="lv-log-wrap">
+                  <div className="lv-log-head">
+                    <span>{tr(lang, 'leaves')}</span>
+                    <span className="lv-log-count">{fmtNum(personLogs.length, lang)}</span>
                   </div>
-                ) : (
-                  <div key={r.id}>
-                    <LeaveEntryCard log={r} lang={lang} />
-                    <div className="row" style={{ marginTop: 4 }}>
-                      <button
-                        type="button"
-                        className="sm"
-                        onClick={() => {
-                          setEditingLogId(r.id);
-                          setEditLogType(r.t);
-                          setEditLogFrom(r.f);
-                          setEditLogTo(r.to);
-                        }}
-                      >
-                        ✏ {tr(lang, 'editS')}
-                      </button>
-                      <button
-                        type="button"
-                        className="d sm"
-                        onClick={() =>
-                          void publishStatus(updateCurrentTeam((tm) => removeLeaveEntry(tm, r.id)))
-                        }
-                      >
-                        ✖ {tr(lang, 'rm')}
-                      </button>
-                    </div>
+                  <div className="lv-log-list">
+                    {visibleLogs.map((r) =>
+                      editingLogId === r.id ? (
+                        <div
+                          key={r.id}
+                          className="en lv-log-edit"
+                          style={{ '--k': LEAVE_COLORS[r.t] } as React.CSSProperties}
+                        >
+                          <div className="f">
+                            <select
+                              value={editLogType}
+                              onChange={(e) => setEditLogType(e.target.value as LeaveType)}
+                            >
+                              {(['cl', 'ml', 'ab'] as const).map((k) => (
+                                <option key={k} value={k}>
+                                  {tr(lang, k)}
+                                </option>
+                              ))}
+                            </select>
+                            <div className="f2">
+                              <DmyDateInput
+                                lang={lang}
+                                ariaLabel={tr(lang, 'from')}
+                                value={editLogFrom}
+                                onChange={(val) => {
+                                  setEditLogFrom(val);
+                                  if (val && (!editLogTo || editLogTo < val)) setEditLogTo(val);
+                                }}
+                              />
+                              <DmyDateInput
+                                lang={lang}
+                                ariaLabel={tr(lang, 'to')}
+                                min={editLogFrom || undefined}
+                                value={editLogTo}
+                                onChange={(val) => setEditLogTo(val)}
+                              />
+                            </div>
+                            <div className="row">
+                              <button
+                                type="button"
+                                className="sm p"
+                                onClick={() => {
+                                  const updated = updateLeaveEntry(
+                                    activeTeam,
+                                    r.id,
+                                    editLogType,
+                                    editLogFrom,
+                                    editLogTo || editLogFrom,
+                                  );
+                                  if (!updated) {
+                                    setLeaveMsg(tr(lang, 'chk'));
+                                    return;
+                                  }
+                                  void publishStatus(updateCurrentTeam(() => updated));
+                                  setEditingLogId('');
+                                  setLeaveMsg('');
+                                }}
+                              >
+                                {tr(lang, 'save')}
+                              </button>
+                              <button
+                                type="button"
+                                className="sm"
+                                onClick={() => setEditingLogId('')}
+                              >
+                                {tr(lang, 'cancel')}
+                              </button>
+                              <button
+                                type="button"
+                                className="sm d"
+                                onClick={() => {
+                                  void publishStatus(
+                                    updateCurrentTeam((tm) => removeLeaveEntry(tm, r.id)),
+                                  );
+                                  setEditingLogId('');
+                                }}
+                              >
+                                ✖ {tr(lang, 'rm')}
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        <div
+                          key={r.id}
+                          className="lv-log-row"
+                          style={{ '--k': LEAVE_COLORS[r.t] } as React.CSSProperties}
+                        >
+                          <div className="lv-log-info">
+                            <b>{tr(lang, r.t)}</b>
+                            <span className="lv-log-sep" aria-hidden="true">
+                              ·
+                            </span>
+                            <span className="lv-log-date">
+                              {formatShortDate(r.f, lang)}
+                              {r.to !== r.f ? ` – ${formatShortDate(r.to, lang)}` : ''}
+                            </span>
+                            <span className="lv-log-sep" aria-hidden="true">
+                              ·
+                            </span>
+                            <span className="lv-log-days">
+                              {fmtNum(r.d, lang)}{' '}
+                              {lang === 'bn'
+                                ? tr(lang, 'days')
+                                : r.d === 1
+                                  ? 'day'
+                                  : tr(lang, 'days')}
+                            </span>
+                          </div>
+                          <div className="lv-log-actions">
+                            <button
+                              type="button"
+                              className="lv-log-icon-btn"
+                              aria-label={`${tr(lang, 'editS')} ${tr(lang, r.t)} ${formatShortDate(r.f, lang)}`}
+                              title={tr(lang, 'editS')}
+                              onClick={() => {
+                                setEditingLogId(r.id);
+                                setEditLogType(r.t);
+                                setEditLogFrom(r.f);
+                                setEditLogTo(r.to);
+                              }}
+                            >
+                              <Pencil size={13} strokeWidth={2.2} aria-hidden="true" />
+                            </button>
+                            <button
+                              type="button"
+                              className="lv-log-icon-btn is-del"
+                              aria-label={`${tr(lang, 'rm')} ${tr(lang, r.t)} ${formatShortDate(r.f, lang)}`}
+                              title={tr(lang, 'rm')}
+                              onClick={() =>
+                                void publishStatus(
+                                  updateCurrentTeam((tm) => removeLeaveEntry(tm, r.id)),
+                                )
+                              }
+                            >
+                              <Trash2 size={13} strokeWidth={2.2} aria-hidden="true" />
+                            </button>
+                          </div>
+                        </div>
+                      ),
+                    )}
                   </div>
-                ),
-              )}
+                  {personLogs.length > compactLimit && editingIndex < compactLimit ? (
+                    <button
+                      type="button"
+                      className="lv-log-toggle"
+                      onClick={() => setShowAllLogs((prev) => !prev)}
+                    >
+                      <span>
+                        {showAllLogs
+                          ? tr(lang, 'showLess')
+                          : `${tr(lang, 'showAll')} (${fmtNum(personLogs.length, lang)})`}
+                      </span>
+                      {showAllLogs ? (
+                        <ChevronUp size={14} strokeWidth={2.3} aria-hidden="true" />
+                      ) : (
+                        <ChevronDown size={14} strokeWidth={2.3} aria-hidden="true" />
+                      )}
+                    </button>
+                  ) : null}
+                </div>
+              );
+            })()}
           </div>
 
           <div className="c">
@@ -1506,6 +1606,7 @@ export function ControlTab({
     const unassignedCount = activeTeam.people.filter(
       (p) => p.line !== CONTROLLER_LINE && !(p.line > 0),
     ).length;
+    const ctrlCount = activeTeam.people.filter((p) => p.line === CONTROLLER_LINE).length;
     const filteredPeople = activeTeam.people.filter((p) => {
       if (postLineFilter === 'all') return true;
       if (postLineFilter === 'unassigned') return p.line !== CONTROLLER_LINE && !(p.line > 0);
@@ -1565,6 +1666,15 @@ export function ControlTab({
                 </button>
               );
             })}
+            {ctrlCount > 0 ? (
+              <button
+                type="button"
+                className={`chip ${postLineFilter === 'ctrl' ? 'on' : ''}`}
+                onClick={() => setPostLineFilter('ctrl')}
+              >
+                {tr(lang, 'controller')} ({fmtNum(ctrlCount, lang)})
+              </button>
+            ) : null}
           </div>
         ) : null}
 
@@ -1915,7 +2025,7 @@ export function ControlTab({
                   const a = +lineDraft0;
                   const b = +lineDraft1;
                   const old = activeTeam.lines;
-                  if (a > 0 && b > 0 && a !== b) {
+                  if (Number.isInteger(a) && Number.isInteger(b) && a > 0 && b > 0 && a !== b) {
                     const ok = await updateCurrentTeam((tm) => {
                       const next = structuredClone(tm);
                       next.people.forEach((q) => {
@@ -2152,14 +2262,26 @@ export function ControlTab({
       if (!isMaster) return;
       const f = e.target.files?.[0];
       if (!f) return;
+      if (!f.type.startsWith('image/') || f.size > 5 * 1024 * 1024) {
+        setTmsg(
+          lang === 'bn'
+            ? '⚠ সঠিক ছবি ফাইল দিন (সর্বোচ্চ ৫ এমবি)'
+            : '⚠ Please select a valid image file (max 5 MB).',
+        );
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
         img.onload = async () => {
+          if (!img.width || !img.height) {
+            setTmsg(lang === 'bn' ? '⚠ ছবিটি পড়া যায়নি' : '⚠ Could not read image.');
+            return;
+          }
           const w = Math.min(520, img.width);
           const canvas = document.createElement('canvas');
           canvas.width = w;
-          canvas.height = Math.round((img.height * w) / img.width);
+          canvas.height = Math.max(1, Math.round((img.height * w) / img.width));
           canvas.getContext('2d')?.drawImage(img, 0, 0, canvas.width, canvas.height);
           let u = canvas.toDataURL('image/png');
           if (u.length > 400000) u = canvas.toDataURL('image/jpeg', 0.9);
@@ -2169,7 +2291,13 @@ export function ControlTab({
           }));
           setTmsg(ok ? '✔ ' + tr(lang, 'saved') : '⚠ ' + tr(lang, 'savedOffline'));
         };
+        img.onerror = () => {
+          setTmsg(lang === 'bn' ? '⚠ ছবিটি পড়া যায়নি' : '⚠ Could not read image.');
+        };
         img.src = String(reader.result || '');
+      };
+      reader.onerror = () => {
+        setTmsg(lang === 'bn' ? '⚠ ফাইল পড়া যায়নি' : '⚠ Could not read file.');
       };
       reader.readAsDataURL(f);
     };
@@ -2397,8 +2525,11 @@ export function ControlTab({
                         setTmsg('⚠ ' + tr(lang, 'chk'));
                         return;
                       }
+                      const parsedFl = Number(draft.floor);
                       const flNum =
-                        draft.floor === '' || isNaN(+draft.floor) ? s.floor : +draft.floor;
+                        draft.floor === '' || !Number.isFinite(parsedFl)
+                          ? s.floor
+                          : Math.max(0, Math.floor(parsedFl));
                       const ok = await onMutateData((prev) => {
                         const next = structuredClone(prev);
                         const x = next.sections.find((z) => z.id === s.id);
@@ -2496,8 +2627,11 @@ export function ControlTab({
                     return;
                   }
                   const id = 's' + makeId();
+                  const parsedFl = Number(newSecFloor);
                   const fl =
-                    newSecFloor === '' || isNaN(+newSecFloor) ? section.floor : +newSecFloor;
+                    newSecFloor === '' || !Number.isFinite(parsedFl)
+                      ? section.floor
+                      : Math.max(0, Math.floor(parsedFl));
                   const fac = newSecFactory || (data.brand.factories && data.brand.factories[0]) || '';
                   const ok = await onMutateData((prev) => {
                     const next = structuredClone(prev);
@@ -3155,11 +3289,16 @@ export function ControlTab({
       addPersonDraft.m.trim() ||
       (addPersonDraft.m2 || '').trim() ||
       addPersonDraft.ds.trim() ||
+      addPersonDraft.j ||
+      addPersonLine !== 0 ||
       bulkText.trim()
     ) {
       items.push(tr(lang, 'addQualityTab'));
     }
-    if (selectedPerson && profileDiffers(editPersonDraft, selectedPerson)) {
+    if (
+      selectedPerson &&
+      (profileDiffers(editPersonDraft, selectedPerson) || editPersonLine !== selectedPerson.line)
+    ) {
       items.push(`${tr(lang, 'edit')} (${selectedPerson.n})`);
     }
     if (nightDraftRef.current?.hasDirty()) {
@@ -3213,6 +3352,7 @@ export function ControlTab({
     setEditPersonMsg('');
     setTmsg('');
     setAddPersonDraft({ ...blankProfile(), dp: 'Finishing Quality', l: 'SSL, GENDA' });
+    setAddPersonLine(0);
     setEditPersonDraft(
       selectedPerson
         ? {
@@ -3234,7 +3374,7 @@ export function ControlTab({
     setNewFactoryName('');
     setNewSecName('');
     setSecDrafts({});
-    setQzCat('tape');
+    setQzCat('quality');
     setQzAns(0);
     setQzPrompt('');
     setQzOpts(['', '', '', '']);
@@ -3283,9 +3423,9 @@ export function ControlTab({
       }
 
       const promise = onMutateData((prev) => {
-        const next = structuredClone(prev);
-        const secObj = next.sections.find((s) => s.id === section.id);
-        const teamObj = secObj?.teams[ct];
+        let next = structuredClone(prev);
+        let secObj = next.sections.find((s) => s.id === section.id);
+        let teamObj = secObj?.teams[ct];
 
         if (teamObj && canEditTeamData(role, rsec, rfl, section, ct)) {
           if (addPersonDraft.n.trim()) {
@@ -3299,8 +3439,8 @@ export function ControlTab({
               dp: addPersonDraft.dp.trim(),
               l: addPersonDraft.l.trim(),
               j: addPersonDraft.j,
-              line: 0,
-              post: '',
+              line: addPersonLine,
+              post: addPersonLine === CONTROLLER_LINE ? CONTROLLER_POST : '',
               cl: 0,
               ml: 0,
               ab: 0,
@@ -3308,31 +3448,37 @@ export function ControlTab({
           }
 
           if (bulkText.trim()) {
-            bulkText.split('\n').forEach((line) => {
-              const [n = '', c = '', m = ''] = line.split(',');
-              if (n.trim()) {
-                teamObj.people.push({
-                  id: makeId(),
-                  n: n.trim(),
-                  c: c.trim(),
-                  m: m.trim(),
-                  ds: '',
-                  dp: 'Finishing Quality',
-                  l: 'SSL, GENDA',
-                  j: '',
-                  line: 0,
-                  post: '',
-                  cl: 0,
-                  ml: 0,
-                  ab: 0,
-                });
-              }
-            });
+            const entries = parseRosterInputText(bulkText);
+            if (entries.length) {
+              const scopedEntries = !isMgr
+                ? entries.map((e) => ({
+                    ...e,
+                    line:
+                      e.line !== undefined &&
+                      String(e.line).trim() !== '' &&
+                      teamObj!.lines.some((ln) => String(e.line).includes(String(ln)))
+                        ? e.line
+                        : teamObj!.lines[0] || 0,
+                  }))
+                : entries;
+              next = upsertStaffRoster(next, scopedEntries, {
+                sectionId: section.id,
+                defaultTeamKey: ct,
+              }).data;
+              secObj = next.sections.find((s) => s.id === section.id);
+              teamObj = secObj?.teams[ct];
+            }
           }
 
-          if (selectedPerson && profileDiffers(editPersonDraft, selectedPerson)) {
+          if (
+            teamObj &&
+            selectedPerson &&
+            (profileDiffers(editPersonDraft, selectedPerson) ||
+              editPersonLine !== selectedPerson.line)
+          ) {
             const pTarget = teamObj.people.find((q) => q.id === selectedPerson.id);
             if (pTarget && editPersonDraft.n.trim()) {
+              const prevLine = pTarget.line;
               pTarget.n = editPersonDraft.n.trim();
               pTarget.c = editPersonDraft.c.trim();
               pTarget.m = editPersonDraft.m.trim();
@@ -3341,8 +3487,28 @@ export function ControlTab({
               pTarget.dp = editPersonDraft.dp.trim();
               pTarget.l = editPersonDraft.l.trim();
               pTarget.j = editPersonDraft.j;
+              pTarget.line = editPersonLine;
+              if (editPersonLine === CONTROLLER_LINE) {
+                pTarget.post = CONTROLLER_POST;
+                teamObj.nd.order = teamObj.nd.order.filter((id) => id !== pTarget.id);
+              } else if (pTarget.post === CONTROLLER_POST) {
+                pTarget.post = '';
+              } else if (editPersonLine > 0 && pTarget.post && editPersonLine !== prevLine) {
+                const slotCap = POST_OPTIONS.find((o) => o[0] === pTarget.post)?.[3] || 1;
+                const count = teamObj.people.filter(
+                  (x) =>
+                    x.id !== pTarget.id &&
+                    x.line === editPersonLine &&
+                    x.post === pTarget.post,
+                ).length;
+                if (count >= slotCap) {
+                  pTarget.post = '';
+                }
+              }
             }
           }
+
+          if (!teamObj) return next;
 
           if (profileDiffers(ctrlDraft, activeTeam.ctrl) && (ctrlDraft.n.trim() || role === 'master')) {
             Object.assign(teamObj.ctrl, {
@@ -3361,7 +3527,7 @@ export function ControlTab({
             const a = +lineDraft0;
             const b = +lineDraft1;
             const old = teamObj.lines;
-            if (a > 0 && b > 0 && a !== b) {
+            if (Number.isInteger(a) && Number.isInteger(b) && a > 0 && b > 0 && a !== b) {
               teamObj.people.forEach((q) => {
                 if (q.line === old[0]) q.line = a;
                 else if (q.line === old[1]) q.line = b;
@@ -3412,7 +3578,11 @@ export function ControlTab({
             }
           }
           if (newSecName.trim()) {
-            const fl = newSecFloor === '' || isNaN(+newSecFloor) ? section.floor : +newSecFloor;
+            const parsedFl = Number(newSecFloor);
+            const fl =
+              newSecFloor === '' || !Number.isFinite(parsedFl)
+                ? section.floor
+                : Math.max(0, Math.floor(parsedFl));
             const fac = newSecFactory || (next.brand.factories && next.brand.factories[0]) || '';
             next.sections.push(
               fillSection({
@@ -3430,7 +3600,11 @@ export function ControlTab({
             const sTarget = next.sections.find((s) => s.id === sid);
             if (sTarget && sd.name.trim()) {
               sTarget.name = sd.name.trim();
-              const flNum = sd.floor === '' || isNaN(+sd.floor) ? sTarget.floor : +sd.floor;
+              const parsedFl = Number(sd.floor);
+              const flNum =
+                sd.floor === '' || !Number.isFinite(parsedFl)
+                  ? sTarget.floor
+                  : Math.max(0, Math.floor(parsedFl));
               sTarget.floor = flNum;
               sTarget.factory = sd.factory;
               if (!next.floors.some((f) => f.n === flNum)) next.floors.push(makeFloor(flNum));

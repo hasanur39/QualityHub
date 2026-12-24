@@ -247,7 +247,19 @@ export class OtpStore {
     return { ok: true, waitSec: 0 };
   }
 
+  private prune(now: number): void {
+    for (const [k, rec] of this.challenges) {
+      if (now >= rec.exp || rec.attemptsLeft <= 0) this.challenges.delete(k);
+    }
+    for (const [k, rate] of this.sendRates) {
+      if (now - rate.windowStart >= OTP_REQUEST_WINDOW_MS) this.sendRates.delete(k);
+    }
+  }
+
   public createChallenge(scopeKey: string, now: number = Date.now()): { otp: string; exp: number } {
+    if (this.challenges.size > 200 || this.sendRates.size > 200) {
+      this.prune(now);
+    }
     const otp = String(crypto.randomInt(100_000, 1_000_000));
     const salt = crypto.randomBytes(12).toString('hex');
     const exp = now + OTP_TTL_MS;
@@ -372,7 +384,17 @@ export function resolveListenOptions(
 }
 
 export class SessionRateLimiter {
-  private attempts = new Map<string, { fails: number; lockedUntil: number }>();
+  private static readonly STALE_MS = 15 * 60 * 1000;
+  private attempts = new Map<string, { fails: number; lockedUntil: number; lastFailAt: number }>();
+
+  private prune(now: number): void {
+    for (const [k, rec] of this.attempts) {
+      const lockExpired = !rec.lockedUntil || rec.lockedUntil <= now;
+      if (lockExpired && now - rec.lastFailAt >= SessionRateLimiter.STALE_MS) {
+        this.attempts.delete(k);
+      }
+    }
+  }
 
   public checkLockout(key: string, now: number = Date.now()): number {
     const rec = this.attempts.get(key);
@@ -384,13 +406,16 @@ export class SessionRateLimiter {
   }
 
   public recordFailure(key: string, now: number = Date.now()): number {
-    const cur = this.attempts.get(key) || { fails: 0, lockedUntil: 0 };
+    if (this.attempts.size > 200) {
+      this.prune(now);
+    }
+    const cur = this.attempts.get(key) || { fails: 0, lockedUntil: 0, lastFailAt: now };
     const fails = cur.fails + 1;
     let lockMs = 0;
     if (fails >= 8) lockMs = 120_000;
     else if (fails >= 5) lockMs = 30_000;
     const lockedUntil = lockMs ? now + lockMs : 0;
-    this.attempts.set(key, { fails, lockedUntil });
+    this.attempts.set(key, { fails, lockedUntil, lastFailAt: now });
     return lockMs ? Math.ceil(lockMs / 1000) : 0;
   }
 

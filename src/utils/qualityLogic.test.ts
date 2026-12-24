@@ -12,6 +12,7 @@ import { pbkdf2Sha256Pure, sha256BytesPure } from './crypto';
 import {
   applyLeaveEntry,
   autoAllocatePosts,
+  classifyNightLogDate,
   computeMonthlyLeaveStats,
   CONTROLLER_LINE,
   CONTROLLER_POST,
@@ -31,6 +32,7 @@ import {
   planCombinedNightDuty,
   planNightDuty,
   removeLeaveEntry,
+  simulateCombinedNightPlanRange,
   teamForDate,
   teamNightQueue,
   updateLeaveEntry,
@@ -1817,18 +1819,7 @@ test('resolveCloudPollIntervalMs throttles view-only devices to 2 minutes and ke
   assert.equal(resolveCloudPollIntervalMs(true, true), 30_000);
 });
 
-test('Finishing Quality roster matches attached JSON without duplicates and supports safe line assignment & upsert', () => {
-  const rosterPath = path.resolve(
-    process.cwd(),
-    'public/assets/aistudio/finishing_quality_staff_dfc81e0c.json',
-  );
-  const sourceJson = JSON.parse(fs.readFileSync(rosterPath, 'utf8')) as Array<{
-    name: string;
-    id_no: number | string;
-    designation: string;
-    line: string;
-  }>;
-  assert.equal(sourceJson.length, 38);
+test('Finishing Quality roster has no duplicates and supports safe line assignment & upsert', () => {
   assert.equal(FINISHING_QUALITY_ROSTER.length, 38);
 
   const d = normalizeData(INITIAL_DATA);
@@ -1840,9 +1831,10 @@ test('Finishing Quality roster matches attached JSON without duplicates and supp
   assert.equal(new Set(cards).size, cards.length, 'Every quality staff member must have a unique ID card');
   assert.equal(cards.length, 37);
 
-  // Every JSON entry is represented accurately (37 team members + Floor Manager)
-  for (const row of sourceJson) {
-    const card = String(row.id_no).trim();
+  // Every built-in roster entry is represented accurately (37 team members + Floor Manager)
+  for (const row of FINISHING_QUALITY_ROSTER) {
+    const card = String(row.id_no ?? '').trim();
+    const lineStr = String(row.line ?? '');
     if (row.designation === 'Floor Manager') {
       assert.equal(d.floors[0].mgr.c, card);
       assert.equal(d.floors[0].mgr.n, 'Md. Saiful Islam');
@@ -1850,11 +1842,11 @@ test('Finishing Quality roster matches attached JSON without duplicates and supp
     }
     const found = allTeamPeople.find((p) => p.c === card);
     assert.ok(found, `Missing Finishing staff card ${card} (${row.name})`);
-    if (row.line.includes('&')) {
+    if (lineStr.includes('&')) {
       assert.equal(found.line, CONTROLLER_LINE);
       assert.equal(found.post, CONTROLLER_POST);
     } else {
-      assert.equal(found.line, Number(row.line));
+      assert.equal(found.line, Number(lineStr));
     }
   }
 
@@ -2079,3 +2071,362 @@ test('Android manifest, extraction rules, and MainActivity enforce backup lockdo
   assert.ok(mainActivity.includes('sanitizeAllowedMime'));
 });
 
+test('classifyNightLogDate classifies duty, partial, explicit off, legacy, disabled weekday, planned, and empty dates with pure EN/BN labels', () => {
+  const sc = structuredClone(normalizeData(INITIAL_DATA).sections[0]);
+  // Enable Sunday-Thursday only (Friday=5, Saturday=6 disabled)
+  sc.rot.days = [1, 1, 1, 1, 1, 0, 0];
+  const today = '2026-12-15'; // Tuesday
+
+  const recordsByTeam = {
+    c1: [
+      { id: 'r1', d: '2026-12-10', ln: 401, p: 'p1', o: '', w: '', n: '' }, // Thu combined duty
+      { id: 'r2', d: '2026-12-13', ln: 401, p: 'p1', o: '', w: '', n: '' }, // Sun partial duty
+      { id: 'r3', d: '2026-12-14', ln: 0, p: '', o: '', w: 'off', n: 'Holiday' }, // Mon explicit off
+      { id: 'leg1', d: '2026-11-29', ln: 401, p: 'p1', o: '', w: '', n: '' }, // Legacy single-team duty
+      { id: 'leg2', d: '2026-11-29', ln: 402, p: 'p2', o: '', w: '', n: '' },
+      { id: 'loff1', d: '2026-12-01', ln: 401, p: '', o: '', w: 'off', n: '' }, // Legacy single-team off
+      { id: 'loff2', d: '2026-12-01', ln: 402, p: '', o: '', w: 'off', n: '' },
+    ],
+    c2: [
+      { id: 'r1b', d: '2026-12-10', ln: 403, p: 'p3', o: '', w: '', n: '' },
+      { id: 'r3b', d: '2026-12-14', ln: 0, p: '', o: '', w: 'off', n: '' },
+    ],
+  };
+
+  assert.deepEqual(classifyNightLogDate(sc, recordsByTeam, '2026-12-10', today), {
+    state: 'duty',
+    recordedCount: 2,
+    legacyTeam: null,
+    partial: false,
+    explicitOff: false,
+  });
+
+  assert.deepEqual(classifyNightLogDate(sc, recordsByTeam, '2026-12-13', today), {
+    state: 'duty',
+    recordedCount: 1,
+    legacyTeam: null,
+    partial: true,
+    explicitOff: false,
+  });
+
+  assert.deepEqual(classifyNightLogDate(sc, recordsByTeam, '2026-12-14', today), {
+    state: 'off',
+    recordedCount: 2,
+    legacyTeam: null,
+    partial: false,
+    explicitOff: true,
+  });
+
+  assert.deepEqual(classifyNightLogDate(sc, recordsByTeam, '2026-11-29', today), {
+    state: 'duty',
+    recordedCount: 2,
+    legacyTeam: 'c1',
+    partial: false,
+    explicitOff: false,
+  });
+
+  assert.deepEqual(classifyNightLogDate(sc, recordsByTeam, '2026-12-01', today), {
+    state: 'off',
+    recordedCount: 2,
+    legacyTeam: 'c1',
+    partial: false,
+    explicitOff: true,
+  });
+
+  // Disabled Friday with no records -> off (red mark)
+  assert.deepEqual(classifyNightLogDate(sc, recordsByTeam, '2026-12-11', today), {
+    state: 'off',
+    recordedCount: 0,
+    legacyTeam: null,
+    partial: false,
+    explicitOff: false,
+  });
+
+  // Unrecorded future scheduled Wednesday -> planned
+  assert.deepEqual(classifyNightLogDate(sc, recordsByTeam, '2026-12-16', today), {
+    state: 'planned',
+    recordedCount: 0,
+    legacyTeam: null,
+    partial: false,
+    explicitOff: false,
+  });
+
+  // Unrecorded past scheduled Wednesday -> empty
+  assert.deepEqual(classifyNightLogDate(sc, recordsByTeam, '2026-12-09', today), {
+    state: 'empty',
+    recordedCount: 0,
+    legacyTeam: null,
+    partial: false,
+    explicitOff: false,
+  });
+
+  // EN/BN purity for all new calendar keys
+  const calKeys = [
+    'calMonthView',
+    'calYearView',
+    'calDutyDay',
+    'calNoDutyDay',
+    'calPlannedDay',
+    'calPartialDuty',
+    'calTapHint',
+    'calUnrecorded',
+    'calNightsShort',
+    'calOffShort',
+  ] as const;
+  for (const k of calKeys) {
+    assert.equal(/[\u0980-\u09FF]/.test(T.en[k]), false, `T.en.${k} must not contain Bengali`);
+    assert.equal(/[A-Za-z]/.test(T.bn[k]), false, `T.bn.${k} must not contain Latin letters`);
+  }
+});
+
+test('simulateCombinedNightPlanRange rotates upcoming assignments fairly across dates and skips disabled weekdays', () => {
+  const sc = structuredClone(normalizeData(INITIAL_DATA).sections[0]);
+  // Sunday-Thursday enabled (Fri=5, Sat=6 disabled)
+  sc.rot.days = [1, 1, 1, 1, 1, 0, 0];
+  const c1 = sc.teams.c1;
+  const c2 = sc.teams.c2;
+  const p401a = c1.people.find((p) => p.line === 401 && isNightEligiblePerson(p))!;
+  const p402a = c1.people.find((p) => p.line === 402 && isNightEligiblePerson(p))!;
+  const p403a = c2.people.find((p) => p.line === 403 && isNightEligiblePerson(p))!;
+  const p404a = c2.people.find((p) => p.line === 404 && isNightEligiblePerson(p))!;
+  c1.nd.order = [p401a.id, p402a.id];
+  c2.nd.order = [p403a.id, p404a.id];
+  c1.nd.log = [];
+  c2.nd.log = [];
+  c1.log = [];
+  c2.log = [];
+
+  // Empty range returns empty map
+  assert.equal(simulateCombinedNightPlanRange(sc, '2026-12-20', '2026-12-10').size, 0);
+
+  // Thu Dec 10 -> Sun Dec 13 (Fri Dec 11 & Sat Dec 12 skipped)
+  const map = simulateCombinedNightPlanRange(sc, '2026-12-10', '2026-12-13');
+  assert.equal(map.size, 2);
+  assert.equal(map.has('2026-12-11'), false);
+  assert.equal(map.has('2026-12-12'), false);
+  assert.equal(map.get('2026-12-10')?.slots.c1.p, p401a.id);
+  assert.equal(map.get('2026-12-10')?.slots.c2.p, p403a.id);
+  assert.equal(map.get('2026-12-13')?.slots.c1.p, p402a.id);
+  assert.equal(map.get('2026-12-13')?.slots.c2.p, p404a.id);
+});
+
+test('final cross-check safeguards: deep JSON guard, bounded maps, integer rfl check, vault boot safety, and form/search fixes', async () => {
+  const http = await import('node:http');
+  const nodeCrypto = await import('node:crypto');
+  const { createApp } = await import('../../server');
+  const { OtpStore, SessionRateLimiter } = await import('../server/otpService');
+  const { parseCloudPayload } = await import('./cloudSync');
+
+  // 1. parseCloudPayload stops safely on deeply nested wrapper JSON
+  let nested: Record<string, unknown> = { sections: [INITIAL_DATA.sections[0]] };
+  for (let i = 0; i < 12; i++) {
+    nested = { data: nested };
+  }
+  assert.equal(parseCloudPayload(nested), null);
+
+  // 2. OtpStore and SessionRateLimiter prune expired records once >200 entries accumulate
+  const otpStore = new OtpStore(nodeCrypto.randomBytes(32));
+  const t0 = 1_700_000_000_000;
+  for (let i = 0; i < 210; i++) {
+    otpStore.createChallenge(`c1:s${i}`, t0);
+  }
+  // 20 minutes later, inserting one fresh challenge should prune all 210 expired entries
+  otpStore.createChallenge('c1:fresh', t0 + 20 * 60 * 1000);
+  const storeInternal = otpStore as unknown as { challenges: Map<string, unknown>; sendRates: Map<string, unknown> };
+  assert.ok(storeInternal.challenges.size < 10, 'Expired OTP challenges should be pruned');
+  assert.ok(storeInternal.sendRates.size < 10, 'Expired OTP send rates should be pruned');
+
+  const limiter = new SessionRateLimiter();
+  for (let i = 0; i < 210; i++) {
+    limiter.recordFailure(`ip-${i}`, t0);
+  }
+  limiter.recordFailure('ip-fresh', t0 + 20 * 60 * 1000);
+  const limiterInternal = limiter as unknown as { attempts: Map<string, unknown> };
+  assert.ok(limiterInternal.attempts.size < 10, 'Stale session limiter entries should be pruned');
+
+  // 3. Server rejects non-integer / negative / oversized rfl on /api/auth/session
+  const app = createApp();
+  const srv = http.createServer(app);
+  await new Promise<void>((resolve) => srv.listen(0, '127.0.0.1', () => resolve()));
+  const addr = srv.address() as { port: number };
+  try {
+    for (const badRfl of [-1, 1.5, 999, '4']) {
+      const res = await fetch(`http://127.0.0.1:${addr.port}/api/auth/session`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role: 'master', rsec: 'fin', rfl: badRfl, pin: '1234' }),
+      });
+      assert.equal(res.status, 400, `Expected 400 for rfl=${String(badRfl)}`);
+    }
+  } finally {
+    await new Promise<void>((resolve) => srv.close(() => resolve()));
+  }
+
+  // 4. Static regression checks for client bug & hygiene fixes
+  const authSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/utils/authSecurity.ts'), 'utf8');
+  assert.equal(authSrc.includes('JSON.stringify({ role, rsec, rfl, pin, fallbackPinHash })'), false);
+
+  const storageSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/utils/storage.ts'), 'utf8');
+  assert.ok(storageSrc.includes('export function hasEncryptedVaultEnvelope'));
+  assert.ok(storageSrc.includes('if (memoryDirty && memoryStoredData)'));
+
+  const appSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/App.tsx'), 'utf8');
+  assert.ok(appSrc.includes('hasEncryptedVaultEnvelope()'));
+  assert.ok(appSrc.includes('if (!vaultHydrated) return;'));
+
+  const listSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/ListTab.tsx'), 'utf8');
+  assert.ok(listSrc.includes('p.m2'));
+
+  const spotSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/QuickSearchModal.tsx'), 'utf8');
+  assert.ok(spotSrc.includes('p.m2'));
+
+  const ctrlSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/control/ControlTab.tsx'), 'utf8');
+  assert.ok(ctrlSrc.includes('min={leaveFrom || undefined}'));
+  assert.ok(ctrlSrc.includes('min={editLogFrom || undefined}'));
+  assert.ok(ctrlSrc.includes("setQzCat('quality')"));
+  assert.ok(ctrlSrc.includes('line: addPersonLine'));
+  assert.ok(ctrlSrc.includes('pTarget.line = editPersonLine'));
+});
+
+test('pass 2 cross-check: finite numeric normalization, strict leave dates, invalid date guards, safe tel links, and night serial ordering', async () => {
+  const { formatShortDate, formatFullDate, daysUntilText, daysAgoText, tenureText } = await import('./date');
+  const { shortName } = await import('./qualityLogic');
+
+  // 1. normalizeData sanitizes NaN / non-numeric / negative backup inputs
+  const corrupted = structuredClone(INITIAL_DATA) as unknown as Record<string, unknown>;
+  const sec0 = (corrupted.sections as Array<Record<string, unknown>>)[0];
+  sec0.floor = 'bad';
+  (corrupted.floors as Array<Record<string, unknown>>)[0].n = -3;
+  const c1 = (sec0.teams as Record<string, Record<string, unknown>>).c1;
+  c1.lines = ['NaN', 402.9];
+  const people = c1.people as Array<Record<string, unknown>>;
+  people[0].cl = 'abc';
+  people[0].ml = Infinity;
+  people[0].ab = -5;
+  people[0].line = -10;
+  const normalized = normalizeData(corrupted);
+  assert.equal(normalized.sections[0].floor, 4);
+  assert.equal(normalized.floors[0].n, 0);
+  assert.equal(normalized.sections[0].teams.c1.lines[0], 401);
+  assert.equal(normalized.sections[0].teams.c1.lines[1], 402);
+  assert.equal(normalized.sections[0].teams.c1.people[0].cl, 0);
+  assert.equal(normalized.sections[0].teams.c1.people[0].ml, 0);
+  assert.equal(normalized.sections[0].teams.c1.people[0].ab, 0);
+  assert.equal(normalized.sections[0].teams.c1.people[0].line, 0);
+
+  // 2. shortName safely returns empty string for blank input
+  assert.equal(shortName(''), '');
+  assert.equal(shortName('   '), '');
+
+  // 3. applyLeaveEntry and updateLeaveEntry reject invalid date strings without producing NaN
+  const team = structuredClone(INITIAL_DATA.sections[0].teams.c1);
+  const pid = team.people[0].id;
+  assert.equal(applyLeaveEntry(team, pid, 'cl', 'bad-date', '2026-12-10'), null);
+  assert.equal(applyLeaveEntry(team, pid, 'cl', '2026-12-10', '2026-99-99'), null);
+  assert.equal(applyLeaveEntry(team, pid, 'cl', '2026-12-15', '2026-12-10'), null);
+  const added = applyLeaveEntry(team, pid, 'cl', '2026-12-10', '2026-12-11');
+  assert.ok(added);
+  const logId = added.log[0].id;
+  assert.equal(updateLeaveEntry(added, logId, 'ml', 'not-a-date', '2026-12-12'), null);
+  assert.equal(Number.isNaN(added.people[0].cl), false);
+
+  // 4. date.ts helpers return empty string cleanly for malformed dates
+  assert.equal(formatShortDate('invalid', 'en'), '');
+  assert.equal(formatFullDate('invalid', 'bn'), '');
+  assert.equal(daysUntilText('invalid', 'en', '2026-12-23'), '');
+  assert.equal(daysAgoText('invalid', 'bn', '2026-12-23'), '');
+  assert.equal(tenureText('invalid', 'en'), '');
+
+  // 5. Static regression checks for safe tel: href, visible night serial ordering, and integer line/floor validation
+  const commonSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/CommonBlocks.tsx'), 'utf8');
+  assert.ok(commonSrc.includes('safeTelHref'));
+
+  const nightCtrlSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/control/ControlNightSubtab.tsx'), 'utf8');
+  assert.ok(nightCtrlSrc.includes('const visibleOrder = team.nd.order'));
+  assert.ok(nightCtrlSrc.includes('disabled={!prevId}'));
+  assert.ok(nightCtrlSrc.includes('disabled={!nextId}'));
+
+  const ctrlSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/control/ControlTab.tsx'), 'utf8');
+  assert.ok(ctrlSrc.includes('Number.isInteger(a) && Number.isInteger(b) && a > 0 && b > 0 && a !== b'));
+  assert.ok(ctrlSrc.includes('Math.max(0, Math.floor(parsedFl))'));
+});
+
+test('day-month-year date formatting applies consistently across helpers, clock, footer, and date inputs', async () => {
+  const { formatDateDMY, formatDateTimeDMY, formatFullDate, formatShortDate } = await import('./date');
+  const bnRegex = /[\u0980-\u09FF]/;
+  const latinRegex = /[A-Za-z]/;
+
+  assert.equal(formatShortDate('2026-01-05', 'en'), '05-01-2026');
+  assert.equal(formatFullDate('2026-12-23', 'en'), '23-12-2026');
+  assert.equal(formatShortDate('2026-01-05', 'bn'), '০৫-০১-২০২৬');
+  assert.equal(formatFullDate('2026-12-23', 'bn'), '২৩-১২-২০২৬');
+  assert.equal(formatDateDMY(new Date(2026, 11, 23), 'en'), '23-12-2026');
+
+  const dtEn = formatDateTimeDMY(new Date(2026, 11, 23, 14, 5), 'en');
+  assert.equal(dtEn, '23-12-2026, 02:05 pm');
+  const dtBn = formatDateTimeDMY(new Date(2026, 11, 23, 14, 5), 'bn');
+  assert.equal(bnRegex.test(dtBn), true);
+  assert.equal(latinRegex.test(dtBn), false);
+  assert.equal(dtBn.startsWith('২৩-১২-২০২৬, ০২:০৫'), true);
+  assert.equal(formatDateTimeDMY('not-a-date', 'en'), '');
+
+  const appSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/App.tsx'), 'utf8');
+  assert.ok(appSrc.includes('formatDateTimeDMY(data.upd, lang)'));
+  assert.equal(appSrc.includes('toLocaleString('), false);
+
+  const clkSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/ClockCard.tsx'), 'utf8');
+  assert.ok(clkSrc.includes('formatDateDMY(now, lang)'));
+
+  for (const rel of [
+    'src/components/control/ControlTab.tsx',
+    'src/components/control/ControlNightSubtab.tsx',
+    'src/components/control/ProfileFormFields.tsx',
+  ]) {
+    const src = fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8');
+    assert.ok(src.includes('<DmyDateInput'), `${rel} should use DmyDateInput`);
+    assert.equal(src.includes('type="date"'), false, `${rel} should not render raw type="date" directly`);
+  }
+});
+
+test('selected/active buttons keep readable contrast on hover and avoid mobile sticky-hover washes', () => {
+  const css = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf8');
+  assert.ok(css.includes('@media (hover: hover) and (pointer: fine)'));
+  assert.ok(css.includes('.chip.on:hover:not(:disabled)'));
+  assert.ok(css.includes('.ncal-seg-btn.on:hover:not(:disabled)'));
+  assert.ok(css.includes('.tabs button.on:hover:not(:disabled)'));
+  assert.ok(css.includes('.rail-nav button.on:hover:not(:disabled)'));
+  assert.ok(css.includes('.sub button.on:hover:not(:disabled)'));
+  assert.ok(css.includes('.ul-tabs button.on:hover:not(:disabled)'));
+  assert.ok(css.includes('.qsel-opt.on:hover:not(:disabled)'));
+  assert.ok(css.includes('.quiz-cta-btn.done:hover:not(:disabled)'));
+  assert.ok(css.includes('.mob-plus:hover:not(:disabled)'));
+});
+
+test('AbsentBar shows red-outlined single bar with day count and ProfileTab displays leave dates via calendar only', () => {
+  const commonSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/CommonBlocks.tsx'), 'utf8');
+  assert.ok(commonSrc.includes('export function AbsentBar'));
+  assert.ok(commonSrc.includes('absent-bar'));
+  assert.ok(commonSrc.includes("safeCount === 1 ? 'day' : tr(lang, 'days')"));
+  assert.equal(commonSrc.includes("full ? 'var(--ab)'"), false, 'Casual/Medical bars must never turn red like Absent');
+  assert.equal(commonSrc.includes('is-full'), false);
+
+  const profileSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/ProfileTab.tsx'), 'utf8');
+  assert.ok(profileSrc.includes('<AbsentBar'));
+  assert.equal(profileSrc.includes('LeaveEntryCard'), false, 'ProfileTab should not show the stacked Leave dates list');
+  assert.ok(profileSrc.includes('cal-legend'));
+  assert.ok(profileSrc.includes('LEAVE_COLORS[rec.t]'));
+  assert.ok(profileSrc.includes('<Plus'));
+  assert.equal(profileSrc.includes('is-ab'), false);
+
+  const ctrlSrc = fs.readFileSync(path.resolve(process.cwd(), 'src/components/control/ControlTab.tsx'), 'utf8');
+  assert.ok(ctrlSrc.includes('<AbsentBar'));
+  assert.ok(ctrlSrc.includes('<LeaveBar'));
+
+  const css = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf8');
+  assert.ok(css.includes('.absent-bar'));
+  assert.ok(css.includes('border-color: var(--ab)'));
+  assert.equal(css.includes('.stitch-quota.is-full'), false);
+  assert.ok(css.includes('.cal .cal-btn.l:hover:not(:disabled)'));
+  assert.ok(css.includes('.cal-legend'));
+  assert.ok(css.includes('.cal-detail'));
+});

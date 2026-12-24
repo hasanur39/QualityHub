@@ -97,6 +97,7 @@ export function shortName(name: string): string {
     .replace(/^(md|ms|mst|mr|mrs)\.?\s+/i, '')
     .trim()
     .split(/\s+/);
+  if (!a[0]) return '';
   return a[0] + (a[1] ? ' ' + a[1][0] + '.' : '');
 }
 
@@ -148,14 +149,23 @@ export function fillSection(
   const teams = {} as Record<TeamKey, Team>;
   const rawTeams = rawSection.teams || {};
 
+  const finiteNum = (v: unknown, fb = 0): number => {
+    const n = Number(v);
+    return Number.isFinite(n) ? n : fb;
+  };
+  const nonNegNum = (v: unknown): number => Math.max(0, finiteNum(v, 0));
+  const nonNegInt = (v: unknown, fb = 0): number => Math.max(0, Math.floor(finiteNum(v, fb)));
+
   TEAM_KEYS.forEach((k) => {
     const rawTeam = rawTeams[k] || {};
     const legacy = !(rawTeam.lines && rawTeam.lines.length === 2);
+    const defaultLines: [number, number] = k === 'c1' ? [401, 402] : [403, 404];
     const lines: [number, number] = legacy
-      ? k === 'c1'
-        ? [401, 402]
-        : [403, 404]
-      : [Number(rawTeam.lines![0]), Number(rawTeam.lines![1])];
+      ? defaultLines
+      : [
+          Math.max(1, Math.floor(finiteNum(rawTeam.lines![0], defaultLines[0]))),
+          Math.max(1, Math.floor(finiteNum(rawTeam.lines![1], defaultLines[1]))),
+        ];
 
     const people: Person[] = (rawTeam.people || []).map((rawP) => {
       const p: Person = {
@@ -168,11 +178,11 @@ export function fillSection(
         dp: rawP.dp || '',
         l: rawP.l || '',
         j: rawP.j || '',
-        line: Number(rawP.line || 0),
+        line: nonNegInt(rawP.line, 0),
         post: rawP.post === 'sp' ? '' : rawP.post || '',
-        cl: Number(rawP.cl || 0),
-        ml: Number(rawP.ml || 0),
-        ab: Number(rawP.ab || 0),
+        cl: nonNegNum(rawP.cl),
+        ml: nonNegNum(rawP.ml),
+        ab: nonNegNum(rawP.ab),
       };
       if (p.post === CONTROLLER_POST || p.line === CONTROLLER_LINE) {
         p.post = CONTROLLER_POST;
@@ -240,7 +250,7 @@ export function fillSection(
         ? rawSection.id === 'fin'
           ? 4
           : 1
-        : Number(rawSection.floor),
+        : nonNegInt(rawSection.floor, rawSection.id === 'fin' ? 4 : 1),
     factory: typeof rawSection.factory === 'string' ? rawSection.factory : '',
     teams,
     rot: {
@@ -259,15 +269,18 @@ export function normalizeData(raw: Record<string, unknown> | QualityHubData): Qu
 
   const floors: Floor[] =
     rawFloors && rawFloors.length
-      ? rawFloors.map((f) => ({
-          n: Number(f.n ?? 4),
-          mgr: {
-            ...blankManager(),
-            ...(f.mgr || {}),
-            ds: expandDesignation(f.mgr?.ds),
-            notices: f.mgr?.notices ? [...f.mgr.notices] : [],
-          },
-        }))
+      ? rawFloors.map((f) => {
+          const parsedFloor = Number(f.n);
+          return {
+            n: Number.isFinite(parsedFloor) ? Math.max(0, Math.floor(parsedFloor)) : 4,
+            mgr: {
+              ...blankManager(),
+              ...(f.mgr || {}),
+              ds: expandDesignation(f.mgr?.ds),
+              notices: f.mgr?.notices ? [...f.mgr.notices] : [],
+            },
+          };
+        })
       : [
           {
             n: 4,
@@ -630,6 +643,75 @@ export function planCombinedNightDuty(
   };
 }
 
+export type NightCalendarDayState = 'duty' | 'off' | 'planned' | 'empty';
+
+export interface NightCalendarDayInfo {
+  state: NightCalendarDayState;
+  recordedCount: number;
+  legacyTeam: TeamKey | null;
+  partial: boolean;
+  explicitOff: boolean;
+}
+
+/**
+ * Classifies a calendar date for the Night Log Calendar:
+ * - 'duty': at least one active recorded night duty (combined or legacy).
+ * - 'off': explicitly marked no-night-duty, or no records on a disabled weekday.
+ * - 'planned': no records yet on a future scheduled night weekday.
+ * - 'empty': no records yet on a past/today scheduled night weekday.
+ */
+export function classifyNightLogDate(
+  sc: Section,
+  recordsByTeam: Record<TeamKey, NightLogRecord[]>,
+  dateStr: string,
+  today: string,
+): NightCalendarDayInfo {
+  const c1Recs = recordsByTeam.c1.filter((r) => r.d === dateStr);
+  const c2Recs = recordsByTeam.c2.filter((r) => r.d === dateStr);
+  const allCount = c1Recs.length + c2Recs.length;
+
+  if (allCount > 0) {
+    const legacyTeam: TeamKey | null =
+      c1Recs.length > 1 && c2Recs.length === 0
+        ? 'c1'
+        : c2Recs.length > 1 && c1Recs.length === 0
+          ? 'c2'
+          : null;
+    const hasActive =
+      c1Recs.some((r) => Boolean(r.p) && r.w !== 'off') ||
+      c2Recs.some((r) => Boolean(r.p) && r.w !== 'off');
+    if (!hasActive) {
+      return {
+        state: 'off',
+        recordedCount: allCount,
+        legacyTeam,
+        partial: false,
+        explicitOff: true,
+      };
+    }
+    const partial = legacyTeam === null && (c1Recs.length === 0 || c2Recs.length === 0);
+    return {
+      state: 'duty',
+      recordedCount: allCount,
+      legacyTeam,
+      partial,
+      explicitOff: false,
+    };
+  }
+
+  if (!isNightDay(sc, dateStr)) {
+    return { state: 'off', recordedCount: 0, legacyTeam: null, partial: false, explicitOff: false };
+  }
+
+  return {
+    state: dateStr > today ? 'planned' : 'empty',
+    recordedCount: 0,
+    legacyTeam: null,
+    partial: false,
+    explicitOff: false,
+  };
+}
+
 export interface NightSeqEntry {
   d: string;
   k: TeamKey;
@@ -740,6 +822,74 @@ export function generateCombinedNightSequence(
     d = addDays(d, 1);
   }
   return out;
+}
+
+/**
+ * Simulates sequential night duty assignments across [fromDate, toDate] (inclusive)
+ * so every planned date in a calendar month displays its fair, non-repeating lineup.
+ */
+export function simulateCombinedNightPlanRange(
+  sc: Section,
+  fromDate: string,
+  toDate: string,
+  maxDays = 400,
+): Map<string, CombinedNightSeqEntry> {
+  const map = new Map<string, CombinedNightSeqEntry>();
+  if (!fromDate || !toDate || fromDate > toDate) return map;
+  const R: Record<TeamKey, NightLogRecord[]> = {
+    c1: sc.teams.c1.nd.log.slice(),
+    c2: sc.teams.c2.nd.log.slice(),
+  };
+  let d = fromDate;
+  let steps = 0;
+  while (d <= toDate && steps++ < maxDays) {
+    const hasRec = TEAM_KEYS.some((k) => R[k].some((r) => r.d === d));
+    if (hasRec || isNightDay(sc, d)) {
+      const legacyTeam = detectLegacySingleTeamNight(R, d);
+      const slots = planCombinedNightDuty(sc, R, d);
+      if (legacyTeam) {
+        const T = sc.teams[legacyTeam];
+        const pl = planNightDuty(T, R[legacyTeam], d);
+        const allCancelled =
+          T.lines.length > 0 &&
+          T.lines.every((L) => Boolean(pl[L]?.rec) && (!pl[L]?.p || pl[L]?.w === 'off'));
+        map.set(d, {
+          d,
+          slots,
+          status: allCancelled ? 'off' : 'recorded',
+          legacyTeam,
+          pl,
+        });
+      } else {
+        const allCancelled = TEAM_KEYS.every(
+          (k) => Boolean(slots[k].rec) && (!slots[k].p || slots[k].w === 'off'),
+        );
+        const allRecorded = TEAM_KEYS.every((k) => Boolean(slots[k].rec));
+        map.set(d, {
+          d,
+          slots,
+          status: allCancelled ? 'off' : allRecorded ? 'recorded' : 'planned',
+        });
+        if (!allCancelled) {
+          TEAM_KEYS.forEach((k) => {
+            if (!slots[k].rec && slots[k].p) {
+              R[k].push({
+                id: 'v',
+                d,
+                ln: slots[k].ln,
+                p: slots[k].p,
+                o: slots[k].o,
+                w: slots[k].w,
+                n: '',
+              });
+            }
+          });
+        }
+      }
+    }
+    d = addDays(d, 1);
+  }
+  return map;
 }
 
 export function findPreviousNight(sc: Section, beforeDate: string): NightSeqEntry | null {
@@ -909,6 +1059,16 @@ export function autoAllocatePosts(team: Team): Team {
   return next;
 }
 
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function calcInclusiveLeaveDays(fromDate: string, toDate: string): number | null {
+  if (!ISO_DATE_RE.test(fromDate) || !ISO_DATE_RE.test(toDate)) return null;
+  const fromDt = new Date(fromDate + 'T00:00:00');
+  const toDt = new Date(toDate + 'T00:00:00');
+  if (Number.isNaN(fromDt.getTime()) || Number.isNaN(toDt.getTime()) || toDt < fromDt) return null;
+  return Math.round((toDt.getTime() - fromDt.getTime()) / 864e5) + 1;
+}
+
 export function applyLeaveEntry(
   team: Team,
   personId: string,
@@ -916,15 +1076,12 @@ export function applyLeaveEntry(
   fromDate: string,
   toDate: string,
 ): Team | null {
-  if (!personId || !fromDate || !toDate || toDate < fromDate) return null;
+  if (!personId) return null;
+  const d = calcInclusiveLeaveDays(fromDate, toDate);
+  if (d === null) return null;
   const next = structuredClone(team);
   const person = next.people.find((p) => p.id === personId);
   if (!person) return null;
-  const d =
-    Math.round(
-      (new Date(toDate + 'T00:00:00').getTime() - new Date(fromDate + 'T00:00:00').getTime()) /
-        864e5,
-    ) + 1;
   next.log.unshift({ id: makeId(), pid: person.id, t: type, f: fromDate, to: toDate, d });
   next.log = next.log.slice(0, 800);
   person[type] += d;
@@ -938,17 +1095,13 @@ export function updateLeaveEntry(
   fromDate: string,
   toDate: string,
 ): Team | null {
-  if (!fromDate || !toDate || toDate < fromDate) return null;
+  const d = calcInclusiveLeaveDays(fromDate, toDate);
+  if (d === null) return null;
   const next = structuredClone(team);
   const rec = next.log.find((r) => r.id === logId);
   const person = rec && next.people.find((p) => p.id === rec.pid);
   if (!rec || !person) return null;
   person[rec.t] = Math.max(0, person[rec.t] - rec.d);
-  const d =
-    Math.round(
-      (new Date(toDate + 'T00:00:00').getTime() - new Date(fromDate + 'T00:00:00').getTime()) /
-        864e5,
-    ) + 1;
   rec.t = type;
   rec.f = fromDate;
   rec.to = toDate;

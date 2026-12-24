@@ -1,19 +1,14 @@
 import type { Lang, Section, TeamKey } from '../types';
 import { TEAM_KEYS } from '../data/initialData';
 import { fmtNum, tr, WEEKDAYS_SHORT } from '../i18n/translations';
-import { formatFullDate, formatShortDate, todayStr } from '../utils/date';
+import { formatShortDate } from '../utils/date';
 import {
-  CombinedNightPlan,
-  detectLegacySingleTeamNight,
-  generateCombinedNightSequence,
   getOwedMakeupList,
   isNightEligiblePerson,
-  planCombinedNightDuty,
-  planNightDuty,
   shortName,
   teamDisplayName,
 } from '../utils/qualityLogic';
-import { NightCombinedBoxes, NightPairBoxes } from './CommonBlocks';
+import { NightLogCalendar } from './NightLogCalendar';
 
 interface NightTabProps {
   section: Section;
@@ -30,49 +25,7 @@ export function NightTab({
   onOpenPerson,
   onManageInControl,
 }: NightTabProps) {
-  const today = todayStr();
   const wl = WEEKDAYS_SHORT[lang];
-  const upcomingSeq = generateCombinedNightSequence(section, today, 18);
-
-  // Merge recorded night log dates across both controller teams
-  const allDates = [
-    ...new Set([
-      ...section.teams.c1.nd.log.map((r) => r.d),
-      ...section.teams.c2.nd.log.map((r) => r.d),
-    ]),
-  ]
-    .sort()
-    .reverse()
-    .slice(0, 14);
-
-  const recordsByTeam = {
-    c1: section.teams.c1.nd.log,
-    c2: section.teams.c2.nd.log,
-  };
-
-  const recordedEntries: Array<{
-    d: string;
-    legacyTeam: TeamKey | null;
-    pl?: ReturnType<typeof planNightDuty>;
-    slots: CombinedNightPlan;
-    allCancelled: boolean;
-  }> = allDates.map((d) => {
-    const legacyTeam = detectLegacySingleTeamNight(recordsByTeam, d);
-    const slots = planCombinedNightDuty(section, recordsByTeam, d);
-    if (legacyTeam) {
-      const T = section.teams[legacyTeam];
-      const pl = planNightDuty(T, T.nd.log, d);
-      const allCancelled =
-        T.lines.length > 0 &&
-        T.lines.every((ln) => Boolean(pl[ln]?.rec) && (!pl[ln]?.p || pl[ln]?.w === 'off'));
-      return { d, legacyTeam, pl, slots, allCancelled };
-    }
-    const allCancelled = TEAM_KEYS.every(
-      (k) => Boolean(slots[k].rec) && (!slots[k].p || slots[k].w === 'off'),
-    );
-    return { d, legacyTeam: null, slots, allCancelled };
-  });
-
   const activeDays = wl.filter((_, i) => Boolean(section.rot.days[i]));
 
   return (
@@ -116,56 +69,13 @@ export function NightTab({
         </div>
       </div>
 
-      <div className="c">
-        <b>{tr(lang, 'planNext')}</b>
-        {!upcomingSeq.length ? (
-          <div className="m" style={{ marginTop: 8 }}>
-            {tr(lang, 'noDuty')}
-          </div>
-        ) : (
-          <div className="night-seq-grid">
-            {upcomingSeq.map((e) => {
-              const isLegacy = Boolean(e.legacyTeam && e.pl);
-              return (
-                <div key={e.d} className="ndb">
-                  <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span className="m">
-                      <b style={{ color: 'var(--tx)' }}>{formatFullDate(e.d, lang)}</b> ·{' '}
-                      {e.legacyTeam
-                        ? teamDisplayName(section, e.legacyTeam, lang)
-                        : tr(lang, 'bothControllers')}
-                    </span>
-                    {e.status === 'off' ? (
-                      <span className="sc dn">✔ {tr(lang, 'noNightOpt')}</span>
-                    ) : e.status === 'recorded' ? (
-                      <span className="sc dn">✔ {tr(lang, 'recorded')}</span>
-                    ) : (
-                      <span className="sc">{tr(lang, 'planned')}</span>
-                    )}
-                  </div>
-                  {e.status !== 'off' ? (
-                    isLegacy && e.legacyTeam && e.pl ? (
-                      <NightPairBoxes
-                        team={section.teams[e.legacyTeam]}
-                        plan={e.pl}
-                        lang={lang}
-                        floor={section.floor}
-                      />
-                    ) : (
-                      <NightCombinedBoxes
-                        section={section}
-                        plan={e.slots}
-                        lang={lang}
-                        floor={section.floor}
-                      />
-                    )
-                  ) : null}
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
+      <NightLogCalendar
+        section={section}
+        lang={lang}
+        title={tr(lang, 'planNext')}
+        variant="plan"
+        mode="view"
+      />
 
       <div className="night-serial-grid">
         {teamList.map((k) => {
@@ -227,51 +137,12 @@ export function NightTab({
         })}
       </div>
 
-      <div className="c">
-        <b>{tr(lang, 'nightHistoryTitle')}</b>
-        {!recordedEntries.length ? (
-          <div className="m" style={{ marginTop: 8 }}>
-            {tr(lang, 'noDuty')}
-          </div>
-        ) : (
-          <div className="night-seq-grid">
-            {recordedEntries.map((e) => (
-              <div key={`hist_${e.d}`} className="ndb">
-                <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span className="m">
-                    <b style={{ color: 'var(--tx)' }}>{formatFullDate(e.d, lang)}</b> ·{' '}
-                    {e.legacyTeam
-                      ? teamDisplayName(section, e.legacyTeam, lang)
-                      : tr(lang, 'bothControllers')}
-                  </span>
-                  {e.allCancelled ? (
-                    <span className="sc dn">✔ {tr(lang, 'noNightOpt')}</span>
-                  ) : (
-                    <span className="sc dn">✔ {tr(lang, 'recorded')}</span>
-                  )}
-                </div>
-                {!e.allCancelled ? (
-                  e.legacyTeam && e.pl ? (
-                    <NightPairBoxes
-                      team={section.teams[e.legacyTeam]}
-                      plan={e.pl}
-                      lang={lang}
-                      floor={section.floor}
-                    />
-                  ) : (
-                    <NightCombinedBoxes
-                      section={section}
-                      plan={e.slots}
-                      lang={lang}
-                      floor={section.floor}
-                    />
-                  )
-                ) : null}
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+      <NightLogCalendar
+        section={section}
+        lang={lang}
+        title={tr(lang, 'nightHistoryTitle')}
+        mode="view"
+      />
     </>
   );
 }

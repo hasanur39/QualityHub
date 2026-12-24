@@ -21,9 +21,10 @@ export function ListTab({ section, people, lang, onOpenPerson }: ListTabProps) {
     return people.filter((p) => {
       const name = (p.n || '').toLowerCase();
       const card = (p.c || '').toLowerCase();
+      const mob = `${p.m || ''} ${p.m2 || ''}`.toLowerCase();
       const desig = (p.ds || '').toLowerCase();
       const line = p.line > 0 ? String(p.line) : '';
-      return name.includes(q) || card.includes(q) || desig.includes(q) || line === q;
+      return name.includes(q) || card.includes(q) || mob.includes(q) || desig.includes(q) || line === q;
     });
   }, [people, query]);
 

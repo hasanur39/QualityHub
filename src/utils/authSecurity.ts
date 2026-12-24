@@ -392,7 +392,7 @@ export async function requestServerSessionTokenDetailed(
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ role, rsec, rfl, pin, fallbackPinHash }),
+      body: JSON.stringify({ role, rsec, rfl, pin }),
       signal: AbortSignal.timeout(5000),
     });
     const parsed = await parseJsonApiResponse<{ token?: string; error?: string }>(res);

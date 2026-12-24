@@ -28,7 +28,7 @@ import type {
 import { APP_VERSION, TEAM_KEYS, THEMES } from './data/initialData';
 import { BUILTIN_QUIZ_BANK } from './data/quizBank';
 import { fmtNum, tr } from './i18n/translations';
-import { getLocale, todayStr } from './utils/date';
+import { formatDateTimeDMY, getLocale, todayStr } from './utils/date';
 import {
   floorTitle,
   getFloorManager,
@@ -41,6 +41,7 @@ import {
   upsertStaffRoster,
 } from './utils/rosterImport';
 import {
+  hasEncryptedVaultEnvelope,
   hydrateEncryptedStorage,
   loadStoredData,
   lsGet,
@@ -140,9 +141,12 @@ function syncFinishingRosterOnce(
 }
 
 export default function App() {
-  const [data, setData] = useState<QualityHubData>(() =>
-    syncFinishingRosterOnce(loadStoredData(), FINISHING_ROSTER_SYNC_KEY, true),
-  );
+  const [data, setData] = useState<QualityHubData>(() => {
+    const initial = loadStoredData();
+    return hasEncryptedVaultEnvelope()
+      ? initial
+      : syncFinishingRosterOnce(initial, FINISHING_ROSTER_SYNC_KEY, true);
+  });
   const [lang, setLang] = useState<Lang>(() => (lsGet('qlt-lang') === 'bn' ? 'bn' : 'en'));
   const [theme, setTheme] = useState<ThemeId>(() => {
     const saved = lsGet('qlt-theme') as ThemeId;
@@ -176,10 +180,13 @@ export default function App() {
     void hydrateEncryptedStorage()
       .then((decrypted) => {
         if (!active) return;
-        if (decrypted) {
-          const synced = syncFinishingRosterOnce(decrypted, FINISHING_ROSTER_SYNC_KEY, true);
+        const baseData = decrypted || dataRef.current;
+        const synced = syncFinishingRosterOnce(baseData, FINISHING_ROSTER_SYNC_KEY, true);
+        if (decrypted || synced !== dataRef.current) {
           dataRef.current = synced;
           setData(synced);
+        }
+        if (decrypted) {
           const revalidated = revalidateGateSession(loadRawGateSession(), synced);
           if (revalidated) {
             setGateGrant(revalidated);
@@ -195,7 +202,6 @@ export default function App() {
       active = false;
     };
   }, []);
-  void vaultHydrated;
   const [tab, setTab] = useState<TabId>('dash');
   const [tf, setTf] = useState<'all' | TeamKey>(() => {
     const v = lsGet('qlt-tf');
@@ -645,8 +651,6 @@ export default function App() {
       if (!document.hidden) void syncUpdates(false);
     }, 300000);
 
-    void syncUpdates(false);
-
     return () => {
       cancelled = true;
       window.removeEventListener('online', onOnline);
@@ -661,6 +665,12 @@ export default function App() {
       if (swIntervalId) window.clearInterval(swIntervalId);
     };
   }, []);
+
+  // Run initial cloud reconciliation only after the encrypted local vault finishes decrypting
+  useEffect(() => {
+    if (!vaultHydrated) return;
+    void syncUpdates(false);
+  }, [vaultHydrated]);
 
   // Revalidate Quality Staff Gate whenever data or active gateGrant changes
   useEffect(() => {
@@ -1662,7 +1672,7 @@ export default function App() {
                   {data.upd ? (
                     <span id="upd">
                       {' '}
-                      · {new Date(data.upd).toLocaleString(getLocale(lang))}
+                      · {formatDateTimeDMY(data.upd, lang)}
                     </span>
                   ) : (
                     <span id="upd" />

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Lang, ProfileBase } from '../../types';
 import { tr } from '../../i18n/translations';
+import { DmyDateInput } from '../DmyDateInput';
 
 export const PROFILE_FIELDS_BEFORE_MOBILE: ReadonlyArray<[keyof Omit<ProfileBase, 'pin' | 'j' | 'encEmail'>, 'name' | 'card']> = [
   ['n', 'name'],
@@ -120,11 +121,12 @@ export function ProfileFormFields({
       <label className="m" htmlFor={`${idPrefix}j`}>
         {tr(lang, 'joined')}
       </label>
-      <input
+      <DmyDateInput
         id={`${idPrefix}j`}
-        type="date"
+        lang={lang}
+        ariaLabel={tr(lang, 'joined')}
         value={value.j || ''}
-        onChange={(e) => onChange({ ...value, j: e.target.value })}
+        onChange={(val) => onChange({ ...value, j: val })}
       />
     </>
   );
